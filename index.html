@@ -156,7 +156,8 @@ html,body{height:100%;overflow:hidden}
 .sbody h1{font-size:28px;margin:4px 0}
 .toast{bottom:calc(var(--navh,68px) + 14px)}
 @media(min-width:900px){.sheet{left:auto;top:0;width:440px;max-height:none;border-top:0;border-left:3px solid var(--ink);box-shadow:-6px 0 0 rgba(42,29,18,.25)}.sh{padding-top:calc(env(safe-area-inset-top,0px) + 10px)}}
-@media(prefers-reduced-motion:reduce){.sheet{animation:none}}.gift7.g30{grid-template-columns:repeat(6,minmax(0,1fr))}.gift7.g30 div{font-size:9px;padding:2px 1px}.gift7.g30 div b{font-size:12px}
+@media(prefers-reduced-motion:reduce){.sheet{animation:none}}#f-well{display:none}
+.gift7.g30{grid-template-columns:repeat(6,minmax(0,1fr))}.gift7.g30 div{font-size:9px;padding:2px 1px}.gift7.g30 div b{font-size:12px}
 .chestb{background:#fff3d6}.chestb.ready{background:#f6d77a;border-color:#a85a28;animation:pop 1s ease-in-out infinite}.chestb.ready small{color:#8a2a1a;font-weight:700}
 .ovl{position:fixed;inset:0;z-index:80;background:rgba(20,12,4,.72);display:grid;place-items:center;padding:16px}
 .ovp{background:#fff9ec;border:4px solid var(--ink);box-shadow:0 6px 0 var(--ink);width:min(380px,100%);max-height:96vh;overflow:auto;padding:12px;display:grid;gap:8px;text-align:center}
@@ -413,11 +414,11 @@ const fmt=n=>Math.floor(n).toLocaleString('ru-RU');
 
 const LIFE={hen:4,goat:8,sheep:8,cow:10,horse:12,yak:12,camel:15};
 function mk(k){const d=T[k];return{k,b:(S&&S.t||0)-LIFE[k]*DAY*12*(.1+Math.random()*.1),m:Math.random()<.35,p:Math.random()*.5,u:d.u[0]+Math.random()*(d.u[1]-d.u[0]),v:d.v[0]+Math.random()*(d.v[1]-d.v[0]),tu:-1,tv:0,f:1,wait:Math.random()*2,vr:Math.floor(Math.random()*12),s:1+Math.floor(Math.random()*99999)}}
-function fresh(){return{v:2,money:500,t:0,hp:{},cl:{},med:{kit:1,drug:0},wood:10,woodOK:true,debt:0,tut:0,qs:0,tf:{},pan:{un:8,mai:5,et:2,hide:0,horn:0,fur:0,hungry:0,day:1,sew:null},hunt:{lic:0,w:{spear:true,bow:false,gun:false,rifle:false},ammo:{arrow:0,shell:0,bullet:0},taigan:false,tlv:0,xp:0,pts:0,sk:{m:0,i:0,c:0},lim:{k:0},fame:0,log:[],trip:null,ride:false,trips:0,seen:{}},store:{egg:0,wool:0,milk:0,kymyz:0,shyrdak:0,kurut:0},a:[Object.assign(mk('hen'),{m:true}),Object.assign(mk('hen'),{m:false})],br:{hen:0,goat:0,sheep:0,cow:0,horse:0,yak:0,camel:0},cats:0,trade:0,auto:true,goals:{},goalV:0,carV:1,pups:[],fence:0,wh:0,car:-1,trip:null,dogs:0,hay:20,work:{shyrdak:-1,kurut:-1,kaymak:-1},tools:{chalgy:0,airy:0,balta:0,kaichy:0,saba:0,kazan:0,sep:0,karmak:0},hstore:0,mill:0,millKeep:10,millT:0,wife:true,son:false,yurts:1,trader:false,berkut:false,raceDay:0,q:null,stat:{col:{},earned:0,scared:0,made:0,wins:0,quests:0,winters:0,births:0,maxMoney:0},ach:{},snd:true,mus:true,fed:true,lastSeason:0,fuel:{b:10,d:0},pen:{hen:false,sheep:false,cow:false,horse:false},well:false,mk:{},mkDay:0,kokDay:0}}
+function fresh(){return{v:2,money:500,t:0,hp:{},cl:{},med:{kit:1,drug:0},wood:10,woodOK:true,debt:0,tut:0,qs:0,tf:{},pan:{un:8,mai:5,et:2,hide:0,horn:0,fur:0,hungry:0,day:1,sew:null},hunt:{lic:0,w:{spear:true,bow:false,gun:false,rifle:false},ammo:{arrow:0,shell:0,bullet:0},taigan:false,tlv:0,xp:0,pts:0,sk:{m:0,i:0,c:0},lim:{k:0},fame:0,log:[],trip:null,ride:false,trips:0,seen:{}},store:{egg:0,wool:0,milk:0,kymyz:0,shyrdak:0,kurut:0},a:[Object.assign(mk('hen'),{m:true}),Object.assign(mk('hen'),{m:false})],br:{hen:0,goat:0,sheep:0,cow:0,horse:0,yak:0,camel:0},cats:0,trade:0,auto:true,uy:1,uyV:1,water:1,cbarn:0,goals:{},goalV:0,carV:1,pups:[],fence:0,wh:0,car:-1,trip:null,dogs:0,hay:20,work:{shyrdak:-1,kurut:-1,kaymak:-1},tools:{chalgy:0,airy:0,balta:0,kaichy:0,saba:0,kazan:0,sep:0,karmak:0},hstore:0,mill:0,millKeep:10,millT:0,wife:true,son:false,yurts:1,trader:false,berkut:false,raceDay:0,q:null,stat:{col:{},earned:0,scared:0,made:0,wins:0,quests:0,winters:0,births:0,maxMoney:0},ach:{},snd:true,mus:true,fed:true,lastSeason:0,fuel:{b:10,d:0},pen:{hen:false,sheep:false,cow:false,horse:false},well:false,mk:{},mkDay:0,kokDay:0}}
 let S;
 try{S=JSON.parse(localStorage.getItem('jailoo')||'null')}catch(e){}
 const hd=window.claude?.hot?.data;if(hd&&hd.a)S=hd;
-if(!S||!S.a)S=fresh();const OLDSAVE=!(S.v>=2),SEEN0=S.seen||0,NOTRADE=S.trade===undefined,NOCARV=S.carV===undefined;
+if(!S||!S.a)S=fresh();const OLDSAVE=!(S.v>=2),SEEN0=S.seen||0,NOTRADE=S.trade===undefined,NOCARV=S.carV===undefined,NOUY=S.uyV===undefined;
 {const F=fresh(),ls=S.lastSeason===undefined;(S.a||[]).forEach(a=>{if(a.m===undefined)a.m=Math.random()<.35});S=Object.assign(F,S,{a:S.a.map(a=>a.u===undefined?Object.assign(mk(a.k),{p:a.p||0}):a)});S.store=Object.assign(fresh().store,S.store);S.stat=Object.assign(fresh().stat,S.stat);S.work=Object.assign(fresh().work,S.work);S.pen=Object.assign(fresh().pen,S.pen);S.fuel=S.fuel||{b:10,d:0};S.mk=S.mk||{};if(ls)S.lastSeason=Math.floor(S.t/360)%4}
 window.claude?.hot?.snapshot?.(()=>S);
 
@@ -684,19 +685,29 @@ const PSC=1.22;const putS=(img,x,y,f,q)=>X.drawImage(img,x-(f<0?(BW-AX):AX)*q,y-
 // ---------- buildings ----------
 const BC={};function bld(key,fn){if(!BC[key]){const c=document.createElement('canvas');c.width=110*K;c.height=95*K;fn(c.getContext('2d'),55,85);BC[key]=c}return BC[key]}
 const putB=(img,x,y)=>X.drawImage(img,x-55,y-85,110,95);
-const BCX={};function bldY(key,band){if(!BCX[key]){const c=document.createElement('canvas');c.width=150*K;c.height=130*K;yurtDraw(c.getContext('2d'),75,118,band);BCX[key]=c}return BCX[key]}
+const BCX={};function bldY(key,band,pl){if(!BCX[key]){const c=document.createElement('canvas');c.width=150*K;c.height=130*K;if(key==='tent')tentDraw(c.getContext('2d'),75,118);else yurtDraw(c.getContext('2d'),75,118,band,pl);BCX[key]=c}return BCX[key]}
+function tentDraw(g,cx,by){g.save();g.scale(K,K);const P=(pts,c)=>{g.fillStyle=c;g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(cx+x,by+y):g.moveTo(cx+x,by+y));g.closePath();g.fill()};
+ g.fillStyle='rgba(20,40,10,.25)';g.beginPath();g.ellipse(cx+16,by-4,44,12,0,0,6.283);g.fill();
+ P([[0,-40],[34,-52],[52,-14],[18,0]],'#8a7a52');P([[0,-40],[34,-52],[35,-49],[2,-37]],'#b4a274');
+ for(let i=1;i<4;i++){g.fillStyle='rgba(60,50,30,.35)';const t=i/4;g.fillRect(cx+18*t+34*(1-t)*0+0,by,0,0)}
+ P([[-20,0],[18,0],[0,-40]],'#c8b484');P([[-20,0],[-1,0],[0,-40]],'#b8a474');
+ P([[-7,0],[7,0],[0,-21]],'#2a1d10');P([[-7,0],[0,0],[0,-21]],'#4a3420');P([[0,-21],[7,0],[10,0],[2,-19]],'#d8c494');
+ g.fillStyle='#9a8a5e';g.fillRect(cx+8,by-15,5,4);g.fillStyle='#7a6a44';g.fillRect(cx+27,by-31,6,5);g.fillRect(cx+40,by-22,4,3);
+ g.fillStyle='#5a3a20';g.fillRect(cx-.7,by-45,1.5,6);g.fillRect(cx+33.3,by-57,1.5,6);
+ g.strokeStyle='#5a4a30';g.lineWidth=.6;g.beginPath();g.moveTo(cx,by-43);g.lineTo(cx-30,by+3);g.moveTo(cx+34,by-55);g.lineTo(cx+64,by-18);g.moveTo(cx-10,by-20);g.lineTo(cx-24,by+2);g.moveTo(cx+52,by-14);g.lineTo(cx+60,by-8);g.stroke();
+ g.fillStyle='#3a2414';[[-30,3],[64,-18],[-24,2],[60,-8]].forEach(([x,y])=>g.fillRect(cx+x-.6,by+y-1.5,1.4,2.2));g.restore()}
 const putY=(img,x,y)=>X.drawImage(img,x-75,y-118,150,130);
-function yurtDraw(g,CXw,BYw,band){band=band||'#c8102e';const k=K,R=44*k,wh=22*k,ryg=Math.round(R*.3),RH=R*.62,CX=CXw*k,BY=BYw*k-ryg,felt=T5('#efe7d6'),bd=T5(band);
+function yurtDraw(g,CXw,BYw,band,pl){band=band||'#c8102e';const k=K,R=44*k,wh=22*k,ryg=Math.round(R*.3),RH=R*.62,CX=CXw*k,BY=BYw*k-ryg,felt=T5('#efe7d6'),bd=T5(band);
  const P=(x,y,c)=>{g.fillStyle=c;g.fillRect(CX+Math.round(x),BY+Math.round(y),1,1)};
  const CH=['#c8b27a','#b8202e','#2a1d12','#f2ead8','#d9a820','#2f7a3a'];
  const chiy=(u,v)=>{const cu=((u%20)+20)%20,cv=((v%14)+14)%14,dd=Math.abs(cu-10)/10+Math.abs(cv-7)/7;if(dd<.3)return 4;if(dd<.55)return 1;if(dd<.72)return 3;if(dd<.9)return 2;return(Math.floor(u/20)+Math.floor(v/14))&1?5:0};
  for(let x=-R;x<=R;x++){const nx=x/R,s=Math.sqrt(1-nx*nx),yb=Math.round(ryg*s),yt=yb-wh,u=Math.asin(nx)*R,lv=nx<0?2.9-nx*.9:2.9-nx*2.7;
   for(let y=yt;y<=yb;y++){const f=(y-yt)/wh;let v=lv+bay(CX+x,BY+y)*.8,c;
-   if(f>.6&&f<.96){const ci=chiy(u,y-yt);c=T5(CH[ci])[Math.max(0,Math.min(4,Math.floor(v-.4)))];if(ci===0&&(Math.round(u)&1))c=T5(CH[0])[Math.max(0,Math.min(4,Math.floor(v-1.2)))]}
+   if(!pl&&f>.6&&f<.96){const ci=chiy(u,y-yt);c=T5(CH[ci])[Math.max(0,Math.min(4,Math.floor(v-.4)))];if(ci===0&&(Math.round(u)&1))c=T5(CH[0])[Math.max(0,Math.min(4,Math.floor(v-1.2)))]}
    else{v+=(hsh(CX+x,BY+y)-.5)*.8;const q=y-yt;if(f<.6&&(((x+q)%18+18)%18===0||((x-q)%18+18)%18===0))v-=.5;c=felt[Math.max(0,Math.min(4,Math.floor(v)))]}
    P(x,y,c)}
   const yr=yt+Math.round(wh*.57);P(x,yr,felt[4]);P(x,yr+1,felt[3]);P(x,yr+2,felt[1]);P(x,yr+3,felt[0]);
-  for(let j=0;j<8;j++){const z=((Math.floor((u+j*1.3)/6))&1);P(x,yt+j,j===0||j===7?bd[0]:j===1?bd[3]:z?band:'#f4ecdc')}
+  for(let j=0;j<8;j++){const z=((Math.floor((u+j*1.3)/6))&1);P(x,yt+j,pl?felt[j===0?1:j===7?1:3]:j===0||j===7?bd[0]:j===1?bd[3]:z?band:'#f4ecdc')}
   P(x,yb,felt[0]);P(x,yb+1,'#3a3020')}
  // door
  const d=D(g,CXw,BYw,k),dt=-21;
@@ -710,13 +721,13 @@ function yurtDraw(g,CXw,BYw,band){band=band||'#c8102e';const k=K,R=44*k,wh=22*k,
  const roofPx=(front)=>{for(let r=1.03;r>=tr;r-=.5/RH)for(let th=0;th<TAU;th+=.6/(R*r+1)){const sn=Math.sin(th);if((sn>0)!==front)continue;const cs=Math.cos(th),rr=Math.min(1,r),z=RH*Math.pow(Math.max(0,(1-rr)/(1-tr)),.72);
   const x=R*r*cs*1.04,y=ryg*r*sn-wh-z;let v=2.6+(-cs*r*.95+(1-r)*.85+sn*.15)*1.5+bay(CX+Math.round(x),BY+Math.round(y))*.8+(hsh(Math.round(x),Math.round(y))-.5)*.6;
   let c=felt;const pf=(th*30/TAU)%1;if(r<.98&&r>tr+.04&&(pf<.06||pf>.94))v-=.7;
-  if(r>.975){c=bd;v=2+(-cs*.6);if((Math.round(th*R/3))%4===0)c=T5('#f4ecdc')}
-  else if(r>.4&&r<.47){const b2=Math.floor(th*R*.12)%3;c=T5(b2===0?band:b2===1?'#f4ecdc':'#2a1d12');v=2+(-cs*.6)}
+  if(r>.975){c=pl?felt:bd;v=2+(-cs*.6);if(!pl&&(Math.round(th*R/3))%4===0)c=T5('#f4ecdc')}
+  else if(!pl&&r>.4&&r<.47){const b2=Math.floor(th*R*.12)%3;c=T5(b2===0?band:b2===1?'#f4ecdc':'#2a1d12');v=2+(-cs*.6)}
   else if(!front&&th>3.5&&th<4.6&&r<.55){c=T5('#d8ccb4');if(th<3.56||th>4.54||r>.53)c=bd}
   const t1=((th+(1-r)*1.5)*6/TAU)%1,t2=((th-(1-r)*1.5)*6/TAU+10)%1;if(r<.96&&r>tr+.05&&(t1<.018||t2<.018)){P(x,y,ROPE);continue}
   P(x,y,c[Math.max(0,Math.min(4,Math.floor(v)))])}};
  roofPx(false);roofPx(true);
- for(let th=.35;th<Math.PI-.35;th+=.11){const x=R*1.04*Math.cos(th),y=ryg*Math.sin(th)-wh+2;for(let j=0;j<7;j++)P(x,y+j,j<5?band:'#e8b83a')}
+ if(!pl)for(let th=.35;th<Math.PI-.35;th+=.11){const x=R*1.04*Math.cos(th),y=ryg*Math.sin(th)-wh+2;for(let j=0;j<7;j++)P(x,y+j,j<5?band:'#e8b83a')}
  const ty=-wh-RH,tx=R*tr*1.04,tyy=ryg*tr;
  for(let a=0;a<TAU;a+=.02){for(let q=0;q<4;q++){const x=Math.cos(a)*(tx+q),y=ty+Math.sin(a)*(tyy+q*.4);P(x,y,q===0?'#3e2512':q===3?'#a87a48':'#6b4423')}}
  for(let y=-tyy+1;y<tyy;y++){const w=tx*Math.sqrt(Math.max(0,1-(y/tyy)**2));for(let x=-w+1;x<w;x++)P(x,ty+y,'#1e140c')}
@@ -1022,7 +1033,7 @@ function frame(){
  fxGround(ox,oy);
  const list=[];
  STATIC.forEach(o=>{const[x,y]=toPx(o.u,o.v);list.push({y,d:()=>{
-  if(o.t==='yurt'){ell(X,x+4,y-12,50,16,'rgba(20,40,10,.25)');putY(bldY('yurt'),x,y)}
+  if(o.t==='yurt'){if(window.__malReady)homeDraw(x,y);else{ell(X,x+4,y-12,50,16,'rgba(20,40,10,.25)');putY(bldY('yurt'),x,y)}}
   else if(o.t==='coop'){ell(X,x+4,y,16,5,'rgba(20,40,10,.28)');putI(isoCoop(),x,y)}
   else if(o.t==='hay'){ell(X,x+2,y,14,3,'rgba(20,40,10,.28)');putB(bld('hay',hayDraw),x,y)}
   else if(o.t==='barn'){const L=WHI[S.wh],tot=Object.keys(P).reduce((q,k)=>q+S.store[k],0),fl=Math.min(4,Math.floor(tot/(cap()*6)*5+.5));ell(X,x+L.a*.5,y-2,L.a+L.b+6,(L.a+L.b)*.38,'rgba(20,40,10,.25)');putI(isoWH(S.wh,fl),x,y)}
@@ -1032,7 +1043,7 @@ function frame(){
   else if(o.t==='birch'||o.t==='poplar'){ell(X,x+3,y,8,2,'rgba(20,40,10,.3)');const key=o.t+SN+'_'+o.s.toFixed(2)+(S.home?S.home.reg:'');putB(bld(key,(g,a,b)=>(o.t==='birch'?birchDraw:poplarDraw)(g,a,b,SN,o.s)),x,y)}
   else{ell(X,x+2,y,9,2,'rgba(20,40,10,.3)');{const wn=SN===2;putB(bld('tree'+o.s+(wn?'w':''),(g,a,b)=>treeDraw(g,a,b,o.s,wn)),x,y)}}}})});
  for(const k in PENS)if(S.pen&&S.pen[k])drawFence(list,k);
- ustaList(list);goalsList(list);kiyizDraw();
+ ustaList(list);goalsList(list);uyList(list);kiyizDraw();waterGround();
  if(S.car<0&&S.trip){const q=Math.min(1,S.trip.t/TRIP),tp=S.trip.ph==='go'?.08+q*1.05:1.13-q*1.05,f=S.trip.ph==='go'?-1:1,[x,y]=pathPt(tp),ph=Math.floor(time*7)%6;list.push({y:y+6,d:()=>{ell(X,x,y+6,16,2,'rgba(10,30,5,.3)');put(spr('camelwalk'+ph,d=>camel(d,DEF.camel[0],ph,'walk'),f),Math.round(x),Math.round(y)+6,f)}})}
  if(S.car>=0){let tp=.08,f=1;if(S.trip){const q=Math.min(1,S.trip.t/TRIP);tp=S.trip.ph==='go'?.08+q*1.05:1.13-q*1.05;f=S.trip.ph==='go'?-1:1}
   const[x,y]=pathPt(tp);const lx=Math.round(x)+(f>0?14:-14),ly=Math.round(y)+8,ld=!!(S.trip&&S.trip.ph==='go');
@@ -1122,7 +1133,7 @@ function extraList(list){
  if(S.coop){const[x,y]=toPx(...POS.coop);list.push({y,d:()=>{ell(X,x+6,y,22,7,'rgba(20,40,10,.25)');putI(isoCoop2(),x,y)}})}
  famList(list);
 }
-function extraNight(N){X.globalCompositeOperation='lighter';[[...POS.yurt2,S.yurts>=2],[...POS.trader,S.trader]].forEach(([u,v,on])=>{if(!on)return;const[x,y]=toPx(u,v);ell(X,x,y+4,28,9,`rgba(120,70,20,${(.35*N).toFixed(2)})`);ell(X,x,y-8,7,9,`rgba(255,170,60,${(.5*N).toFixed(2)})`)});X.globalCompositeOperation='source-over'}
+function extraNight(N){X.globalCompositeOperation='lighter';if(window.__malReady&&S.uy>=6){const[x,y]=toPx(...POS.yurt);ell(X,x,y+2,46,14,`rgba(255,200,90,${(.3*N).toFixed(2)})`);ell(X,x-1,y-12,9,11,`rgba(255,220,120,${(.7*N).toFixed(2)})`);ell(X,x+54,y-46,5,5,`rgba(255,240,170,${(.5*N).toFixed(2)})`)}[[...POS.yurt2,S.yurts>=2],[...POS.trader,S.trader]].forEach(([u,v,on])=>{if(!on)return;const[x,y]=toPx(u,v);ell(X,x,y+4,28,9,`rgba(120,70,20,${(.35*N).toFixed(2)})`);ell(X,x,y-8,7,9,`rgba(255,170,60,${(.5*N).toFixed(2)})`)});X.globalCompositeOperation='source-over'}
 const EAG={x:WW*.5,y:34,st:'circle',a:0,tgt:null};
 function eagleDraw(){const ex=Math.round(EAG.x),ey=Math.round(EAG.y),up=EAG.st==='dive'?false:Math.floor(time*4)%3===0,d=D(X,ex,ey),col='#2a1d12';
  d.r(-3,0,7,2,col);d.r(4,-1,2,2,S.berkut?'#c8a050':'#e8dcc0');d.r(6,0,1,1,'#e8b83a');d.r(-5,1,2,1,col);
@@ -1139,11 +1150,12 @@ const CRAFT={shyrdak:{name:'Шырдак',need:'wool',n:6,time:30},kurut:{name:'
 const BABY={hen:'цыплёнок',goat:'козлёнок',sheep:'ягнёнок',cow:'телёнок',horse:'жеребёнок',yak:'телёнок яка',camel:'верблюжонок'};
 let birthT=35,hayT=0,hayWarn=0;
 const BABYT={hen:720,goat:1440,sheep:1440,cow:2880,horse:2880,yak:2880,camel:4320},BCH={hen:.15,goat:.25,sheep:.25,cow:.25,horse:.25,yak:.25,camel:.25},BINT={hen:6,goat:12,sheep:12,cow:12,horse:12,yak:12,camel:24};
+const DMS=864e5,GROWR={hen:3,goat:7,sheep:7,cow:15,horse:20,yak:15,camel:30},BINTR={hen:5,goat:12,sheep:12,cow:25,horse:30,yak:25,camel:45};
 function births(dt){birthT-=dt;if(birthT>0)return;birthT=25+Math.random()*15;const sn=season();if(sn===2||sn===1)return;
  ORDER.forEach(k=>{const ad=S.a.filter(a=>a.k===k&&!a.baby&&!a.sick);if(!ad.some(a=>a.m))return;const fem=ad.filter(a=>!a.m);
-  fem.forEach(mom=>{if(count(k)>=maxOf(k))return;if(k!=='hen'&&sn!==3)return;if(mom.lb!==undefined&&S.t-mom.lb<BINT[k]*DAY*.9)return;let ch=BCH[k]*(window.__malReady&&isOld(mom)?.5:1);if(mom.w!==undefined&&mom.w<.2)ch*=.3;if(S.pan&&S.pan.hungry)ch*=.7;if(Math.random()>=ch)return;
-   mom.lb=S.t;const n=(k==='sheep'&&Math.random()<.25)||(k==='goat'&&Math.random()<.3)?2:k==='hen'?2+Math.floor(Math.random()*3):1;for(let i=0;i<n&&count(k)<maxOf(k);i++){const b=mk(k);b.m=Math.random()<.5;b.u=Math.min(.97,mom.u+.02+i*.015);b.v=mom.v+.01;b.baby=BABYT[k];b.b=S.t;b.p=0;S.a.push(b);S.stat.births++}
-   const[x,y]=toPx(mom.u,mom.v);fly(x,y-30,n>1?`+${n} ${BABY[k]}`:'+1 '+BABY[k]);sfx('birth')})})}
+  fem.forEach(mom=>{if(count(k)>=maxOf(k))return;if(k!=='hen'&&sn!==3)return;if(mom.lr===undefined){mom.lr=Date.now()-Math.random()*BINTR[k]*DMS*.5;return}if(Date.now()-mom.lr<BINTR[k]*DMS)return;let ch=BCH[k]*(window.__malReady&&isOld(mom)?.5:1);if(mom.w!==undefined&&mom.w<.2)ch*=.3;if(S.pan&&S.pan.hungry)ch*=.7;if(Math.random()>=ch)return;
+   mom.lb=S.t;mom.lr=Date.now();const n=(k==='sheep'&&Math.random()<.2)||(k==='goat'&&Math.random()<.25)?2:k==='hen'?1+Math.floor(Math.random()*2):1;for(let i=0;i<n&&count(k)<maxOf(k);i++){const b=mk(k);b.m=Math.random()<.5;b.u=Math.min(.97,mom.u+.02+i*.015);b.v=mom.v+.01;b.baby=BABYT[k];b.br=Date.now();b.b=S.t;b.p=0;S.a.push(b);S.stat.births++}
+   const[x,y]=toPx(mom.u,mom.v);fly(x,y-30,n>1?`+${n} ${BABY[k]}`:'+1 '+BABY[k]);sfx('birth');toast(`Сүйүнчү! ${({hen:'Курица вывела',goat:'Коза принесла',sheep:'Овца принесла',cow:'Корова отелилась:',horse:'Кобыла ожеребилась:',yak:'Як принёс',camel:'Верблюдица принесла'})[k]} ${n>1?n+' '+BABY[k]:BABY[k]}. Вырастет через ${GROWR[k]} дн.`)})})}
 function adults(){return S.a.filter(a=>!a.baby).length}
 const ACH=[['bai','Бай','Накопить 100 000 сом',()=>S.money>=100000],['otara','Отара','30 овец',()=>count('sheep')>=30],['tabun','Табунщик','10 лошадей',()=>count('horse')>=10],['guard','Защитник','Прогнать 10 хищников',()=>S.stat.scared>=10],['master','Мастер','Сделать 10 изделий',()=>S.stat.made>=10],['lvl5','Мерген','Охотник 5 уровня',()=>!!S.hunt&&S.hunt.xp>=550],['aks','Уважение аксакала','Выполнить 5 заданий',()=>S.stat.quests>=5],['nomad','Кочевник','Пережить зиму',()=>S.stat.winters>=1],['fam','Большая семья','Двое детей в юрте',()=>!!S.fam&&kidsHere().length>=2],['kop','Көп балалуу','Пятеро детей',()=>!!S.fam&&S.fam.kids.length>=5],['toy','Той берди','Провести 3 тоя',()=>!!S.fam&&(S.fam.toys||0)>=3],['mergen','Мергенчи','Добыть 10 зверей на охоте',()=>(S.stat.hunt||0)>=10],['ilbirs','Илбирсти көрдүм','Увидеть снежного барса',()=>!!(S.hunt&&S.hunt.seen&&S.hunt.seen.bars)],['okuu','Отличник','Ребёнок отучился 30 дней',()=>!!S.fam&&S.fam.kids.some(k=>(k.att||0)>=30)],['rich','Миллионер жайлоо','Заработать 100 000 сом',()=>S.stat.earned>=100000],['birth','Приплод','10 новорождённых',()=>S.stat.births>=10],['breed','Селекционер','Лучшие породы у всех',()=>ORDER.every(k=>S.br[k]===BR[k].length-1)],['winter2','Жылуу үй','Пережить зиму без болезней',()=>(S.stat.winters||0)>=2],['well','Кудукчу','Вырыть колодец',()=>S.well],['pens','Хозяин кашаа','Все четыре загона',()=>ORDER.filter(k=>PEN_COST[k]).every(k=>S.pen[k])],['top','Лучший в области','Первое место в рейтинге своей области',()=>{const r=BOARD.filter(o=>S.home&&o.reg===S.home.reg);return!!(r.length>1&&r[0].id===UID)}]];
 function checkAch(){ACH.forEach(([id,n,,f])=>{if(!S.ach[id]&&f()){S.ach[id]=1;toast('Достижение: '+n);sfx('win')}})}
@@ -1187,7 +1199,7 @@ function waterFor(a){const[x,y]=toPx(a.u,a.v),win=season()===2,c=[];
  else{if(!win){const[lx,ly]=toPx(LAKE.u,LAKE.v);c.push(fromPx(lx+(x<lx?-20:20),ly+LAKE.ry+6));let best=null,bd=1e9;for(let t=0;t<=1;t+=.02){const[sx,sy]=streamPt(t);if(sy<MT+6)continue;const side=x<sx?-1:1,px=sx+side*(streamW(sy)+5),d=Math.hypot(px-x,sy-y);if(d<bd){bd=d;best=[px,sy]}}if(best)c.push(fromPx(...best))}
   if(S.well){const[wx,wy]=toPx(...POS.well);c.push(fromPx(wx+14,wy+6))}}
  let b=null,bd=1e9;c.forEach(p=>{const[px,py]=toPx(p[0],p[1]),d=Math.hypot(px-x,py-y);if(d<bd){bd=d;b=p}});return b}
-function ptA(a){let t=ptime(a.k);if(a.b!==undefined){const L=LIFE[a.k]*YEAR,ag=S.t-a.b;if(ag>L*.7)t*=1+Math.min(1,(ag-L*.7)/(L*.3))}if(S.tools){if(a.k==='sheep'||a.k==='goat')t/=[1,1.3,1.5][S.tools.kaichy];if(a.k==='horse')t/=[1,1.3,1.6][S.tools.saba]}if(a.w!==undefined&&a.w<.12)t*=2;if(inPen(a))t/=1.15;return t}
+function ptA(a){let t=ptime(a.k);if(window.__malReady){if(a.k==='cow'){if(!cowOK(a))return 1e9;if(S.cbarn>=3)t/=1.25}t/=waterF()}if(a.b!==undefined){const L=LIFE[a.k]*YEAR,ag=S.t-a.b;if(ag>L*.7)t*=1+Math.min(1,(ag-L*.7)/(L*.3))}if(S.tools){if(a.k==='sheep'||a.k==='goat')t/=[1,1.3,1.5][S.tools.kaichy];if(a.k==='horse')t/=[1,1.3,1.6][S.tools.saba]}if(a.w!==undefined&&a.w<.12)t*=2;if(inPen(a))t/=1.15;return t}
 function thirst(a,dt){if(a.k==='hen'||a.baby)return false;if(a.w===undefined)a.w=1;a.w=Math.max(0,a.w-dt/170);
  if(a.w<.3&&!a.dr){const s=waterFor(a);if(s)a.dr=s}
  if(a.dr){if(reduce){a.w=1;a.dr=null;return false}const d=step(a,a.dr[0],a.dr[1],T[a.k].sp*1.4,dt);if(d<5){a.w=1;a.dr=null;a.wait=2.5;a.tu=-1;const[x,y]=toPx(a.u,a.v);if(Math.random()<.4)fly(x,y-T[a.k].hh-8,'Пьёт')}return true}
@@ -1500,7 +1512,7 @@ $('millrow').addEventListener('click',e=>{const b=e.target.closest('[data-keep]'
 $('work').addEventListener('click',e=>{const b=e.target.closest('[data-craft]');if(!b||b.disabled)return;const k=b.dataset.craft,c=CRAFT[k];if(S.work[k]>=0||S.store[c.need]<c.n)return;S.store[c.need]-=c.n;S.work[k]=0;sfx('collect');renderUI()});
 document.querySelectorAll('.it').forEach(el=>{const c=pxCanvas(40,40,'ic');c.getContext('2d').drawImage(iconCan(el.dataset.p),0,0);el.querySelector('.slot').replaceWith(c)});
 $('tab-buy').innerHTML=[...ORDER.flatMap(k=>BR[k].length>1?['buy-'+k,'br-'+k]:['buy-'+k]),'f-pup','f-dog','f-cat'].map(cardHTML).join('');document.querySelectorAll('#tab-buy [id^=br-]').forEach(e=>e.classList.add('sub'));
-$('tab-build').innerHTML=['g-hst','g-mill','f-wh','b-coop','a-yurt','p-hen','p-goat','p-sheep','p-cow','p-horse','p-camel','f-well'].map(cardHTML).join('');
+$('tab-build').innerHTML=['h-uy','f-wh','w-water','c-barn','g-hst','g-mill','b-coop','a-yurt','p-hen','p-goat','p-sheep','p-cow','p-horse','p-camel','f-well'].map(cardHTML).join('');
 $('tab-storef').innerHTML=['f-car','f-benz','f-dz'].map(cardHTML).join('');
 $('qbox').innerHTML=cardHTML('q-claim');
 const CROP={pup:[-10,-17,26,18],goat:[-13,-29,31,31],yak:[-20,-34,47,36],camel:[-17,-46,45,48],cat:[-10,-14,20,16],hen:[-12,-26,25,28],sheep:[-17,-24,38,26],cow:[-19,-31,46,33],horse:[-19,-45,47,47],dog:[-13,-23,33,25],car:[-26,-24,45,26]};
@@ -1545,7 +1557,7 @@ function renderUI(){hudExtra();
  const ready=S.a.filter(a=>a.p>=1).length;
  $('collect').textContent=ready?`Собрать (${ready})`:'Собрать всё';$('collect').disabled=!ready;$('fcn').hidden=!ready;$('fcn').textContent=ready;$('fcollect').disabled=!ready;$('fcs').textContent=ready?`${ready} готово`:S.coop?'куры: сами':'пока нечего';
  const val=Object.keys(P).reduce((s,k)=>s+S.store[k]*pprice(k),0);
- $('neigh').textContent=val?`Соседу · ${fmt(val*neigh())}`:'Соседу';$('neigh').disabled=!val;$('aneigh').disabled=!val;$('ans').textContent=val?`+${fmt(val*neigh())} сом`:'склад пуст';{const ab=$('abaz'),bs=$('abs');ab.classList.toggle('go',!!S.trip);if(!carCap()){bs.textContent='нужна машина';ab.disabled=false}else if(S.trip){bs.textContent=(S.trip.ph==='go'?'едет · ':'обратно · ')+Math.ceil(TRIP-S.trip.t)+' с';ab.disabled=true}else{const ok=S.car<0||S.fuel[CAR_L[S.car][3]]>=CAR_L[S.car][4];bs.textContent=!ok?'нет бензина':val?`+${fmt(loadValue().v)} сом`:'склад пуст';ab.disabled=!val}}
+ $('neigh').textContent=val?`Соседу · ${fmt(val*neigh())}`:'Соседу';$('neigh').disabled=!val;$('aneigh').disabled=false;$('ans').textContent=val?`+${fmt(val*neigh())} сом`:'склад пуст';{const ab=$('abaz'),bs=$('abs');ab.classList.toggle('go',!!S.trip);if(!carCap()){bs.textContent='нужна машина';ab.disabled=false}else if(S.trip){bs.textContent=(S.trip.ph==='go'?'едет · ':'обратно · ')+Math.ceil(TRIP-S.trip.t)+' с';ab.disabled=true}else{const ok=S.car<0||S.fuel[CAR_L[S.car][3]]>=CAR_L[S.car][4];bs.textContent=!ok?'нет бензина':val?`+${fmt(loadValue().v)} сом`:'склад пуст';ab.disabled=!val}}
  const bz=$('bazaar');
  if(!carCap()){bz.textContent='Нужна машина';bz.disabled=true;$('sellnote').textContent=`Сосед платит ${Math.round(neigh()*100)}% цены. На базаре полная цена, но туда нужна машина (вкладка «Хозяйство»).`}
  else if(S.trip){bz.textContent=S.trip.ph==='go'?`Едет на базар · ${Math.ceil(TRIP-S.trip.t)} с`:`Возвращается · ${Math.ceil(TRIP-S.trip.t)} с`;bz.disabled=true;$('sellnote').textContent=S.car>=0?`${CAR_L[S.car][0]} везёт до ${CAR_L[S.car][1]} единиц товара.`:'Верблюды везут до 60 единиц, медленно, но без бензина.'}
@@ -1579,7 +1591,7 @@ function extraUI(){
  setCard('g-mill','Тегирмен (мельница)',S.mill?'Мелет муку: сколько нужно семье оставляет, лишнее на склад для продажи. Настройка в «Склад»':'Сама мелет 2 мешка муки в день: семье хватает, лишнее продаёте',S.mill?'Есть':fmt(MILL_P)+' сом',S.mill||S.money<MILL_P);
  millUI();
  setCard('f-cat',`Мышык (кошка) <span class="d">· ${S.cats||0}/2</span>`,'Ловит мышей (без неё мыши едят муку и сено) и змей (пугают кур). Дети с ней играют и меньше болеют',(S.cats||0)>=2?'Хватит':'800 сом',(S.cats||0)>=2||S.money<800);
- buildBadge();if(window.__malReady&&!$('sheet').hidden&&!$('sec-mal').hidden)oldRows();
+ if(window.__malReady)uyCards();buildBadge();if(window.__malReady&&!$('sheet').hidden&&!$('sec-mal').hidden)oldRows();
  if(!S.q)newQuest();const q=S.q,pr=Math.min(q.n,qprog(q)),ok=pr>=q.n;
  setCard('q-claim','Задание Чоң ата',`${q.txt}. Сделано ${fmt(pr)} из ${fmt(q.n)}. Срок: до дня ${q.dl||'—'}. Серия ${(S.qs||0)%3}/3, каждое третье ×2`,ok?'Забрать '+fmt(qReward()):fmt(qReward())+' сом',!ok);
  $('rec').textContent=`Рекорд: ${fmt(S.stat.maxMoney)} сом · заработано ${fmt(S.stat.earned)} · заданий ${S.stat.quests} · побед ${S.stat.wins}`;
@@ -1610,9 +1622,9 @@ function tap(e){
 }
 $('alert').onclick=()=>{const o=PR.find(o=>o.st==='hunt');if(!o)return;const[x,y]=toPx(o.u,o.v);camx=x-W/2;camy=y-H/2;clampCam()};
 $('collect').onclick=()=>{let n=0;S.a.forEach(a=>n+=collectOne(a,true));if(n)toast('Собрано: '+n);else toast('Склад полон, улучшите его');renderUI()};
-$('neigh').onclick=()=>{let v=0;for(const k in P){v+=S.store[k]*pprice(k);S.store[k]=0}v=Math.floor(v*neigh());S.money+=v;S.stat.earned+=v;sfx('coin');coinsFrom($('aneigh'),v);toast('Сосед заплатил '+fmt(v)+' сом');renderUI();save()};
+$('neigh').onclick=()=>{let v=0;for(const k in P){v+=(+S.store[k]||0)*pprice(k);S.store[k]=0}if(!v){toast('Склад пуст: сначала соберите продукты');return}v=Math.floor(v*neigh());S.money+=v;S.stat.earned+=v;sfx('coin');coinsFrom($('aneigh'),v);toast('Сосед заплатил '+fmt(v)+' сом');renderUI();save()};
 $('bazaar').onclick=()=>{if(!carCap()||S.trip)return;const{v,take}=loadValue();if(!v)return;if(S.car>=0){const ft=CAR_L[S.car][3],fn=CAR_L[S.car][4];if(S.fuel[ft]<fn){toast(`Нужно ${fn} л: ${FUEL[ft][0].toLowerCase()}. Заправьтесь (Склад → Машина)`);return}S.fuel[ft]-=fn}for(const p in take)S.store[p]-=take[p];S.trip={ph:'go',t:0,val:v,load:take};toast(S.car>=0?'Машина поехала на базар':'Караван верблюдов пошёл на базар');renderUI();save()};
-function buy(id){
+function buy(id){if(window.__malReady){const m=uyBlock(id);if(m){toast(m);return}}
  if(id.startsWith('buy-')){const k=id.slice(4),d=T[k];if(S.money<d.price||count(k)>=maxOf(k)||!unlocked(k))return;S.money-=d.price;const a=mk(k);{const ml=S.a.filter(x=>x.k===k&&x.m).length,fm=S.a.filter(x=>x.k===k&&!x.m).length;a.m=ml===0?true:fm===0?false:Math.random()<.25}a.u=.3;a.v=Math.max(.1,Math.min(.9,a.v));S.a.push(a);toast(d.name+' теперь ваша!')}
  if(id.startsWith('br-')){const k=id.slice(3),nx=BR[k][S.br[k]+1];if(!nx||S.money<nx[1]||!count(k))return;S.money-=nx[1];S.br[k]++;toast(`${T[k].pl} теперь породы «${nx[0]}»`);drawIcons()}
  if(id==='f-pup'){if(dogsN()>=DOG_MAX||S.money<PUP_PRICE)return;S.money-=PUP_PRICE;S.pups.push(S.t);syncDogs();toast('Күчүк прибежал на жайлоо!');sfx('birth')}
@@ -1683,7 +1695,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let last=performance.now(),acc=0,sv=0;
 function loop(now){
  const dt=Math.max(0,Math.min(.1,(now-last)/1000));last=now;time+=dt;S.t+=dt;acc+=dt;sv+=dt;
- for(const a of S.a){if(a.baby>0){a.baby-=dt;if(a.baby<=0)delete a.baby}else if(a.p<1&&!a.sick)a.p=Math.min(1,a.p+dt/ptA(a));const dr=thirst(a,dt);if(!reduce&&!dr){const[zu,zv]=zoneOf(a.k);walk(a,T[a.k].sp,zu,zv,dt,()=>1+Math.random()*4)}}
+ for(const a of S.a){if(a.baby>0){if(a.br){if(Date.now()-a.br>=GROWR[a.k]*DMS){delete a.baby;delete a.br}}else{a.baby-=dt;if(a.baby<=0)delete a.baby}}else if(a.p<1&&!a.sick)a.p=Math.min(1,a.p+dt/ptA(a));const dr=thirst(a,dt);if(!reduce&&!dr){const[zu,zv]=zoneOf(a.k);walk(a,T[a.k].sp,zu,zv,dt,()=>1+Math.random()*4)}}
  sickness(dt);market();millTick(dt);if(window.__malReady)bubTick(dt);if(Math.floor(S.t)%5===0&&Math.floor(S.t-dt)%5!==0)pupGrow();
  if(!reduce)CATS.forEach(o=>walk(o,6,[.08,.22],[.22,.4],dt,()=>2+Math.random()*5));
  if(!reduce&&!herAway())walk(HER,14,[.08,.92],[.15,.95],dt,()=>2+Math.random()*5);
@@ -1767,9 +1779,9 @@ function bubLines(who){const sn=season(),L=[],rd=k=>S.a.some(a=>a.k===k&&a.p>=1&
  if(who==='aks'){const m=MAKAL[Math.floor(Math.random()*MAKAL.length)];L.push((m[0]+m[1]).length>72?m[0]:m[0]+' '+m[1]);
   if(sn<2&&S.hay<hayNeed()*15&&hayNeed())L.push('Кыш камын жай ойло: сена на зиму мало!');if(old)L.push(`Старых голов: ${old}. Продай, пока платят`);if(full)L.push('Склад полон — вези на базар');
   if(PR.length)L.push('Карышкыр келди! Прогони хищника!');if(sn===3)L.push('Весна — окот. Береги молодняк');if(S.loan)L.push('Карыз — уйкуну качырат. Долг верни вовремя')}
- else if(who==='wife'){if(rd('cow'))L.push('Сейчас бы чаю с молоком… подою корову');if(rd('hen'))L.push('Куры снеслись — яички собрать!');if(foodDays()<2)L.push('Мука кончается, надо купить');if(sn===2)L.push('Холодно… дров бы ещё');
+ else if(who==='wife'){if(count('cow')&&!S.cbarn)L.push('Коровам сарай нужен, без него молока нет!');if(rd('cow'))L.push('Сейчас бы чаю с молоком… подою корову');if(rd('hen'))L.push('Куры снеслись — яички собрать!');if(foodDays()<2)L.push('Мука кончается, надо купить');if(sn===2)L.push('Холодно… дров бы ещё');
   L.push('Боорсок пожарю к вечеру','Каймак бы с лепёшкой…');if(S.store.wool>=6)L.push('Шерсти много — шырдак сошью');if(count('horse')&&rd('horse'))L.push('Кымыз поспел, свежий!')}
- else if(who==='her'){L.push('Малды жайытка айдайын','Эх, на охоту бы сходить…');if(S.money<500)L.push('Денег мало… продам что-нибудь');if(count('horse'))L.push('Атты токуп, алыска барам');if(sn===1)L.push('Осень — пора на базар')}
+ else if(who==='her'){if((S.water||1)<=2)L.push('Суу ташып келейин — за водой схожу с вёдрами');if(window.__malReady&&waterF()<1)L.push('Скоту воды не хватает, надо колодец получше');if(S.uy===1)L.push('Палатка холодная… юрту бы поставить');L.push('Малды жайытка айдайын','Эх, на охоту бы сходить…');if(S.money<500)L.push('Денег мало… продам что-нибудь');if(count('horse'))L.push('Атты токуп, алыска барам');if(sn===1)L.push('Осень — пора на базар')}
  else if(who==='kid'){L.push('Апа, курсак ачты!','Кийизде ойнойлу!','Ата, мени да ала кет!','Козу хочу погладить!');if(S.a.some(a=>a.baby))L.push('Смотри, малыш родился!');if(sn===2)L.push('Кар! Кар жаады!');if(CATS.length)L.push('Мышык, кел бери!')}
  return L}
 function bubPick(){const C=[];if(!herAway())C.push({who:'her',o:HER,h:58});C.push({who:'aks',pos:POS.aks,h:62});
@@ -1879,6 +1891,54 @@ function fishLoop(now){if(!FI)return;const dt=Math.min(.1,(now-FI.last)/1000);FI
  FI.raf=requestAnimationFrame(fishLoop)}
 // entry buttons in «Ещё»
 {const box=$('tab-quest'),w=document.createElement('div');w.className='funrow';const a=el('button','',''),b=el('button','','');a.innerHTML='<b>🍞 Той дасторкону</b><small>три в ряд</small>';b.innerHTML='<b>🎣 Балык уулоо</b><small>рыбалка на озере</small>';a.onclick=m3Open;b.onclick=fishOpen;w.append(a,b);box.prepend(w)}
+
+
+// ---------- Үй (home) levels, water, cow barn ----------
+const UY=[['Чатыр (палатка)',0,'Начало: старая палатка'],['Ак боз үй',1000,'Белая юрта без узоров. Открывает коз и овец'],['Оюлуу боз үй',10000,'Юрта с орнаментом. Открывает коров и сарай'],['Чоң боз үй',60000,'Большая юрта. Открывает лошадей и мельницу'],['Ак өргө',200000,'Богатая белая юрта. Открывает яков и верблюдов'],['Ак өргө + электр',600000,'Солнечная панель и свет ночью. Всё открыто']];
+const UYNEED={hen:1,goat:2,sheep:2,cow:3,horse:4,yak:5,camel:5};
+const WATER=[['Чака (вёдра)',0,10],['Көтөргүч и бочка',6000,25],['Кудук (колодец)',20000,50],['Насос',60000,100],['Суу түтүгү (трубы)',180000,1e9]];
+const CBARN=[['Нет сарая',0,0],['Уй сарай',30000,10],['Чоң сарай',75000,20],['Таш сарай',165000,40]],CBUY=[0,3,4,5];
+POS.cbarn=[.59,.4];
+function waterF(){const n=S.a.reduce((s,a)=>s+(a.baby?0:a.k==='hen'?.25:1),0),c=WATER[Math.min(5,S.water||1)-1][2];return n<=c?1:Math.max(.4,c/n)}
+function cowOK(a){if(!S.cbarn)return false;const cows=S.a.filter(x=>x.k==='cow'&&!x.baby);return cows.indexOf(a)<CBARN[S.cbarn][2]}
+function uyName(l){return UY[l-1][0]}
+function uyBlock(id){const need=lv=>S.uy<lv?`Сначала улучшите Үй до ${lv} уровня (${uyName(lv)})`:'';
+ if(id.startsWith('buy-')){const k=id.slice(4);return need(UYNEED[k]||1)}
+ if(id.startsWith('p-')){const k=id.slice(2);return need([1,2,4][penLv(k)]||6)}
+ if(id==='f-wh')return need(S.wh+2);if(id==='g-hst')return need((S.hstore||0)+2);if(id==='g-mill')return need(4);
+ if(id==='w-water')return need((S.water||1)+1);if(id==='c-barn')return need(CBUY[(S.cbarn||0)+1]||6);return ''}
+function homeDraw(x,y){const L=S.uy||1;
+ if(L===1){putY(bldY('tent'),x,y);return}
+ const sc=L>=5?1.28:L===4?1.14:1,img=L===2?bldY('yurtP','#efe7d6',1):L>=5?bldY('yurtG','#d9a820'):bldY('yurt');
+ ell(X,x+4,y-12,50*sc,16*sc,'rgba(20,40,10,.25)');X.drawImage(img,x-75*sc,y-118*sc,150*sc,130*sc);
+ if(L>=6){const d=D(X,x+56,y-4,1);d.r(-1,-22,2,22,'#5a5f66');d.box(-14,-34,28,12,'#2a4a8a');for(let i=-13;i<14;i+=7)d.r(i,-34,.6,12,'#8ab4e8');d.r(-14,-28,28,.6,'#8ab4e8');d.r(-14,-34,28,1,'#c8d8f0');
+  d.r(-2,-40,1,6,'#3a3a3a');d.f(-2,-42,'#fff6c0',2,2);X.strokeStyle='#2a2a2a';X.lineWidth=.6;X.beginPath();X.moveTo(x+56,y-26);X.quadraticCurveTo(x+30,y-20,x+8,y-34);X.stroke()}}
+function waterGround(){const[x,y]=toPx(...POS.well),W=S.water||1;
+ if(W<=2){const d=D(X,x,y,1);d.box(-6,-5,5,5,'#6a7a8a');d.r(-6,-5,5,1,'#a8b4c0');d.r(-5,-4.5,3,.8,'#4a92c4');d.box(1,-5,5,5,'#6a7a8a');d.r(1,-5,5,1,'#a8b4c0');d.line(-6,-5,-3.5,-9,'#3a3a3a');d.line(-1,-5,-3.5,-9,'#3a3a3a');
+  if(W===2){d.box(8,-12,10,12,'#7a4a24');d.r(8,-12,10,1.2,'#a86a34');d.r(8,-8,10,1,'#3a3a3a');d.r(8,-3,10,1,'#3a3a3a');d.line(-12,-14,8,-14,'#8a5a30')}}
+ if(W>=4){const d=D(X,x+16,y+2,1);d.box(-3,-14,6,14,'#c8102e');d.r(-3,-14,6,1.5,'#e85a5a');d.r(3,-10,6,1.5,'#888');d.line(-3,-16,-8,-20,'#555')}
+ if(W>=5){X.fillStyle='#7a8088';for(const k in PENS){if(!penLv(k))continue;const[u0,,v0]=PENS[k],[tx,ty]=toPx(u0+.03,v0+.06),n=Math.ceil(Math.hypot(tx-x,ty-y)/1.5);for(let i=0;i<=n;i++){const px=x+(tx-x)*i/n,py=y+(ty-y)*i/n;X.fillRect(Math.round(px),Math.round(py),1.5,1.5)}}}}
+function cbarnBld(lv){return isoBld('cbarn'+lv,lv>=3?110:96,lv>=3?86:76,lv>=3?55:48,lv>=3?66:58,(P,cx,cy)=>isoHouse(P,cx,cy,{a:lv>=3?26:lv===2?22:18,b:lv>=3?15:13,h:lv>=3?16:13,rh:lv>=3?11:9,wall:lv>=3?'stone':'plank',roof:'tin',doors:[{s:lv>=3?10:7,w:lv>=3?12:10,h:lv>=3?13:11,dbl:1}],wins:lv>=2?[{s:2,t:6,w:4,h:4}]:[],ov:2,sd:61+lv}))}
+function uyList(list){if(S.cbarn){const[x,y]=toPx(...POS.cbarn);list.push({y,d:()=>{ell(X,x+6,y,30,9,'rgba(20,40,10,.25)');putI(cbarnBld(S.cbarn),x,y)}})}}
+function uyAvail(o){const U=UY[S.uy];if(U&&S.money>=U[1])o.uy=1;const W=WATER[S.water||1];if(W&&S.money>=W[1]&&S.uy>=(S.water||1)+1)o.water=1;const B=CBARN[(S.cbarn||0)+1];if(B&&count('cow')&&S.money>=B[1]&&S.uy>=CBUY[(S.cbarn||0)+1])o.cbarn=1}
+function uyIcons(){setIcon('h-uy',132,116,g=>{g.imageSmoothingEnabled=false;const L=Math.min(6,(S.uy||1)+1),img=L===1?bldY('tent'):L===2?bldY('yurtP','#efe7d6',1):L>=5?bldY('yurtG','#d9a820'):bldY('yurt');g.drawImage(img,10*K,30*K,130*K,94*K,4,4,124,90);if(L>=6){g.fillStyle='#2a4a8a';g.fillRect(100,58,28,12);g.fillStyle='#8ab4e8';g.fillRect(100,63,28,1)}});
+ setIcon('w-water',132,116,g=>{const d=D(g,16.5,16,4),W=Math.min(5,(S.water||1)+1);if(W>=3){d.b(0,4,9,4,'#8a877e');d.box(-8,-8,2,12,'#6b4423');d.box(6,-8,2,12,'#6b4423');d.box(-9,-9,18,2,'#5a3618');d.b(0,2,6,2,'#2a3a4a')}else{d.box(-8,-2,7,8,'#6a7a8a');d.r(-8,-2,7,1.5,'#a8b4c0');d.box(2,-6,9,12,'#7a4a24');d.r(2,-6,9,1.5,'#a86a34')}if(W>=4){d.box(9,-4,4,10,'#c8102e')}if(W>=5){d.r(-14,10,28,1.5,'#7a8088')}});
+ setIcon('c-barn',132,116,g=>{g.imageSmoothingEnabled=false;const o=cbarnBld(Math.max(1,Math.min(3,(S.cbarn||0)+1)));g.drawImage(o.c,0,0,o.c.width,o.c.height,6,4,120,120*o.h/o.w)})}
+function uyCards(){const L=S.uy||1,U=UY[L];
+ setCard('h-uy',`Үй: ${uyName(L)} <span class="d">· ${L}/6</span>`,U?`Дальше «${U[0]}»: ${U[2]}`:'Самый богатый дом на жайлоо',U?fmt(U[1])+' сом':'Готово',!U||S.money<U[1]);
+ const W=S.water||1,WN=WATER[W];setCard('w-water',`Вода: ${WATER[W-1][0]} <span class="d">· ${W}/5</span>`,`Поит ${WATER[W-1][2]>1e6?'сколько угодно':'до '+WATER[W-1][2]} голов${waterF()<1?' — воды не хватает, скот даёт меньше!':''}.${WN?` Дальше «${WN[0]}»: ${WN[2]>1e6?'без лимита':'до '+WN[2]}`:''}`,WN?(S.uy<W+1?'Үй '+(W+1):fmt(WN[1])+' сом'):'Готово',!WN||S.money<WN[1]||S.uy<W+1);
+ const B=S.cbarn||0,BN=CBARN[B+1];setCard('c-barn',`Уй сарай <span class="d">· ${B}/3</span>`,(B?`Сейчас «${CBARN[B][0]}»: доятся до ${CBARN[B][2]} коров. `:'Без сарая коровы НЕ дают молоко! ')+(BN?`Дальше «${BN[0]}»: до ${BN[2]} коров${B+1===3?', надои +25%':''}`:''),BN?(S.uy<CBUY[B+1]?'Үй '+CBUY[B+1]:fmt(BN[1])+' сом'):'Готово',!BN||S.money<BN[1]||S.uy<CBUY[B+1]);
+ ORDER.forEach(k=>{if(S.uy<UYNEED[k]&&$('buy-'+k))setCard('buy-'+k,`${T[k].name}`,`Откроется, когда Үй станет «${uyName(UYNEED[k])}» (${UYNEED[k]} ур.)`,'Үй '+UYNEED[k],true,true)});
+ const lk=(id,lv)=>{if(S.uy<lv&&$(id)){const b=$(id).querySelector('button');b.textContent='Үй '+lv;b.disabled=true}};
+ ['hen','goat','sheep','cow','horse','camel'].forEach(k=>{if(penLv(k)<PEN_MAX[k])lk('p-'+k,[1,2,4][penLv(k)])});
+ if(S.wh<WH_COST.length)lk('f-wh',S.wh+2);if((S.hstore||0)<3)lk('g-hst',(S.hstore||0)+2);if(!S.mill)lk('g-mill',4)}
+document.addEventListener('click',e=>{const b=e.target.closest('#h-uy button,#w-water button,#c-barn button');if(!b||b.disabled)return;const id=b.closest('.card').id;
+ if(id==='h-uy'){const U=UY[S.uy];if(!U||S.money<U[1])return;S.money-=U[1];S.uy++;if(S.uy>=2&&S.yurts<1)S.yurts=1;toast(S.uy===2?'Палатку сменили на белую боз үй!':`Үй теперь: ${uyName(S.uy)}`);sfx('win');coinsFrom(b,U[1]);
+  showPop('Жаңы үй!',[`Теперь у вас «${uyName(S.uy)}».`,UY[S.uy-1][2]+'.'],null)}
+ if(id==='w-water'){const W=WATER[S.water||1];if(!W||S.money<W[1]||S.uy<(S.water||1)+1)return;S.money-=W[1];S.water=(S.water||1)+1;S.well=S.water>=3;toast('Вода: '+WATER[S.water-1][0]);sfx('hay')}
+ if(id==='c-barn'){const B=CBARN[(S.cbarn||0)+1];if(!B||S.money<B[1]||S.uy<CBUY[(S.cbarn||0)+1])return;S.money-=B[1];S.cbarn=(S.cbarn||0)+1;toast('Построили: '+B[0]+' — коровы дают молоко');sfx('win')}
+ uyIcons();renderUI();save()});
+uyIcons();setTimeout(uyIcons,800);
 
 // ---------- family dreams: long goals ----------
 const GOALS=[{id:'toi',n:'Чоң той для всего айыла',c:150000,r:'Айыл уважает: родня подарит 3 овцы'},
@@ -2102,7 +2162,7 @@ function herAway(){return!!(S.hunt&&(S.hunt.trip||S.chop)||isBed('herder'))}
   Object.keys(oldcl).forEach(id=>{clo(id).l=1});delete S.pan.cl;if(H0.lic!==undefined)S.hunt.lic=yearId();S.tut=TUT.length;S.v=2}
  if(!S.med)S.med={kit:1,drug:0};if(S.wood===undefined)S.wood=10;S.debt=0;if(S.qs===undefined)S.qs=0;if(!S.tf)S.tf={};if(S.tut===undefined)S.tut=0;if(S.tut>TUT.length)S.tut=TUT.length;S.cl=S.cl||{};S.hp=S.hp||{};
  Object.keys(S.cl).forEach(id=>clo(id));
- S.fam.kids.forEach(k=>{if(k.sick>0){pp(k.id).ill='fever';k.sick=0}});ORDER.forEach(k=>{if(S.br[k]===undefined)S.br[k]=0});if(S.cats===undefined)S.cats=0;if(NOTRADE)S.trade=S.trader?4:S.asell?1:0;if(NOCARV&&S.car>=0)S.car++;for(const k in S.pen)if(S.pen[k]===true)S.pen[k]=2;if(S.fence){const r=[0,5000,25000,85000][S.fence];S.money+=r;S.fence=0;setTimeout(()=>toast(`Общий забор заменили улучшением загонов: вернули ${fmt(r)} сом`),4000)}S.carV=1;if(!S.pups)S.pups=[];if(S.trade>0){const r=[0,3000,15000,55000,135000][S.trade]||0;S.money+=r;S.trade=0;S.asell=false;setTimeout(()=>toast(`Апа больше не торгует сама — продаёте вы. Вернули ${fmt(r)} сом за торговлю`),5000)}if(S.auto===undefined)S.auto=true;S.a.forEach(a=>{if(a.b===undefined)a.b=S.t-LIFE[a.k]*YEAR*(a.baby?0:.08+Math.random()*.35)});S.tools=Object.assign({chalgy:0,airy:0,balta:0,kaichy:0,saba:0,kazan:0,sep:0,karmak:0},S.tools||{});if(S.work.kaymak===undefined)S.work.kaymak=-1;if(S.fence===undefined)S.fence=0;for(const k in P)if(S.store[k]===undefined)S.store[k]=0;window.__survReady=1})();
+ S.fam.kids.forEach(k=>{if(k.sick>0){pp(k.id).ill='fever';k.sick=0}});ORDER.forEach(k=>{if(S.br[k]===undefined)S.br[k]=0});if(S.cats===undefined)S.cats=0;if(NOTRADE)S.trade=S.trader?4:S.asell?1:0;if(NOCARV&&S.car>=0)S.car++;for(const k in S.pen)if(S.pen[k]===true)S.pen[k]=2;if(S.fence){const r=[0,5000,25000,85000][S.fence];S.money+=r;S.fence=0;setTimeout(()=>toast(`Общий забор заменили улучшением загонов: вернули ${fmt(r)} сом`),4000)}S.carV=1;if(!S.pups)S.pups=[];if(NOUY){const UN={hen:1,goat:2,sheep:2,cow:3,horse:4,yak:5,camel:5};S.uy=Math.max(2,S.yurts>=2?3:2,...ORDER.map(k=>count(k)?UN[k]:1));S.uyV=1;S.water=S.well?3:1;S.cbarn=count('cow')?1:0}if(S.trade>0){const r=[0,3000,15000,55000,135000][S.trade]||0;S.money+=r;S.trade=0;S.asell=false;setTimeout(()=>toast(`Апа больше не торгует сама — продаёте вы. Вернули ${fmt(r)} сом за торговлю`),5000)}if(S.auto===undefined)S.auto=true;S.a.forEach(a=>{if(a.b===undefined)a.b=S.t-LIFE[a.k]*YEAR*(a.baby?0:.08+Math.random()*.35)});S.tools=Object.assign({chalgy:0,airy:0,balta:0,kaichy:0,saba:0,kazan:0,sep:0,karmak:0},S.tools||{});if(S.work.kaymak===undefined)S.work.kaymak=-1;if(S.fence===undefined)S.fence=0;for(const k in P)if(S.store[k]===undefined)S.store[k]=0;window.__survReady=1})();
 $('tutagain').onclick=()=>{S.tutOff=0;S.tut=0;tutShown=-1;closeSheet();toast('Чоң ата снова всё расскажет')};
 $('lfam').onclick=()=>openSheet('fam');$('lshop').onclick=()=>openSheet('shop');$('lcloth').onclick=()=>openSheet('cloth');$('questb').onclick=()=>{const q=S.q;if(q&&qprog(q)>=q.n)claimQuest();else grandTap()};$('huntb').onclick=()=>openSheet('hunt');
 $('asell').onclick=()=>{S.asell=!S.asell;toast(S.asell?'Апа будет каждый вечер продавать излишки соседу':'Апа больше не продаёт сама');renderUI();save()};
@@ -2220,8 +2280,8 @@ function ustaList(list){
   X.strokeStyle='#6b4423';X.lineWidth=2;X.beginPath();X.ellipse(wx,wy,7,13,0,0,6.283);X.stroke();X.fillStyle='#3a2210';X.fillRect(wx-1,wy-1,3,3);
   if(!reduce&&Math.floor(time*6)%2){X.fillStyle='rgba(220,240,255,.8)';X.fillRect(wx-6,wy+12,3,1);X.fillRect(wx+4,wy+11,2,1)}}})}}
 
-function upgAvail(){const o={};const wc=WH_COST[S.wh];if(wc!==undefined&&S.money>=wc)o.wh=1;if(!S.coop&&S.money>=4000)o.coop=1;
- if(S.yurts<4&&S.money>=60000&&(S.yurts<2||needYurt()))o.yurt=1;if(!S.well&&S.money>=WELL_COST)o.well=1;{const H=HSTORE[(S.hstore||0)+1];if(H&&S.money>=H[1])o.hstore=1}if(!S.mill&&S.money>=MILL_P)o.mill=1;ORDER.forEach(k=>{if(PEN_COST[k]&&penLv(k)<PEN_MAX[k]&&count(k)&&S.money>=penCost(k))o['p'+k]=1});return o}
+function upgAvail(){const o={};const wc=WH_COST[S.wh];if(wc!==undefined&&S.money>=wc&&S.uy>=S.wh+2)o.wh=1;uyAvail(o);if(!S.coop&&S.money>=4000)o.coop=1;
+ if(S.yurts<4&&S.money>=60000&&(S.yurts<2||needYurt()))o.yurt=1;if(!S.well&&S.money>=WELL_COST)o.well=1;{const H=HSTORE[(S.hstore||0)+1];if(H&&S.money>=H[1]&&S.uy>=(S.hstore||0)+2)o.hstore=1}if(!S.mill&&S.money>=MILL_P&&S.uy>=4)o.mill=1;ORDER.forEach(k=>{if(PEN_COST[k]&&penLv(k)<PEN_MAX[k]&&count(k)&&S.money>=penCost(k)&&S.uy>=[1,2,4][penLv(k)])o['p'+k]=1});return o}
 function needYurt(){return kidsHere().some(k=>k.g==='m'&&yrs(k.b)>=19&&!k.ev.wed)&&S.yurts<2+(S.fam.kel||0)}
 function goldArrow(x,y){const b=Math.sin(time*3.2)*5,p=(time*1.1)%1;X.save();
  ell(X,x,y+6,8+p*14,(8+p*14)/3,`rgba(242,196,64,${(.55*(1-p)).toFixed(2)})`);ell(X,x,y+6,7,2.5,'rgba(90,58,0,.35)');
@@ -2231,10 +2291,10 @@ function goldArrow(x,y){const b=Math.sin(time*3.2)*5,p=(time*1.1)%1;X.save();
  X.fillStyle='rgba(255,255,255,.85)';X.fillRect(-3,-15,2,8);X.fillRect(-3,-5,2,10);
  for(let i=0;i<3;i++){const an=time*2+i*2.094,sx=Math.cos(an)*17,sy=-6+Math.sin(an)*9,tw=(Math.sin(time*7+i*2)+1)/2;if(tw>.4){X.fillStyle=`rgba(255,246,190,${tw.toFixed(2)})`;X.fillRect(sx-.5,sy-2.5,1.5,6);X.fillRect(sx-2.5,sy-.5,6,1.5)}}
  X.restore()}
-function drawArrows(){const o=upgAvail();const at=(u,v,dy)=>{const[x,y]=toPx(u,v);goldArrow(x,y-dy)};if(o.wh)at(...POS.barn,WHI[S.wh].hh+WHI[S.wh].rh+26);if(o.coop)at(...POS.coop,40);if(o.trade)at(...POS.yurt,84);if(o.yurt)at(...POS.yurt2,70);if(o.fence)at(-.01,.62,30);if(o.hstore)at(...(S.hstore?POS.hstore:POS.barn),S.hstore?60:90);if(o.mill)at(...POS.mill,64)}
-function arrowTap(mx,my){const o=upgAvail();const hit=(u,v,dy)=>{const[x,y]=toPx(u,v);return Math.hypot(mx-x,my-(y-dy-12))<26};if((o.wh&&hit(...POS.barn,WHI[S.wh].hh+WHI[S.wh].rh+26))||(o.coop&&hit(...POS.coop,40))||(o.trade&&hit(...POS.yurt,84))||(o.yurt&&hit(...POS.yurt2,70))||(o.fence&&hit(-.01,.62,30))||(o.hstore&&hit(...(S.hstore?POS.hstore:POS.barn),S.hstore?60:90))||(o.mill&&hit(...POS.mill,64))){openSheet('build');return true}return false}
+function drawArrows(){const o=upgAvail();const at=(u,v,dy)=>{const[x,y]=toPx(u,v);goldArrow(x,y-dy)};if(o.wh)at(...POS.barn,WHI[S.wh].hh+WHI[S.wh].rh+26);if(o.coop)at(...POS.coop,40);if(o.trade)at(...POS.yurt,84);if(o.yurt)at(...POS.yurt2,70);if(o.fence)at(-.01,.62,30);if(o.hstore)at(...(S.hstore?POS.hstore:POS.barn),S.hstore?60:90);if(o.mill)at(...POS.mill,64);if(o.uy)at(...POS.yurt,96);if(o.water)at(...POS.well,46);if(o.cbarn)at(...POS.cbarn,56)}
+function arrowTap(mx,my){const o=upgAvail();const hit=(u,v,dy)=>{const[x,y]=toPx(u,v);return Math.hypot(mx-x,my-(y-dy-12))<26};if((o.wh&&hit(...POS.barn,WHI[S.wh].hh+WHI[S.wh].rh+26))||(o.coop&&hit(...POS.coop,40))||(o.trade&&hit(...POS.yurt,84))||(o.yurt&&hit(...POS.yurt2,70))||(o.fence&&hit(-.01,.62,30))||(o.hstore&&hit(...(S.hstore?POS.hstore:POS.barn),S.hstore?60:90))||(o.mill&&hit(...POS.mill,64))||(o.uy&&hit(...POS.yurt,96))||(o.water&&hit(...POS.well,46))||(o.cbarn&&hit(...POS.cbarn,56))){openSheet('build');return true}return false}
 function buildBadge(){const n=Object.keys(upgAvail()).length;const b=document.querySelector('.nav button[data-sheet=build]');if(!b)return;let s=b.querySelector('.up');if(!s){s=el('b','up','⬆');b.append(s)}s.hidden=!n;
- const map={'g-hst':'hstore','g-mill':'mill','g-fence':'fence','f-wh':'wh','t-up':'trade','b-coop':'coop','a-yurt':'yurt','f-well':'well','p-hen':'phen','p-sheep':'psheep','p-cow':'pcow','p-horse':'phorse'};const o=upgAvail();for(const id in map){const e=$(id);if(e)e.classList.toggle('can',!!o[map[id]])}}
+ const map={'h-uy':'uy','w-water':'water','c-barn':'cbarn','g-hst':'hstore','g-mill':'mill','g-fence':'fence','f-wh':'wh','t-up':'trade','b-coop':'coop','a-yurt':'yurt','f-well':'well','p-hen':'phen','p-sheep':'psheep','p-cow':'pcow','p-horse':'phorse'};const o=upgAvail();for(const id in map){const e=$(id);if(e)e.classList.toggle('can',!!o[map[id]])}}
 
 // ---------- economy: costlier world, smaller income; ageing herd; bank ----------
 const YURT_P=90000,CM=1.5,IM=.8;
@@ -2290,7 +2350,7 @@ let POPCB=null;
 function showPop(title,lines,cb,extra){$('popt').textContent=title;const b=$('popb');b.textContent='';if(extra)b.append(extra);lines.forEach(l=>b.append(el('p','',l)));POPCB=cb||null;$('pop').hidden=false;sfx('win')}
 $('popok').onclick=()=>{$('pop').hidden=true;const f=POPCB;POPCB=null;if(f)f()};
 // daily gift: 7 days in a row
-function babyGift(k){if(count(k)<maxOf(k)){const a=mk(k);a.baby=BABYT[k];a.b=S.t;a.p=0;a.u=.3;a.v=.6;S.a.push(a)}else S.money+=Math.round(T[k].price/2)}
+function babyGift(k){if(count(k)<maxOf(k)){const a=mk(k);a.baby=BABYT[k];a.br=Date.now();a.b=S.t;a.p=0;a.u=.3;a.v=.6;S.a.push(a)}else S.money+=Math.round(T[k].price/2)}
 const DGIFT=Array.from({length:30},(_,i)=>{const d=i+1;
  if(d===30)return['Жеребёнок + 50 000',()=>{babyGift('horse');S.money+=50000}];
  if(d%7===0)return[['','Ягнёнок','Козлёнок','Телёнок','2 ягнёнка'][d/7],()=>{const k=[0,'sheep','goat','cow','sheep'][d/7];babyGift(k);if(d===28)babyGift('sheep')}];
@@ -2340,7 +2400,7 @@ $('shclose').onclick=closeSheet;
 {let sy=null;const h=$('shead');h.addEventListener('pointerdown',e=>{sy=e.clientY;try{h.setPointerCapture(e.pointerId)}catch(_){}});h.addEventListener('pointerup',e=>{if(sy!==null&&e.clientY-sy>50)closeSheet();sy=null});h.addEventListener('pointercancel',()=>{sy=null})}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&CUR)closeSheet()});
 $('fcollect').onclick=()=>$('collect').onclick();
-$('aneigh').onclick=()=>{if(!$('neigh').disabled)$('neigh').onclick()};
+$('aneigh').onclick=()=>{try{$('collect').onclick()}catch(e){}$('neigh').onclick()};
 $('abaz').onclick=()=>{if(!carCap()){openSheet('store');toast('Сначала купите машину');return}if(S.trip)return;$('bazaar').onclick()};
 {const g=$('abi').getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(trkC('t0_wool_0',(d,P)=>truck2(d,P,0,{wool:1},0)),18*K,26*K,64*K,30*K,0,10,40,19)}
 {const d=D($('ani').getContext('2d'),10,11,2);d.b(-3,3,6,4,'#c9a56b',{t:'felt'});d.r(-6,-2,7,2,'#8a5a30');d.b(5,2,4.5,4.5,'#e8b83a');d.r(3.5,0.5,3,1,'#a87a20');d.b(5,-5,3,3,'#f2cc5a')}
@@ -2349,7 +2409,7 @@ function navIcons(){const cs=[...document.querySelectorAll('.nav canvas')],set=(
  const crop=(g,img,sx,sy,sw,sh)=>{const s=Math.min(96/sw,72/sh);g.drawImage(img,sx,sy,sw,sh,(96-sw*s)/2,(72-sh*s)/2,sw*s,sh*s)};
  set(0,g=>{const o=isoWH(1,2);crop(g,o.c,0,0,o.c.width,o.c.height)});
  set(1,g=>crop(g,spr('icsheep0',d=>DRAW.sheep(d,{k:'sheep',vr:0,s:5},0,'idle'),1),(AX-17)*K,(AY-24)*K,38*K,26*K));
- set(2,g=>{const o=isoCoop2();crop(g,o.c,0,0,o.c.width,o.c.height)});
+ set(2,g=>{g.imageSmoothingEnabled=false;const R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};R(43,26,10,40,'#5a3618');R(45,26,6,40,'#a86a34');R(46,26,2,40,'#c8884a');R(43,56,10,3,'#3a2010');R(43,60,10,3,'#3a2010');R(26,10,44,18,'#3a3e44');R(28,12,40,14,'#8a9098');R(28,12,40,4,'#c8ccd0');R(28,22,40,4,'#5a5f66');R(22,13,6,12,'#6a6f76');R(41,8,14,4,'#3a3e44')});
  set(3,g=>crop(g,spr('hunIrifle',d=>hunter(d,-1,'rifle'),1),(AX-8)*K,(AY-46)*K,32*K,48*K));
  set(4,g=>crop(g,spr('aks',d=>aksakal(d,-1),1),(AX-10)*K,(AY-46)*K,18*K,48*K))}
 
@@ -2392,7 +2452,7 @@ function bagUI(){document.querySelectorAll('.bagb').forEach(b=>b.remove());if(!a
 {const _so=showOffline;showOffline=function(r,next){_so(r,next);if(!adsOK()||!r||!Object.keys(r.got||{}).length)return;$('popb').append(adBtn('📺 Получить ещё столько же товара (реклама)',()=>{for(const k in r.got)S.store[k]=Math.min(cap(),S.store[k]+r.got[k]);toast('Товар удвоен!');renderUI();save()}))}}
 {const st=document.createElement('style');st.textContent='.adb{width:100%;min-height:50px;margin:6px 0 10px;background:#7a3aa0;color:#fff;border-color:#4a1a6a;display:grid;gap:2px}.adb b{font-size:15px}.adb small{font-size:12px;opacity:.9}.adb:disabled{opacity:.55}';document.head.append(st)}
 setInterval(()=>{if(!$('sheet').hidden)bagUI()},20000);document.addEventListener('click',e=>{if(e.target.closest('.nav button,[data-tab]'))setTimeout(bagUI,50)});setTimeout(bagUI,3000);adsLoad();
-{const v=document.createElement('p');v.className='note';v.textContent='Версия игры: 35';const h=$('tab-set');if(h)h.append(v)}
+{const v=document.createElement('p');v.className='note';v.textContent='Версия игры: 39';const h=$('tab-set');if(h)h.append(v)}
 
 navIcons();
 renderUI();requestAnimationFrame(loop);
