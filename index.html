@@ -2434,6 +2434,12 @@ function tgInvite(){const TG=window.__TG,u=TG&&TG.initDataUnsafe&&TG.initDataUns
  document.addEventListener('visibilitychange',()=>{if(document.hidden)tgHello(true);else setTimeout(()=>tgHello(false),1500)});
  setTimeout(()=>{if(S.wa||!TG.requestWriteAccess||!S.home)return;S.wa=1;save();try{TG.requestWriteAccess(()=>{})}catch(e){}},60000)})();
 
+// ---------- auto-update: reload when GitHub has a newer version ----------
+(function(){const MYV=+((/Версия игры: (\d+)/.exec(document.documentElement.innerHTML)||[])[1]||0);if(!MYV)return;
+ const chk=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=/Версия игры: (\d+)/.exec(t),nv=m?+m[1]:0;let done='';try{done=sessionStorage.getItem('jv')||''}catch(e){}
+  if(nv>MYV&&done!==String(nv)){try{sessionStorage.setItem('jv',String(nv))}catch(e){}try{save()}catch(e){}toast('Загружаем обновление игры…');setTimeout(()=>location.replace(location.pathname+'?v='+nv+location.hash),800)}}).catch(()=>{});
+ setTimeout(chk,4000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(chk,1500)})})();
+
 // ---------- AdsGram rewarded ads (optional bonuses) ----------
 const ADS_BLOCK='64347';let ADC=null;
 function adsLoad(){if(window.Adsgram||document.getElementById('adsgsdk'))return;const sc=document.createElement('script');sc.id='adsgsdk';sc.src='https://sad.adsgram.ai/js/sad.min.js';document.head.append(sc)}
@@ -2452,7 +2458,7 @@ function bagUI(){document.querySelectorAll('.bagb').forEach(b=>b.remove());if(!a
 {const _so=showOffline;showOffline=function(r,next){_so(r,next);if(!adsOK()||!r||!Object.keys(r.got||{}).length)return;$('popb').append(adBtn('📺 Получить ещё столько же товара (реклама)',()=>{for(const k in r.got)S.store[k]=Math.min(cap(),S.store[k]+r.got[k]);toast('Товар удвоен!');renderUI();save()}))}}
 {const st=document.createElement('style');st.textContent='.adb{width:100%;min-height:50px;margin:6px 0 10px;background:#7a3aa0;color:#fff;border-color:#4a1a6a;display:grid;gap:2px}.adb b{font-size:15px}.adb small{font-size:12px;opacity:.9}.adb:disabled{opacity:.55}';document.head.append(st)}
 setInterval(()=>{if(!$('sheet').hidden)bagUI()},20000);document.addEventListener('click',e=>{if(e.target.closest('.nav button,[data-tab]'))setTimeout(bagUI,50)});setTimeout(bagUI,3000);adsLoad();
-{const v=document.createElement('p');v.className='note';v.textContent='Версия игры: 39';const h=$('tab-set');if(h)h.append(v)}
+{const v=document.createElement('p');v.className='note';v.textContent='Версия игры: 40';const h=$('tab-set');if(h)h.append(v)}
 
 navIcons();
 renderUI();requestAnimationFrame(loop);
