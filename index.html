@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ru">
 <head>
+<script src="https://sad.adsgram.ai/js/sad.min.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <script src="https://telegram.org/js/telegram-web-app.js?64"></script>
@@ -1038,7 +1039,7 @@ function frame(){
  if(!herAway()){const[x,y]=toPx(HER.u,HER.v);const ph=HER.wait<=0&&HER.tu>=0?Math.floor(time*6)%4:-1,old=herderOld(),hw=season()===2&&hasWinter({id:'herder'});list.push({y,d:()=>{ell(X,x+1,y,7,2,'rgba(10,30,5,.3)');putS(spr('her'+ph+old+hw,d=>{herder(d,ph,old);if(hw)winterOver(d,'adult')},HER.f),x,y,HER.f,PSC)}})}
  extraList(list);
  list.sort((p,q)=>p.y-q.y).forEach(e=>e.d());
- drawArrows();
+ drawArrows();if(window.__malReady)bubDraw();
  fxAir(ox,oy,N);
  for(let i=EXH.length-1;i>=0;i--){const e=EXH[i];e.y-=.15;e.x-=.1;e.a-=.012;if(e.a<=0){EXH.splice(i,1);continue}X.fillStyle=`rgba(110,110,110,${e.a.toFixed(2)})`;X.fillRect(e.x,e.y,2,2)}
  smoke.forEach(s=>{X.fillStyle=`rgba(235,235,235,${s.a.toFixed(2)})`;X.fillRect(s.x,s.y,2.5,2.5);X.fillStyle=`rgba(255,255,255,${(s.a*.6).toFixed(2)})`;X.fillRect(s.x,s.y,1,.5)});
@@ -1128,11 +1129,11 @@ function eagleUpdate(dt){EAG.a+=dt*.35;const cx=WW*.5+Math.cos(EAG.a)*70,cy=34+M
 const CRAFT={shyrdak:{name:'Шырдак',need:'wool',n:6,time:30},kurut:{name:'Курут',need:'milk',n:4,time:20},kaymak:{name:'Каймак',need:'milk',n:3,get time(){return S.tools&&S.tools.sep>=2?12:25}}};
 const BABY={hen:'цыплёнок',goat:'козлёнок',sheep:'ягнёнок',cow:'телёнок',horse:'жеребёнок',yak:'телёнок яка',camel:'верблюжонок'};
 let birthT=35,hayT=0,hayWarn=0;
-const BABYT={hen:90,goat:150,sheep:180,cow:300,horse:360,yak:300,camel:400},BCH={hen:.35,goat:.25,sheep:.22,cow:.12,horse:.09,yak:.1,camel:.06};
-function births(dt){birthT-=dt;if(birthT>0)return;birthT=25+Math.random()*15;const sn=season();if(sn===2)return;
+const BABYT={hen:720,goat:1440,sheep:1440,cow:2880,horse:2880,yak:2880,camel:4320},BCH={hen:.15,goat:.25,sheep:.25,cow:.25,horse:.25,yak:.25,camel:.25},BINT={hen:6,goat:12,sheep:12,cow:12,horse:12,yak:12,camel:24};
+function births(dt){birthT-=dt;if(birthT>0)return;birthT=25+Math.random()*15;const sn=season();if(sn===2||sn===1)return;
  ORDER.forEach(k=>{const ad=S.a.filter(a=>a.k===k&&!a.baby&&!a.sick);if(!ad.some(a=>a.m))return;const fem=ad.filter(a=>!a.m);
-  fem.forEach(mom=>{if(count(k)>=maxOf(k))return;let ch=BCH[k]*(sn===3?1.8:sn===1?.6:1);if(mom.w!==undefined&&mom.w<.2)ch*=.3;if(S.pan&&S.pan.hungry)ch*=.7;if(Math.random()>=ch)return;
-   const n=k==='sheep'&&Math.random()<.25?2:k==='hen'?1+Math.floor(Math.random()*3):1;for(let i=0;i<n&&count(k)<maxOf(k);i++){const b=mk(k);b.m=Math.random()<.5;b.u=Math.min(.97,mom.u+.02+i*.015);b.v=mom.v+.01;b.baby=BABYT[k];b.b=S.t;b.p=0;S.a.push(b);S.stat.births++}
+  fem.forEach(mom=>{if(count(k)>=maxOf(k))return;if(k!=='hen'&&sn!==3)return;if(mom.lb!==undefined&&S.t-mom.lb<BINT[k]*DAY*.9)return;let ch=BCH[k]*(window.__malReady&&isOld(mom)?.5:1);if(mom.w!==undefined&&mom.w<.2)ch*=.3;if(S.pan&&S.pan.hungry)ch*=.7;if(Math.random()>=ch)return;
+   mom.lb=S.t;const n=(k==='sheep'&&Math.random()<.25)||(k==='goat'&&Math.random()<.3)?2:k==='hen'?2+Math.floor(Math.random()*3):1;for(let i=0;i<n&&count(k)<maxOf(k);i++){const b=mk(k);b.m=Math.random()<.5;b.u=Math.min(.97,mom.u+.02+i*.015);b.v=mom.v+.01;b.baby=BABYT[k];b.b=S.t;b.p=0;S.a.push(b);S.stat.births++}
    const[x,y]=toPx(mom.u,mom.v);fly(x,y-30,n>1?`+${n} ${BABY[k]}`:'+1 '+BABY[k]);sfx('birth')})})}
 function adults(){return S.a.filter(a=>!a.baby).length}
 const ACH=[['bai','Бай','Накопить 100 000 сом',()=>S.money>=100000],['otara','Отара','30 овец',()=>count('sheep')>=30],['tabun','Табунщик','10 лошадей',()=>count('horse')>=10],['guard','Защитник','Прогнать 10 хищников',()=>S.stat.scared>=10],['master','Мастер','Сделать 10 изделий',()=>S.stat.made>=10],['lvl5','Мерген','Охотник 5 уровня',()=>!!S.hunt&&S.hunt.xp>=550],['aks','Уважение аксакала','Выполнить 5 заданий',()=>S.stat.quests>=5],['nomad','Кочевник','Пережить зиму',()=>S.stat.winters>=1],['fam','Большая семья','Двое детей в юрте',()=>!!S.fam&&kidsHere().length>=2],['kop','Көп балалуу','Пятеро детей',()=>!!S.fam&&S.fam.kids.length>=5],['toy','Той берди','Провести 3 тоя',()=>!!S.fam&&(S.fam.toys||0)>=3],['mergen','Мергенчи','Добыть 10 зверей на охоте',()=>(S.stat.hunt||0)>=10],['ilbirs','Илбирсти көрдүм','Увидеть снежного барса',()=>!!(S.hunt&&S.hunt.seen&&S.hunt.seen.bars)],['okuu','Отличник','Ребёнок отучился 30 дней',()=>!!S.fam&&S.fam.kids.some(k=>(k.att||0)>=30)],['rich','Миллионер жайлоо','Заработать 100 000 сом',()=>S.stat.earned>=100000],['birth','Приплод','10 новорождённых',()=>S.stat.births>=10],['breed','Селекционер','Лучшие породы у всех',()=>ORDER.every(k=>S.br[k]===BR[k].length-1)],['winter2','Жылуу үй','Пережить зиму без болезней',()=>(S.stat.winters||0)>=2],['well','Кудукчу','Вырыть колодец',()=>S.well],['pens','Хозяин кашаа','Все четыре загона',()=>ORDER.filter(k=>PEN_COST[k]).every(k=>S.pen[k])],['top','Лучший в области','Первое место в рейтинге своей области',()=>{const r=BOARD.filter(o=>S.home&&o.reg===S.home.reg);return!!(r.length>1&&r[0].id===UID)}]];
@@ -1672,7 +1673,7 @@ let last=performance.now(),acc=0,sv=0;
 function loop(now){
  const dt=Math.max(0,Math.min(.1,(now-last)/1000));last=now;time+=dt;S.t+=dt;acc+=dt;sv+=dt;
  for(const a of S.a){if(a.baby>0){a.baby-=dt;if(a.baby<=0)delete a.baby}else if(a.p<1&&!a.sick)a.p=Math.min(1,a.p+dt/ptA(a));const dr=thirst(a,dt);if(!reduce&&!dr){const[zu,zv]=zoneOf(a.k);walk(a,T[a.k].sp,zu,zv,dt,()=>1+Math.random()*4)}}
- sickness(dt);market();millTick(dt);if(Math.floor(S.t)%5===0&&Math.floor(S.t-dt)%5!==0)pupGrow();
+ sickness(dt);market();millTick(dt);if(window.__malReady)bubTick(dt);if(Math.floor(S.t)%5===0&&Math.floor(S.t-dt)%5!==0)pupGrow();
  if(!reduce)CATS.forEach(o=>walk(o,6,[.08,.22],[.22,.4],dt,()=>2+Math.random()*5));
  if(!reduce&&!herAway())walk(HER,14,[.08,.92],[.15,.95],dt,()=>2+Math.random()*5);
  nextPred-=dt*(WX.k==='storm'?2:1)*(nightNow()?1.7:.6);if(nextPred<=0){nextPred=40+Math.random()*45;spawnPred()}
@@ -1748,6 +1749,28 @@ function weekNo(){return Math.floor((Date.now()/864e5+3)/7)}
 function weekEv(){return EVO[weekNo()%EVO.length]}
 function evMul(p){const e=EVS[weekEv()];return e&&e[2].includes(p)?e[3]:1}
 function evAnnounce(){const e=weekEv();if(!e||S.evw===weekNo()||!S.home)return;S.evw=weekNo();setTimeout(()=>say({text:`Балам, на этой неделе «${EVS[e][0]}»: ${EVS[e][1].toLowerCase()}. Не упусти!`,key:'ev'}),6000)}
+
+// ---------- speech bubbles: family talks over their heads ----------
+let BUB=null,bubNext=6;
+function bubLines(who){const sn=season(),L=[],rd=k=>S.a.some(a=>a.k===k&&a.p>=1&&!a.baby),old=S.a.filter(a=>window.__malReady&&isOld(a)).length,full=Object.keys(P).some(k=>S.store[k]>=cap());
+ if(who==='aks'){const m=MAKAL[Math.floor(Math.random()*MAKAL.length)];L.push((m[0]+m[1]).length>72?m[0]:m[0]+' '+m[1]);
+  if(sn<2&&S.hay<hayNeed()*15&&hayNeed())L.push('Кыш камын жай ойло: сена на зиму мало!');if(old)L.push(`Старых голов: ${old}. Продай, пока платят`);if(full)L.push('Склад полон — вези на базар');
+  if(PR.length)L.push('Карышкыр келди! Прогони хищника!');if(sn===3)L.push('Весна — окот. Береги молодняк');if(S.loan)L.push('Карыз — уйкуну качырат. Долг верни вовремя')}
+ else if(who==='wife'){if(rd('cow'))L.push('Сейчас бы чаю с молоком… подою корову');if(rd('hen'))L.push('Куры снеслись — яички собрать!');if(foodDays()<2)L.push('Мука кончается, надо купить');if(sn===2)L.push('Холодно… дров бы ещё');
+  L.push('Боорсок пожарю к вечеру','Каймак бы с лепёшкой…');if(S.store.wool>=6)L.push('Шерсти много — шырдак сошью');if(count('horse')&&rd('horse'))L.push('Кымыз поспел, свежий!')}
+ else if(who==='her'){L.push('Малды жайытка айдайын','Эх, на охоту бы сходить…');if(S.money<500)L.push('Денег мало… продам что-нибудь');if(count('horse'))L.push('Атты токуп, алыска барам');if(sn===1)L.push('Осень — пора на базар')}
+ else if(who==='kid'){L.push('Апа, курсак ачты!','Кийизде ойнойлу!','Ата, мени да ала кет!','Козу хочу погладить!');if(S.a.some(a=>a.baby))L.push('Смотри, малыш родился!');if(sn===2)L.push('Кар! Кар жаады!');if(CATS.length)L.push('Мышык, кел бери!')}
+ return L}
+function bubPick(){const C=[];if(!herAway())C.push({who:'her',o:HER,h:58});C.push({who:'aks',pos:POS.aks,h:62});
+ FAM.forEach(o=>{if(!o.show)return;if(o.k==='wife')C.push({who:'wife',o,h:52});else if(o.k==='kid'&&!o.crawl)C.push({who:'kid',o,h:44*(o.sc||1)})});
+ if(!C.length)return;const c=C[Math.floor(Math.random()*C.length)],L=bubLines(c.who);if(!L.length)return;BUB={...c,t:L[Math.floor(Math.random()*L.length)],st:time,end:time+4.5}}
+function bubTick(dt){if(BUB&&time>BUB.end)BUB=null;if(!BUB){bubNext-=dt;if(bubNext<=0){bubNext=9+Math.random()*8;if(!document.hidden&&$('sheet').hidden)bubPick()}}}
+function bubDraw(){if(!BUB)return;const[x0,y0]=BUB.o?toPx(BUB.o.u,BUB.o.v):toPx(...BUB.pos);const x=Math.round(x0),y=Math.round(y0-BUB.h);
+ X.save();X.font='600 11px Rubik,system-ui,sans-serif';const words=BUB.t.split(' '),lines=[];let cur='';for(const w of words){const t=cur?cur+' '+w:w;if(X.measureText(t).width>140&&cur){lines.push(cur);cur=w}else cur=t}lines.push(cur);
+ const w=Math.min(150,Math.max(...lines.map(l=>X.measureText(l).width)))+10,h=lines.length*13+6,bx=Math.round(x-w/2),by=y-h-6,a=Math.min(1,(BUB.end-time)*2,(time-BUB.st)*4);
+ X.globalAlpha=Math.max(0,a);X.fillStyle='#2a1d12';X.fillRect(bx-1,by-1,w+2,h+2);X.fillStyle='#fffaf0';X.fillRect(bx,by,w,h);X.fillStyle='#2a1d12';X.fillRect(x-3,by+h+1,6,1);X.fillRect(x-2,by+h+2,4,1);X.fillRect(x-1,by+h+3,2,2);X.fillStyle='#fffaf0';X.fillRect(x-2,by+h,4,1);X.fillRect(x-1,by+h+1,2,1);
+ X.fillStyle='#2a1d12';X.textBaseline='top';lines.forEach((l,i)=>X.fillText(l,bx+5,by+4+i*13));X.restore()}
+
 // ---------- family dreams: long goals ----------
 const GOALS=[{id:'toi',n:'Чоң той для всего айыла',c:150000,r:'Айыл уважает: родня подарит 3 овцы'},
  {id:'herd',n:'100 голов скота',need:()=>S.a.length>=100,pr:()=>S.a.length/100,r:'Айыл башчысы наградит: 50 000 сом'},
@@ -2234,6 +2257,24 @@ function tgInvite(){const TG=window.__TG,u=TG&&TG.initDataUnsafe&&TG.initDataUns
  setTimeout(()=>tgHello(false),4000);setInterval(()=>{if(!document.hidden&&Date.now()-helloT>300000)tgHello(false)},60000);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)tgHello(true);else setTimeout(()=>tgHello(false),1500)});
  setTimeout(()=>{if(S.wa||!TG.requestWriteAccess||!S.home)return;S.wa=1;save();try{TG.requestWriteAccess(()=>{})}catch(e){}},60000)})();
+
+// ---------- AdsGram rewarded ads (optional bonuses) ----------
+const ADS_BLOCK='64347';let ADC=null;
+function adsOK(){try{if(!ADS_BLOCK||!window.Adsgram)return false;if(!ADC)ADC=window.Adsgram.init({blockId:ADS_BLOCK});return true}catch(e){return false}}
+function adShow(fn){if(!adsOK()){toast('Реклама сейчас недоступна');return}ADC.show().then(r=>{if(r&&r.done)fn();else toast('Досмотрите рекламу до конца, чтобы получить бонус')}).catch(()=>toast('Реклама сейчас недоступна, попробуйте позже'))}
+function adBtn(label,fn){const b=document.createElement('button');b.className='adb';b.textContent=label;b.onclick=e=>{e.stopPropagation();b.disabled=true;adShow(()=>{fn();b.remove()});setTimeout(()=>b.disabled=false,3000)};return b}
+function bagLeft(){const d=dstr(Date.now());if(!S.adb||S.adb.d!==d)S.adb={d,n:0,t:0};return 5-S.adb.n}
+function bagAmt(){return Math.max(1500,Math.min(20000,Math.round(score()*.004/100)*100))}
+function bagUI(){document.querySelectorAll('.bagb').forEach(b=>b.remove());if(!adsOK())return;const left=bagLeft(),wait=Math.max(0,1800e3-(Date.now()-S.adb.t));
+ ['tab-quest','sec-store'].forEach(id=>{const host=$(id);if(!host)return;const b=document.createElement('button');b.className='adb bagb';
+  b.innerHTML=left<=0?'<b>📺 Чоң атанын баштыгы</b><small>на сегодня всё, приходите завтра</small>':wait>0?`<b>📺 Чоң атанын баштыгы</b><small>снова через ${Math.ceil(wait/60000)} мин</small>`:`<b>📺 Чоң атанын баштыгы: +${fmt(bagAmt())} сом</b><small>посмотрите короткую рекламу · осталось ${left} сегодня</small>`;
+  b.disabled=left<=0||wait>0;b.onclick=()=>{b.disabled=true;adShow(()=>{const v=bagAmt();S.money+=v;S.adb.n++;S.adb.t=Date.now();coinsFrom(b,v);toast(`Чоң ата дал из баштыка: +${fmt(v)} сом`);renderUI();save();bagUI()});setTimeout(bagUI,3000)};
+  const inv=host.querySelector('.invb');if(inv)inv.after(b);else host.prepend(b)})}
+{const _sp=showPop;showPop=function(title,lines,cb,extra){_sp(title,lines,cb,extra);if(!adsOK())return;
+  if(title==='Күнүмдүк белек'){const m=/День (\d)/.exec(lines[0]||''),n=m?+m[1]:1;$('popb').append(adBtn('📺 Удвоить подарок (реклама)',()=>{DGIFT[n-1][1]();toast('Подарок удвоен: '+DGIFT[n-1][0]);renderUI();save()}))}}}
+{const _so=showOffline;showOffline=function(r,next){_so(r,next);if(!adsOK()||!r||!Object.keys(r.got||{}).length)return;$('popb').append(adBtn('📺 Получить ещё столько же товара (реклама)',()=>{for(const k in r.got)S.store[k]=Math.min(cap(),S.store[k]+r.got[k]);toast('Товар удвоен!');renderUI();save()}))}}
+{const st=document.createElement('style');st.textContent='.adb{width:100%;min-height:50px;margin:6px 0 10px;background:#7a3aa0;color:#fff;border-color:#4a1a6a;display:grid;gap:2px}.adb b{font-size:15px}.adb small{font-size:12px;opacity:.9}.adb:disabled{opacity:.55}';document.head.append(st)}
+setInterval(()=>{if(!$('sheet').hidden)bagUI()},20000);document.addEventListener('click',e=>{if(e.target.closest('.nav button,[data-tab]'))setTimeout(bagUI,50)});setTimeout(bagUI,3000);
 
 navIcons();
 renderUI();requestAnimationFrame(loop);
