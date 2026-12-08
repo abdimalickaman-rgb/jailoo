@@ -1607,7 +1607,7 @@ C.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,cx:camx,cy:ca
 C.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>8)drag.m=true;if(drag.m){camx=drag.cx-dx/sc;camy=drag.cy-dy/sc;clampCam()}});
 C.addEventListener('pointerup',e=>{const d=drag;drag=null;if(d&&!d.m)tap(e)});
 C.addEventListener('pointercancel',()=>{drag=null});
-function scare(o,by){if(o.k==='bear'&&by!=='eagle'&&!(by===true&&o.hp<=0)){o.hp=(o.hp||4)-(typeof by==='string'?2:1);const[x,y]=toPx(o.u,o.v);if(o.hp>0){fly(x,y-44,by?'Кет!':'Кыш! ×'+o.hp);sfx('bark');return}}o.st='flee';o.tgt=null;S.stat.scared++;const[x,y]=toPx(o.u,o.v);const kn=typeof by==='string'&&by.startsWith('kid:')?by.slice(4):null;fly(x,y-32,by==='eagle'?'Беркут!':kn?'Кет!':by?'Гав!':'Кыш!');if(by===true)sfx('bark');toast((o.k==='fox'?'Лису':o.k==='bear'?'Медведя':'Волка')+(by==='eagle'?' прогнал беркут':kn?' прогнал(а) '+kn:by?' прогнал алабай':' прогнали'))}
+function scare(o,by){if(o.k==='bear'&&by!=='eagle'&&!(by===true&&o.hp<=0)){o.hp=(o.hp||4)-(typeof by==='string'?2:1);const[x,y]=toPx(o.u,o.v);if(o.hp>0){fly(x,y-44,by?'Кет!':'Кыш! ×'+o.hp);sfx('bark');return}}if(o.st==='flee')return;o.st='flee';o.tgt=null;S.stat.scared++;const[x,y]=toPx(o.u,o.v);const rw=o.k==='fox'?80+Math.floor(Math.random()*3)*10:o.k==='wolf'?120+Math.floor(Math.random()*4)*10:400+Math.floor(Math.random()*3)*50;S.money+=rw;S.stat.earned+=rw;setTimeout(()=>fly(x,y-48,'+'+rw+' сом'),350);const kn=typeof by==='string'&&by.startsWith('kid:')?by.slice(4):null;fly(x,y-32,by==='eagle'?'Беркут!':kn?'Кет!':by?'Гав!':'Кыш!');if(by===true)sfx('bark');toast((o.k==='fox'?'Лису':o.k==='bear'?'Медведя':'Волка')+(by==='eagle'?' прогнал беркут':kn?' прогнал(а) '+kn:by?' прогнал алабай':' прогнали')+`: награда от айыла +${rw} сом`)}
 function tap(e){
  const cr=C.getBoundingClientRect(),mx=(e.clientX-cr.left)/sc+Math.round(camx),my=(e.clientY-cr.top)/sc+Math.round(camy);
  for(const a of S.a){if(!a.sick)continue;const[x,y]=toPx(a.u,a.v);if(Math.hypot(mx-x,my-(y-T[a.k].hh/2))<T[a.k].hw+6){if(S.money>=(hasProf('vet')?0:VET)){S.money-=(hasProf('vet')?0:VET);delete a.sick;a.w=1;fly(x,y-T[a.k].hh-10,'Вылечена');toast('Ветеринар вылечил: -'+VET+' сом');sfx('birth');renderUI()}else toast('Нужно '+VET+' сом на ветеринара');return}}
@@ -2299,7 +2299,7 @@ function buildBadge(){const n=Object.keys(upgAvail()).length;const b=document.qu
 // ---------- economy: costlier world, smaller income; ageing herd; bank ----------
 const YURT_P=90000,CM=1.5,IM=.8;
 for(const k in T)T[k].price=Math.round(T[k].price*CM/100)*100;
-for(const k in P)P[k].price=Math.max(1,Math.round(P[k].price*IM));
+for(const k in P)P[k].price=Math.max(1,Math.round(P[k].price*IM));P.egg.price=10;
 for(const k in BR)BR[k].forEach(b=>b[1]=Math.round(b[1]*CM/1000)*1000);
 for(const k in PEN_COST)PEN_COST[k]=Math.round(PEN_COST[k]*CM/500)*500;
 WH_COST.forEach((v,i)=>WH_COST[i]=Math.round(v*CM/500)*500);
@@ -2458,7 +2458,7 @@ function bagUI(){document.querySelectorAll('.bagb').forEach(b=>b.remove());if(!a
 {const _so=showOffline;showOffline=function(r,next){_so(r,next);if(!adsOK()||!r||!Object.keys(r.got||{}).length)return;$('popb').append(adBtn('📺 Получить ещё столько же товара (реклама)',()=>{for(const k in r.got)S.store[k]=Math.min(cap(),S.store[k]+r.got[k]);toast('Товар удвоен!');renderUI();save()}))}}
 {const st=document.createElement('style');st.textContent='.adb{width:100%;min-height:50px;margin:6px 0 10px;background:#7a3aa0;color:#fff;border-color:#4a1a6a;display:grid;gap:2px}.adb b{font-size:15px}.adb small{font-size:12px;opacity:.9}.adb:disabled{opacity:.55}';document.head.append(st)}
 setInterval(()=>{if(!$('sheet').hidden)bagUI()},20000);document.addEventListener('click',e=>{if(e.target.closest('.nav button,[data-tab]'))setTimeout(bagUI,50)});setTimeout(bagUI,3000);adsLoad();
-{const v=document.createElement('p');v.className='note';v.textContent='Версия игры: 40';const h=$('tab-set');if(h)h.append(v)}
+{const v=document.createElement('p');v.className='note';v.textContent='Версия игры: 41';const h=$('tab-set');if(h)h.append(v)}
 
 navIcons();
 renderUI();requestAnimationFrame(loop);
