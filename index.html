@@ -140,7 +140,7 @@ html,body{height:100%;overflow:hidden}
 .fab .big{width:auto;min-height:64px;padding:6px 12px 6px 8px;display:flex;align-items:center;gap:6px;font-size:18px;background:#f6d77a;position:relative}
 .fab .big canvas{width:40px;height:40px;image-rendering:pixelated}
 .fab .big b{position:absolute;top:-10px;left:-10px;min-width:26px;height:26px;border-radius:13px;background:var(--red);color:#fff;font-size:14px;display:grid;place-items:center;border:2px solid var(--ink);padding:0 4px}
-.nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--card);border-top:3px solid var(--ink);padding:4px max(4px,env(safe-area-inset-right,0px)) calc(4px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px));gap:2px;z-index:6}
+.nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--card);border-top:3px solid var(--ink);padding:4px max(4px,env(safe-area-inset-right,0px)) calc(4px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px));gap:2px;z-index:6}
 .nav button{border:0;box-shadow:none;background:transparent;min-height:56px;padding:2px 0;display:grid;justify-items:center;gap:1px;font-size:12px}
 .nav button canvas{width:48px;height:36px;image-rendering:pixelated}
 .nav button.on{background:#f6d77a;outline:3px solid var(--ink);outline-offset:-3px}
@@ -156,8 +156,10 @@ html,body{height:100%;overflow:hidden}
 .sbody h1{font-size:28px;margin:4px 0}
 .toast{bottom:calc(var(--navh,68px) + 14px)}
 @media(min-width:900px){.sheet{left:auto;top:0;width:440px;max-height:none;border-top:0;border-left:3px solid var(--ink);box-shadow:-6px 0 0 rgba(42,29,18,.25)}.sh{padding-top:calc(env(safe-area-inset-top,0px) + 10px)}}
-@media(prefers-reduced-motion:reduce){.sheet{animation:none}}.lcol>.pill,.lcol>.lbtn{width:136px!important;box-sizing:border-box}.lcol{display:grid;gap:5px}.lcol .pill.money{font-size:19px!important;padding:3px 8px!important;line-height:1.1}.lcol .pill.money small{font-size:11px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}.lbtn{width:136px!important;min-height:40px!important;height:40px;font-size:14px!important;padding:2px 8px 2px 4px!important}.lbtn canvas{width:30px!important;height:30px!important}
-.top .right>*{width:164px!important;box-sizing:border-box}.top .right{gap:5px!important}.rankb,.questb{width:164px!important;min-height:44px!important;height:44px;padding:3px 8px 3px 6px!important;overflow:hidden}
+@media(prefers-reduced-motion:reduce){.sheet{animation:none}}.ustab{display:none!important}.nav span{font-size:12px!important}
+.lcol>.pill,.lcol>.lbtn{width:136px!important;box-sizing:border-box}.lcol{display:grid;gap:5px}.lcol .pill.money{font-size:19px!important;padding:3px 8px!important;line-height:1.1}.lcol .pill.money small{font-size:11px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}.lbtn{width:136px!important;min-height:40px!important;height:40px;font-size:14px!important;padding:2px 8px 2px 4px!important}.lbtn canvas{width:30px!important;height:30px!important}
+.top .right>*{width:164px!important;box-sizing:border-box}.top .right{gap:5px!important}.rankb,.goalb{background:#eef7e4!important}.goalb.done{background:#f5d76e!important;animation:gpulse 1s infinite}@keyframes gpulse{50%{transform:scale(1.04)}}
+.questb{width:164px!important;min-height:44px!important;height:44px;padding:3px 8px 3px 6px!important;overflow:hidden}
 .questb canvas,.rankb canvas{width:28px!important;height:28px!important}.questb b,.rankb b{font-size:14px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}.questb small,.rankb small{font-size:11px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 .questb>span,.rankb>span{min-width:0;flex:1}.questb canvas,.rankb canvas,.lbtn canvas{flex:none}
 #f-well{display:none}
@@ -310,6 +312,7 @@ setTimeout(()=>window.__bootHide(),12000);</script></div>
 <div class="right">
 <button class="rankb" id="rankb"><canvas id="rki" width="28" height="28"></canvas><span><b id="rkn">Рейтинг</b><small id="rks"></small></span></button>
 <button class="questb" id="questb"><canvas id="qki" width="28" height="28"></canvas><span><b id="qkn">Задание</b><small id="qks"></small><i class="qbar"><em id="qkb"></em></i></span></button>
+<button class="questb goalb" id="goalb" hidden><canvas id="gki" width="28" height="28"></canvas><span><b id="gkn">Цель</b><small id="gks"></small><i class="qbar"><em id="gkb"></em></i></span></button>
 <button class="questb chestb" id="chestb"><canvas id="cki" width="28" height="28"></canvas><span><b>Сандык</b><small id="chests">…</small></span></button>
 <button class="questb ustab" id="ustab"><canvas id="uki" width="28" height="28"></canvas><span><b>Уста</b><small>инструменты</small></span></button>
 <button class="questb hunt2" id="huntb" hidden><canvas id="hki" width="28" height="28"></canvas><span><b id="hkn"></b><small id="hks"></small><i class="qbar"><em id="hkb"></em></i></span></button>
@@ -332,6 +335,7 @@ setTimeout(()=>window.__bootHide(),12000);</script></div>
 <button data-sheet="mal"><canvas width="96" height="72"></canvas><span>Мал базар</span></button>
 <button data-sheet="build"><canvas width="96" height="72"></canvas><span>Курулуш</span></button>
 <button data-sheet="hunt"><canvas width="96" height="72"></canvas><span>Аңчы</span></button>
+<button data-sheet="usta"><canvas width="96" height="72"></canvas><span>Уста</span></button>
 <button data-sheet="more"><canvas width="96" height="72"></canvas><span>Ещё</span></button>
 </nav>
 <section class="sheet" id="sheet" hidden>
@@ -768,6 +772,44 @@ function hayDraw(g,cx,by){const d=D(g,cx,by,K),r=rng(3),t=T5('#d9b44a');d.b(0,-8
 function treeDraw(g,cx,by,s,wn){const d=D(g,cx,by,K),r=rng(7+s*10);d.box(-1,-7,3,7,'#4a2e18');
  for(let i=0;i<6;i++){const y=-9-i*5*s,w=(11-i*1.7)*s;d.b(0,y,w,4,'#2f5a2a',{p:1.6,b:.1,t:'leaf'});for(let k=0;k<12;k++)d.f((r()*2-1)*w,y+2+r()*2,'#1e3c1c',1,2);if(wn){d.r(-w*.7,y-3,w*1.2,1,'#f4f8fc');d.r(-w*.5,y-4,w*.7,.5,'#ffffff')}}
  d.r(0,-12-25*s,1,3,'#2f5a2a')}
+
+// ---------- volumetric 2.5D trees (shaded per pixel, light from upper-left) ----------
+const BCT={};const putTr=(img,x,y)=>X.drawImage(img,x-60,y-150,120,160);
+function bldT(key,fn){if(!BCT[key]){const c=document.createElement('canvas');c.width=120*K;c.height=160*K;const g=c.getContext('2d'),id=g.createImageData(c.width,c.height);fn(id,c.width,c.height,60*K,150*K);g.putImageData(id,0,0);BCT[key]=c}return BCT[key]}
+function hx3(h){const n=parseInt(h.slice(1),16);return[n>>16,(n>>8)&255,n&255]}
+function pxPut(id,W,H,x,y,c){x=Math.round(x);y=Math.round(y);if(x<0||y<0||x>=W||y>=H)return;const i=(y*W+x)*4,D8=id.data;D8[i]=c[0];D8[i+1]=c[1];D8[i+2]=c[2];D8[i+3]=255}
+function pal7(h){const[r,g,b]=hx3(h);return[-.62,-.45,-.28,-.12,0,.2,.45].map(t=>t<0?[r*(1+t),g*(1+t),b*(1+t)].map(Math.round):[r+(255-r)*t,g+(255-g)*t,b+(255-b)*t].map(Math.round))}
+const PG={green:pal7('#3a8a3c'),birch:pal7('#5aa23c'),pine:pal7('#2a6a36'),aut1:pal7('#d89a22'),aut2:pal7('#cc5e1e'),pop:pal7('#3e8a32'),popA:pal7('#d8a830')};
+function leafBlobs(id,W,H,CL,PL,PL2){CL.sort((p,q)=>p[1]-q[1]).forEach(([bx,by,r,ryk],ci)=>{const ry=r*(ryk||.88),P=PL2&&ci%2?PL2:PL;for(let y=-ry;y<=ry;y++)for(let x=-r;x<=r;x++){const nx=x/r,ny=y/ry,d2=nx*nx+ny*ny,edge=1+(hsh(Math.floor((bx+x)/3),Math.floor((by+y)/3))-.5)*.24;if(d2>edge)continue;
+  const nz=Math.sqrt(Math.max(0,1-d2));let v=((nx*-.55+ny*-.62+nz*.56)+.75)/1.6*6+(hsh(bx+x,by+y)-.5)*1.1;const cl=hsh(Math.floor((bx+x)/4),Math.floor((by+y)/4));if(cl<.12)v-=1.6;else if(cl>.9)v+=.8;if(d2>edge*.86&&nx+ny>.2)v=0;
+  pxPut(id,W,H,bx+x,by+y,P[Math.max(0,Math.min(6,Math.floor(v)))])}})}
+function barkCol(id,W,H,x0,y0,h,w,light,dark,marks){for(let y=0;y<h;y++)for(let x=-w/2;x<=w/2;x++){const nx=x/(w/2);let t=.5-nx*.45+(hsh(x,Math.floor(y/3))-.5)*.25;let c=t>.55?light:t>.3?dark.map((v,i)=>Math.round((v+light[i])/2)):dark;if(marks&&hsh(Math.floor(x/2),Math.floor(y/3))<.18)c=[40,34,30];pxPut(id,W,H,x0+x,y0-y,c)}}
+function trunkBrown(id,W,H,x0,y0,h,w){barkCol(id,W,H,x0,y0,h,w,[122,82,48],[58,36,20])}
+function branch(id,W,H,x0,y0,x1,y1,c,th){const n=Math.ceil(Math.hypot(x1-x0,y1-y0));for(let i=0;i<=n;i++){const t=i/n;for(let k=0;k<th;k++)pxPut(id,W,H,x0+(x1-x0)*t+k*.5,y0+(y1-y0)*t,c)}}
+function pineT(s,wn){return bldT('pine2'+s.toFixed(2)+(wn?'w':''),(id,W,H,x0,y0)=>{const k=K*s*1.35;trunkBrown(id,W,H,x0,y0,11*k,3.4*k);
+ const N=8,TR=[];for(let i=0;i<N;i++){const w=(16.5-i*1.85)*k,base=y0-(8+i*6.3)*k;TR.push({w,base,ap:base-(10-i*.35)*k,e:w*.32})}
+ const botY=(t,x)=>t.base+t.e*Math.sqrt(Math.max(0,1-(x/t.w)*(x/t.w)));const P=PG.pine;
+ TR.forEach((t,i)=>{const U=TR[i+1];for(let y=Math.floor(t.ap);y<=t.base+t.e+2*k;y++)for(let x=Math.floor(-t.w-2*k);x<=t.w+2*k;x++){
+   const f=(y-t.ap)/(t.base-t.ap),sg=x<0?-1:1,tip=1.5*k*Math.max(0,Math.sin(f*13+i*2.1+sg*1.7))*Math.min(1,f),half=t.w*Math.min(1,Math.pow(Math.max(0,f),.85))+tip;
+   if(Math.abs(x)>half)continue;const by=botY(t,Math.min(Math.abs(x),t.w-.01))+(hsh(Math.floor((x0+x)/(1.6*K)),i*7)-.35)*1.8*k;if(y>by)continue;
+   const nx=Math.max(-1,Math.min(1,x/Math.max(1,half))),nz=Math.sqrt(Math.max(0,1-nx*nx));
+   let v=1.5+(-nx*.75+nz*.5)*3+(f<1?(1-f)*.9:0)+(hsh(Math.floor((x0+x+y*.5)/(1.3*K)),Math.floor(y/(2*K)))-.5)*1.5+(hsh(x0+x,y)-.5)*.5;
+   const db=by-y;if(db<1.8*k)v-=1.2;if(db<.8*k)v-=.7;
+   if(Math.abs(x)>half-1.3*k){v+=x<0?1:-.6}
+   if(U&&Math.abs(x)<U.w){const yu=botY(U,x),dd=y-yu;if(dd>0&&dd<2.6*k)v-=1.6*(1-dd/(2.6*k))}
+   let c=P[Math.max(0,Math.min(6,Math.floor(v)))];
+   if(wn){const up=U&&Math.abs(x)<U.w?y-botY(U,x):(U?99:y-t.ap+.3*k);if(up>.2*k&&up<3.2*k+(hsh(Math.floor((x0+x)/(2*K)),i)-.5)*2*k&&db>1.2*k&&hsh(Math.floor((x0+x)/(1.2*K)),Math.floor(y/(1.2*K)))>.15){const L=Math.max(0,Math.min(1,(v-1)/4));c=[Math.round(196+59*L),Math.round(212+43*L),Math.round(232+23*L)]}}
+   pxPut(id,W,H,x0+x,y,c)}});
+ const top=TR[N-1].ap;for(let y=0;y<4.5*k;y++)for(let x=-.6*k;x<=.6*k;x++)pxPut(id,W,H,x0+x,top+1*k-y,wn&&y>3*k?[240,246,252]:P[x<0?5:3])})}
+function birchT(sn,s,rt){return bldT('birch'+sn+s.toFixed(2)+(rt||''),(id,W,H,x0,y0)=>{const k=K*s*1.3,h=34*k;barkCol(id,W,H,x0,y0,h,3.2*k,[240,236,228],[176,170,158],1);
+ branch(id,W,H,x0,y0-h*.62,x0-8*k,y0-h*.85,[210,204,194],Math.max(1,k*.8));branch(id,W,H,x0+1,y0-h*.74,x0+9*k,y0-h*.98,[210,204,194],Math.max(1,k*.8));
+ if(sn===2){for(let i=0;i<9;i++){const a=-1.9+i*.42;branch(id,W,H,x0,y0-h*(.7+i*.03),x0+Math.cos(a)*14*k,y0-h*.9+Math.sin(a)*10*k,[120,110,100],1)}return}
+ const P=sn===1?PG.aut1:(rt?pal7(rt):PG.birch),P2=sn===1?PG.aut2:null;const cy=y0-h*.98;
+ leafBlobs(id,W,H,[[x0,cy,11*k],[x0-8*k,cy+6*k,8*k],[x0+8*k,cy+5*k,8*k],[x0-3*k,cy-8*k,8*k],[x0+5*k,cy-6*k,7*k],[x0,cy+9*k,7*k]],P,P2)})}
+function poplarT(sn,s){return bldT('poplar'+sn+s.toFixed(2),(id,W,H,x0,y0)=>{const k=K*s*1.3,h=12*k;trunkBrown(id,W,H,x0,y0,h+30*k,3*k);
+ if(sn===2){for(let i=0;i<10;i++){const y=y0-h-i*4.2*k;branch(id,W,H,x0,y,x0-5*k,y-6*k,[106,90,72],1);branch(id,W,H,x0,y,x0+5*k,y-6*k,[106,90,72],1)}return}
+ const P=sn===1?PG.popA:PG.pop,CL=[];for(let i=0;i<7;i++)CL.push([x0+(i%2?2:-2)*k,y0-h-6*k-i*6.5*k,(7.5-Math.abs(i-2.5)*.7)*k,1.1]);leafBlobs(id,W,H,CL,P)})}
+
 function birchDraw(g,cx,by,sn,s){const d=D(g,cx,by,K),r=rng(11+s*7);
  d.r(-1,-30*s,2.5,30*s,'#eeeae2');d.r(1,-30*s,.5,30*s,'#b8b2a6');for(let y=-28*s;y<-2;y+=2.5)if(r()<.6)d.r(-1+r(),y,1+r(),.5,'#2a2420');
  d.line(0,-20*s,-6*s,-26*s,'#d8d2c6',1);d.line(1,-24*s,7*s,-30*s,'#d8d2c6',1);
@@ -1058,8 +1100,8 @@ function frame(){
   else if(o.t==='fire')fire(x,y);
   else if(o.t==='well'){if(S.well){ell(X,x+2,y,13,3,'rgba(20,40,10,.28)');putB(bld('well',wellDraw),x,y)}}
   else if((o.t==='birch'||o.t==='poplar'||o.t==='tree')&&(inLakeUV(o.u,o.v,14)||(o.u>.02&&o.u<.19&&o.v>.33&&o.v<.58))){}
-  else if(o.t==='birch'||o.t==='poplar'){ell(X,x+3,y,8,2,'rgba(20,40,10,.3)');const key=o.t+SN+'_'+o.s.toFixed(2)+(S.home?S.home.reg:'');putB(bld(key,(g,a,b)=>(o.t==='birch'?birchDraw:poplarDraw)(g,a,b,SN,o.s)),x,y)}
-  else{ell(X,x+2,y,9,2,'rgba(20,40,10,.3)');{const wn=SN===2;putB(bld('tree'+o.s+(wn?'w':''),(g,a,b)=>treeDraw(g,a,b,o.s,wn)),x,y)}}}})});
+  else if(o.t==='birch'||o.t==='poplar'){ell(X,x+5,y,12*o.s,3.5*o.s,'rgba(20,40,10,.3)');const rt=S.home&&REGS[S.home.reg]&&REGS[S.home.reg].tree;putTr(o.t==='birch'?birchT(SN,o.s,(rt&&(SN===3||rt!=='#f4a8c0'))?rt:''):poplarT(SN,o.s),x,y)}
+  else{ell(X,x+5,y,14*o.s,4*o.s,'rgba(20,40,10,.3)');putTr(pineT(o.s,SN===2),x,y)}}})});
  for(const k in PENS)if(S.pen&&S.pen[k])drawFence(list,k);
  ustaList(list);goalsList(list);uyList(list);gardenList(list);kiyizDraw();waterGround();
  if(S.car<0&&S.trip){const q=Math.min(1,S.trip.t/TRIP),tp=S.trip.ph==='go'?.08+q*1.05:1.13-q*1.05,f=S.trip.ph==='go'?-1:1,[x,y]=pathPt(tp),ph=Math.floor(time*7)%6;list.push({y:y+6,d:()=>{ell(X,x,y+6,16,2,'rgba(10,30,5,.3)');put(spr('camelwalk'+ph,d=>camel(d,DEF.camel[0],ph,'walk'),f),Math.round(x),Math.round(y)+6,f)}})}
@@ -1245,7 +1287,7 @@ const LAKE0={u:LAKE.u,v:LAKE.v,rx:LAKE.rx,ry:LAKE.ry};
 function REG(){return S.home&&REGS[S.home.reg]}
 function regMul(p){const r=REG();return(r&&r.b[p])||1}
 function applyRegion(){const r=REG();Object.assign(LAKE,(r&&r.lake)||LAKE0);for(const k in BGS)delete BGS[k];bg=null;buildBG(season());BGS[season()]=bg}
-function score(){let v=S.money;S.a.forEach(a=>{v+=T[a.k].price*(1+.5*S.br[a.k])*(a.baby?.5:1)});return Math.round(v+S.stat.earned*.1+(S.goalV||0))}
+function score(){return Math.round(500+(S.stat.earned||0))}
 const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!==undefined)e.textContent=txt;return e};
 let DBX=null,UID=null,CANW=null,BOARD=[],BERR='Загружаю рейтинг…',lastPost=0,lastScore=-1,posting=false,RF='all';
 const RATING_URL='https://jailoo-rating.abdimalick-aman.workers.dev';
@@ -1987,21 +2029,36 @@ function ambDraw(){const F=AMB.flock;if(F){X.fillStyle='#2a2a34';for(let i=0;i<F
 
 
 // ---------- сад (planted trees), Ата рубит сам с топором; көмүр кени (coal) ----------
-const GROVE=[[.62,.15],[.655,.15],[.69,.15],[.62,.19],[.655,.19],[.69,.19]],TREE_P=300,TREE_D=3;
+const GROVE=[[.6,.14],[.65,.13],[.7,.14],[.62,.2],[.675,.2],[.725,.22]],TREE_P=300,TREE_D=3;
 const COAL=[['Нет',0,0,0],['Көмүр кени',25000,3,3],['Шахта',60000,6,4]];POS.mine=[.3,.025];
 function treeAge(t){return(Date.now()-t.t)/864e5}
-function grownTree(){return(S.trees||[]).findIndex(t=>treeAge(t)>=TREE_D)}
-function treeDraw(x,y,g){const d=D(X,x,y,1);ell(X,x,y,6+g*6,2+g*2,'rgba(20,40,10,.28)');
- if(g<.34){d.r(-.5,-5,1,5,'#6b4423');d.b(0,-6,2.5,2,'#5aa03a',{t:'leaf'});d.f(-1,-6,'#8ad05a')}
- else if(g<1){d.r(-1,-12,2,12,'#6b4423');d.b(0,-13,5,5,'#3f8a36',{t:'leaf'});d.b(-1,-15,3,3,'#5aa03a',{t:'leaf'})}
- else{d.r(-1.5,-18,3,18,'#5a3618');d.r(-.5,-18,1,18,'#7a5230');d.b(0,-22,9,8,'#2f7a34',{t:'leaf'});d.b(-3,-25,6,5,'#3f8f3e',{t:'leaf'});d.b(3,-20,5,4,'#2a6a2e',{t:'leaf'});d.f(-2,-26,'#6ac05a',2,1)}}
+function grownTree(){return(S.trees||[]).findIndex(t=>t.cut===undefined&&treeAge(t)>=TREE_D)}
+const TSPR={};
+function treeSprite(st){if(TSPR[st])return TSPR[st];const g=st/10,Wc=96,Hc=140,c=document.createElement('canvas');c.width=Wc*K;c.height=Hc*K;const x0=48*K,y0=132*K;
+ const id=c.getContext('2d').createImageData(c.width,c.height),D8=id.data;const put=(x,y,hex)=>{x=Math.round(x);y=Math.round(y);if(x<0||y<0||x>=c.width||y>=c.height)return;const i=(y*c.width+x)*4,n=parseInt(hex.slice(1),16);D8[i]=n>>16;D8[i+1]=(n>>8)&255;D8[i+2]=n&255;D8[i+3]=255};
+ const H=(22+g*78)*K,TW=(3+g*5)*K,CR=(8+g*26)*K;
+ // trunk with bark, roots
+ const BK=['#2a1a0e','#3e2614','#5a3a20','#7a5230','#9a6c40'];
+ for(let y=0;y<H*.75;y++)for(let x=-TW/2;x<=TW/2;x++){const nx=x/(TW/2);let v=2.4-nx*1.5+(hsh(x,Math.floor(y/3))-.5)*.9;if(((y+Math.floor(x*2))%9)===0)v-=1;put(x0+x,y0-y,BK[Math.max(0,Math.min(4,Math.floor(v)))])}
+ for(let r=0;r<3;r++){const dir=[-1,1,.3][r];for(let t=0;t<TW*1.2;t++){const xx=x0+dir*(TW/2+t*.8),yy=y0-Math.max(0,TW*.5-t*.45);for(let w=0;w<Math.max(1,TW*.35-t*.25);w++)put(xx,yy+w,BK[dir<0?3:1])}}
+ // crown clusters lit from upper-left
+ const GR=['#12301a','#1b4523','#265c2c','#327438','#418c40','#5aa84a','#86cc62'];
+ const cy=y0-H;const CL=[[-.55,.28,.72],[.6,.32,.7],[0,.6,.78],[0,0,1],[-.32,-.62,.62],[.38,-.5,.58],[-.75,-.15,.5],[.78,-.05,.48]].map(([a,b,r])=>[x0+a*CR,cy+b*CR,r*CR]).sort((p,q)=>p[1]-q[1]);
+ CL.forEach(([bx,by,r])=>{const ry=r*.88;for(let y=-ry;y<=ry;y++)for(let x=-r;x<=r;x++){const nx=x/r,ny=y/ry,d2=nx*nx+ny*ny;const edge=1+(hsh(Math.floor((bx+x)/3),Math.floor((by+y)/3))-.5)*.22;if(d2>edge)continue;const nz=Math.sqrt(Math.max(0,1-d2));
+   let L=nx*-.55+ny*-.62+nz*.56;let v=(L+.75)/1.6*6+(hsh(bx+x,by+y)-.5)*1.1;const cl=hsh(Math.floor((bx+x)/4),Math.floor((by+y)/4));if(cl<.12)v-=1.6;else if(cl>.9)v+=.8;if(d2>edge*.86&&nx+ny>.2)v=0;
+   put(bx+x,by+y,GR[Math.max(0,Math.min(6,Math.floor(v)))])}});
+ c.getContext('2d').putImageData(id,0,0);TSPR[st]=c;return c}
+function gTreeDraw(x,y,g,stump){const d=D(X,x,y,1);
+ if(stump){ell(X,x+2,y,6,2,'rgba(20,40,10,.3)');d.box(-4,-5,8,5,'#5a3a20');d.r(-4,-5,8,1.2,'#c8a070');d.f(-1,-5,'#8a6040',3,1);d.r(-4,-4,1,4,'#7a5230');if(g>.08){const st=Math.max(3,Math.round(g*10));X.drawImage(treeSprite(st),x-48+6,y-132-3,96,140)}return}
+ if(g<.3){ell(X,x+1,y,4,1.5,'rgba(20,40,10,.3)');d.r(-.5,-7,1,7,'#6b4423');d.b(0,-8,3,2.5,'#5aa03a',{t:'leaf'});d.f(-1,-9,'#8ad05a');return}
+ const st=Math.max(3,Math.min(10,Math.round(g*10)));X.fillStyle='rgba(20,40,10,.28)';X.beginPath();X.ellipse(x+10*g+4,y-1,12+g*22,4+g*6,0,0,6.283);X.fill();X.drawImage(treeSprite(st),x-48,y-132,96,140)}
 function mineDraw(x,y){const d=D(X,x,y,1);ell(X,x+2,y,30,9,'rgba(20,30,10,.3)');
  d.b(0,-10,26,13,'#7a776e',{t:'hide'});d.b(-6,-16,14,9,'#8a877e',{t:'hide'});d.b(8,-14,10,7,'#6a675e',{t:'hide'});
  d.box(-8,-16,16,15,'#1a1410');d.r(-9,-17,2,17,'#6b4423');d.r(7,-17,2,17,'#6b4423');d.r(-10,-18,20,2.5,'#7a5230');d.r(-10,-18,20,.8,'#a87a48');
  d.r(-6,-3,12,1,'#5a5a5a');d.r(-6,-1,12,1,'#5a5a5a');for(let i=-6;i<7;i+=3)d.r(i,-3,1,3,'#4a3020');
  d.box(10,-6,10,5,'#5a5f66');d.r(10,-6,10,1,'#8a9098');d.b(15,-7,4,2,'#1a1a1a');d.f(13,-8,'#3a3a3a',2,1);d.r(11,-1,2,2,'#2a2a2a');d.r(17,-1,2,2,'#2a2a2a');
  d.b(-16,-2,6,3,'#1e1e1e');d.f(-18,-4,'#3a3a3a',2,1);d.f(-14,-3,'#4a4a4a')}
-function gardenList(list){(S.trees||[]).forEach(t=>{const[x,y]=toPx(...GROVE[t.i]);list.push({y,d:()=>treeDraw(x,y,Math.min(1,treeAge(t)/TREE_D))})});
+function gardenList(list){(S.trees||[]).forEach(t=>{if(t.cut!==undefined&&S.t-t.cut>=YEAR){delete t.cut;t.t=Date.now()-TREE_D*864e5}const[x,y]=toPx(...GROVE[t.i]);list.push({y,d:()=>t.cut!==undefined?gTreeDraw(x,y,Math.min(1,(S.t-t.cut)/YEAR),1):gTreeDraw(x,y,Math.min(1,treeAge(t)/TREE_D))})});
  if(S.coalLv){const[x,y]=toPx(...POS.mine);list.push({y,d:()=>mineDraw(x,y)})}}
 function autoChop(){if(!S.tools||!S.tools.balta||S.chop||S.hunt.trip||isBed('herder'))return;const sn=season(),want=sn>=1&&sn<=2?40:20;if(S.wood<want||grownTree()>=0){startChop();toast('Ата взял топор и пошёл рубить дрова')}}
 function coalDaily(){if(!S.coalLv)return;const n=COAL[S.coalLv][2];S.coal=(S.coal||0)+n;if(Math.random()<.3)toast(`Көмүр кени: +${n} угля (всего ${S.coal})`)}
@@ -2009,16 +2066,16 @@ document.addEventListener('click',e=>{const b=e.target.closest('#g-tree button,#
  if(id==='g-tree'){S.trees=S.trees||[];const free=GROVE.findIndex((_,i)=>!S.trees.some(t=>t.i===i));if(free<0||S.money<TREE_P)return;S.money-=TREE_P;S.trees.push({i:free,t:Date.now()});toast('Посадили саженец. Вырастет за 3 дня');sfx('hay')}
  if(id==='g-coal'){const L=COAL[(S.coalLv||0)+1];if(!L||S.money<L[1]||S.uy<L[3])return;S.money-=L[1];S.coalLv=(S.coalLv||0)+1;toast(L[0]+': Ата добывает уголь каждый день');sfx('win')}
  renderUI();save()});
-function gardenCards(){const n=(S.trees||[]).length,gr=(S.trees||[]).filter(t=>treeAge(t)>=TREE_D).length;
- setCard('g-tree',`Бак (деревья) <span class="d">· ${n}/${GROVE.length}</span>`,`Посадите саженец — через ${TREE_D} дня вырастет дерево. Ата с топором сам рубит: +20 дров с дерева.${gr?` Готово к рубке: ${gr}`:''}${S.tools&&S.tools.balta?'':' Нужен топор (Уста)'}`,n>=GROVE.length?'Мест нет':fmt(TREE_P)+' сом',n>=GROVE.length||S.money<TREE_P);
+function gardenCards(){const n=(S.trees||[]).length,gr=(S.trees||[]).filter(t=>t.cut===undefined&&treeAge(t)>=TREE_D).length,st=(S.trees||[]).filter(t=>t.cut!==undefined).length;
+ setCard('g-tree',`Бак (деревья) <span class="d">· ${n}/${GROVE.length}</span>`,`Посадите саженец — через ${TREE_D} дня вырастет дерево. Ата с топором сам рубит: +20 дров с дерева. Срубленное отрастает через год.${gr?` Готово к рубке: ${gr}.`:''}${st?` Отрастают: ${st}.`:''}${S.tools&&S.tools.balta?'':' Нужен топор (Уста)'}`,n>=GROVE.length?'Мест нет':fmt(TREE_P)+' сом',n>=GROVE.length||S.money<TREE_P);
  const c=S.coalLv||0,L=COAL[c+1];setCard('g-coal',`Көмүр кени (уголь) <span class="d">· ${c}/2</span>`,(c?`Добыча ${COAL[c][2]} угля в день. Запас: ${S.coal||0}. Зимой 1 уголь = 2 дров. `:'Ата добывает уголь — зимой греет лучше дров. ')+(L?`Дальше «${L[0]}»: ${L[2]} в день`:''),L?(S.uy<L[3]?'Үй '+L[3]:fmt(L[1])+' сом'):'Готово',!L||S.money<L[1]||S.uy<L[3])}
 setIcon('g-tree',132,116,g=>{const d=D(g,16.5,26,4);d.r(-1.5,-18,3,18,'#5a3618');d.b(0,-22,9,8,'#2f7a34',{t:'leaf'});d.b(-3,-25,6,5,'#3f8f3e',{t:'leaf'});d.b(8,-2,3,1.5,'#5aa03a',{t:'leaf'});d.r(7.5,-3,1,3,'#6b4423')});
 setIcon('g-coal',132,116,g=>{const d=D(g,16.5,22,4);d.b(0,-6,12,8,'#7a776e');d.box(-5,-12,10,11,'#1a1410');d.r(-6,-13,2,13,'#6b4423');d.r(4,-13,2,13,'#6b4423');d.r(-7,-14,14,2,'#7a5230');d.b(8,-1,4,2,'#1e1e1e')});
 
 
 // ---------- что нового (changelog after update) ----------
-const NEWS={v:46,add:['Үй — 6 уровней: от палатки до Ак өргө с электричеством','Вода для скота (вёдра → трубы) и уй сарай для коров','Сад: Ата с топором сам рубит дрова','Көмүр кени: уголь греет зимой','Награда за прогнанных лис, волков и медведей','Звуки природы, птицы, бабочки, светлячки','Сандык каждые 5 часов, подарки на 30 дней, «Три в ряд», рыбалка'],
- fix:['Скот размножается медленнее — по настоящим дням','Кнопка «Соседу» работает всегда','Куры болеют реже, ветеринар дешевле','Доход, пока вас нет, уменьшен','Панели слева и справа ровнее, курятник ближе к юрте']};
+const NEWS={v:50,add:['Цели: справа новая карточка с заданиями — купи курятник, построй сарай… за каждую награда','Ёлки стали объёмными, зимой на ветках снег','Уста — теперь внизу, рядом с «Ещё»','Все деревья на карте большие и объёмные: ели, берёзы, тополя','Үй — 6 уровней: от палатки до Ак өргө с электричеством','Вода для скота (вёдра → трубы) и уй сарай для коров','Сад: Ата с топором сам рубит дрова','Көмүр кени: уголь греет зимой','Награда за прогнанных лис, волков и медведей','Звуки природы, птицы, бабочки, светлячки','Сандык каждые 5 часов, подарки на 30 дней, «Три в ряд», рыбалка'],
+ fix:['Рейтинг = всего заработано: траты больше не опускают место','Люди в начале игры болеют реже','Скот размножается медленнее — по настоящим дням','Кнопка «Соседу» работает всегда','Куры болеют реже, ветеринар дешевле','Доход, пока вас нет, уменьшен','Панели слева и справа ровнее, курятник ближе к юрте']};
 function newsShow(next){showPop(`Жаңылыктар · версия ${NEWS.v}`,['✨ Добавлено:',...NEWS.add.map(x=>'• '+x),'🔧 Исправлено:',...NEWS.fix.map(x=>'• '+x)],next)}
 function newsCheck(next){if(!S.home||(S.newsV||0)>=NEWS.v){S.newsV=NEWS.v;if(next)next();return}S.newsV=NEWS.v;save();newsShow(next)}
 {const h=$('tab-set');if(h){const b=el('button','','Что нового в игре');b.onclick=()=>{closeSheet&&closeSheet();newsShow()};h.prepend(b)}}
@@ -2059,7 +2116,7 @@ function survDaily(share){apaAuto();const sn=season();
  people().forEach(p=>{const q=pp(p.id);q.s=Math.min(100,q.s+50*share);const c=clo(p.id);
   if(c.l>0){c.w-=1;if(c.w<=0){toast(`${p.n}: ${CLV[c.l][0].toLowerCase()} износилась`);c.l=0;c.w=100}}
   if(p.kid){const y=Math.floor(p.a);if(c.y===undefined)c.y=y;else if(c.y!==y){c.y=y;if(c.l>0){c.l=0;c.w=100;toast(`${p.n} подрос: одежда стала мала`)}}}
-  if(!q.ill){let ch=frail(p)?.025:.01;if(q.w<35)ch+=.2;if(q.s<25)ch+=.1;if(Math.random()<ch){q.ill=q.w<35?'cold':'fever';toast(`${p.n}: ${ILL[q.ill]}`)}}});famSig=''}
+  if(!q.ill){const ez=(S.uy||1)<=2||S.a.length<15;let ch=(frail(p)?.025:.01)*(ez?.3:1);if(q.w<35)ch+=ez?.06:.2;if(q.s<25)ch+=ez?.03:.1;if(Math.random()<ch){q.ill=q.w<35?'cold':'fever';toast(`${p.n}: ${ILL[q.ill]}`)}}});famSig=''}
 function treat(id,how){const p=people().find(x=>x.id===id),q=pp(id);if(!p)return;
  if(how==='kit'){if(S.med.kit<1){toast('Нет аптечки. Купите в «Дүкөн»');return}if(q.ill==='fever'){toast('От жара помогут только дары');return}S.med.kit--;q.ill=null;q.h=Math.min(100,q.h+25)}
  else if(how==='drug'){if(S.med.drug<1){toast('Нет лекарств. Купите в «Дүкөн»');return}S.med.drug--;q.ill=null;q.h=Math.min(100,q.h+35)}
@@ -2093,7 +2150,7 @@ function startTrip(pl){const why=tripBlock(pl);if(why){toast(why);return}const P
  HER.tu=-1;toast(`Ата ушёл на охоту: ${P.n}`);sfx('horse');tutFlag('trip');hSig='';renderUI();save()}
 function startChop(){if(S.hunt.trip||S.chop){toast('Ата уже ушёл');return}if(isBed('herder')){toast('Ата болеет');return}S.chop={t:0,dur:[40,28,20][S.tools.balta]};toast('Ата пошёл в лес за дровами');shSig='';renderUI()}
 function tripTick(dt){
- if(S.chop){S.chop.t+=dt;if(S.chop.t>=S.chop.dur){let wn=[8,11,14][S.tools.balta];{const gi=window.__malReady?grownTree():-1;if(gi>=0){S.trees.splice(gi,1);wn+=20}}S.wood+=wn;const c=clo('herder');if(c.l)c.w=Math.max(1,c.w-2);S.chop=null;toast('Ата принёс дрова: +'+wn);shSig='';famSig='';renderUI();save()}}
+ if(S.chop){S.chop.t+=dt;if(S.chop.t>=S.chop.dur){let wn=[8,11,14][S.tools.balta];{const gi=window.__malReady?grownTree():-1;if(gi>=0){S.trees[gi].cut=S.t;wn+=20}}S.wood+=wn;const c=clo('herder');if(c.l)c.w=Math.max(1,c.w-2);S.chop=null;toast('Ата принёс дрова: +'+wn);shSig='';famSig='';renderUI();save()}}
  const T0=S.hunt.trip;if(!T0||T0.wait)return;T0.t+=dt;
  if(T0.ev===0&&T0.t>=T0.dur*.5){T0.ev=1;tripEvent()}
  if(T0.t>=T0.dur)finishTrip()}
@@ -2185,7 +2242,33 @@ function qReward(){const q=S.q;return q?q.r*(((S.qs||0)+1)%3===0?2:1):0}
 function claimQuest(){const q=S.q;if(!q||qprog(q)<q.n)return;const r=qReward();S.qs=(S.qs||0)+1;S.money+=r;S.stat.quests++;sfx('win');coinsFrom($('questb'),r);toast(`Задание выполнено: +${fmt(r)} сом${S.qs%3===0?' (×2 за серию)':''}`);
  const b=$('questb');b.classList.remove('up');void b.offsetWidth;b.classList.add('up');newQuest();renderUI();save()}
 function questTick(){if(!S.q)newQuest();const q=S.q;if(q.dl&&dayNo()>q.dl&&qprog(q)<q.n){S.qs=0;toast('Задание не успели, новое от Чоң ата');newQuest()}}
-function hudRight(){const q=S.q,b=$('questb');if(q&&b){const pr=Math.min(q.n,qprog(q)),ok=pr>=q.n;b.classList.toggle('done',ok);$('qkn').textContent=ok?'Забери награду!':q.txt;$('qks').textContent=ok?`+${fmt(qReward())} сом`:`${fmt(pr)} из ${fmt(q.n)} · +${fmt(qReward())} сом`;$('qkb').style.width=(pr/q.n*100)+'%'}
+
+// ---------- цели (тапшырмалар): цепочка построек с подсказкой ----------
+const GL=[
+ ['Купи кур, пусть будет 4','Мал базар → Тоок',()=>count('hen')>=4,200,'mal'],
+ ['Купи курятник с гнёздами','Яйца будут сами собираться на склад!',()=>!!S.coop,1000,'build','b-coop'],
+ ['Поставь боз үй (үй 2 ур.)','Без юрты нельзя держать коз и овец',()=>S.uy>=2,400,'build','h-uy'],
+ ['Купи 2 козы','Козы дают молоко и пух',()=>count('goat')>=2,600,'mal'],
+ ['Улучши воду до 2 ур.','Больше воды — меньше болезней',()=>(S.water||1)>=2,800,'build','w-water'],
+ ['Расширь загон для кур','Больше места — больше кур',()=>penLv('hen')>=1,800,'build','p-hen'],
+ ['Купи 3 овцы','Овцы дают шерсть и мясо',()=>count('sheep')>=3,1000,'mal'],
+ ['Улучши үй до 3 ур.','Откроются коровы',()=>S.uy>=3,2000,'build','h-uy'],
+ ['Построй сарай для коров','Без сарая корова не даёт молока',()=>(S.cbarn||0)>=1,1500,'build','c-barn'],
+ ['Купи корову','Молоко, каймак, сары май',()=>count('cow')>=1,2000,'mal'],
+ ['Построй сеновал','Сено на зиму хранится дольше',()=>(S.hstore||0)>=1,2000,'build','g-hst'],
+ ['Посади 3 дерева в саду','Через год будут дрова',()=>(S.trees||[]).length>=3,1500,'build','g-tree'],
+ ['Улучши үй до 4 ур.','Откроются лошади',()=>S.uy>=4,6000,'build','h-uy'],
+ ['Построй мельницу','Мука себе и на продажу',()=>!!S.mill,5000,'build','g-mill'],
+ ['Купи лошадь','Гордость кочевника',()=>count('horse')>=1,5000,'mal'],
+ ['Улучши үй до 5 ур.','Откроются яки и верблюды',()=>S.uy>=5,20000,'build','h-uy'],
+ ['Улучши үй до 6 ур.','Самый богатый дом жайлоо',()=>S.uy>=6,60000,'build','h-uy']];
+function goalInit(){if(S.gl===undefined){S.gl=0;while(S.gl<GL.length&&GL[S.gl][2]())S.gl++}}
+function goalHud(){const b=$('goalb');if(!b)return;goalInit();const g=GL[S.gl];b.hidden=!g;if(!g)return;const ok=!!g[2]();b.classList.toggle('done',ok);
+ $('gkn').textContent=ok?'Цель выполнена!':g[0];$('gks').textContent=ok?`Забери +${fmt(g[3])} сом`:`Цель ${S.gl+1}/${GL.length} · +${fmt(g[3])} сом`;$('gkb').style.width=(S.gl/GL.length*100)+'%'}
+function goalTap(){goalInit();const g=GL[S.gl];if(!g)return;
+ if(g[2]()){S.money+=g[3];S.gl++;S.stat.quests++;sfx('win');coinsFrom($('goalb'),g[3]);toast(`Цель выполнена: +${fmt(g[3])} сом`);const n=GL[S.gl];if(n)setTimeout(()=>toast('Новая цель: '+n[0]),1400);goalHud();renderUI();save();return}
+ toast(g[0]+'. '+g[1]);openSheet(g[4]);if(g[5])setTimeout(()=>{const e=$(g[5]);if(e){e.scrollIntoView({block:'center',behavior:'smooth'});e.classList.add('can')}},120)}
+function hudRight(){goalHud();const q=S.q,b=$('questb');if(q&&b){const pr=Math.min(q.n,qprog(q)),ok=pr>=q.n;b.classList.toggle('done',ok);$('qkn').textContent=ok?'Забери награду!':q.txt;$('qks').textContent=ok?`+${fmt(qReward())} сом`:`${fmt(pr)} из ${fmt(q.n)} · +${fmt(qReward())} сом`;$('qkb').style.width=(pr/q.n*100)+'%'}
  const hb=$('huntb'),T0=S.hunt.trip;hb.hidden=!T0&&!S.chop;if(T0){$('hkn').textContent='Ата на охоте';$('hks').textContent=`${HPL[T0.pl].n} · ${Math.max(0,Math.ceil(T0.dur-T0.t))} с`;$('hkb').style.width=(T0.t/T0.dur*100)+'%'}else if(S.chop){$('hkn').textContent='Ата в лесу';$('hks').textContent=`дрова · ${Math.ceil(S.chop.dur-S.chop.t)} с`;$('hkb').style.width=(S.chop.t/S.chop.dur*100)+'%'}
  const fs=famStats(),bad=fs.bed>0||S.pan.hungry>0||fs.s<30||fs.w<30||fs.h<40;$('lfam').classList.toggle('bad',bad);$('lfd').hidden=!bad;statusHud()}
 // ---------- family sheet (people only) ----------
@@ -2247,9 +2330,9 @@ function herAway(){return!!(S.hunt&&(S.hunt.trip||S.chop)||isBed('herder'))}
  Object.keys(S.cl).forEach(id=>clo(id));
  S.fam.kids.forEach(k=>{if(k.sick>0){pp(k.id).ill='fever';k.sick=0}});ORDER.forEach(k=>{if(S.br[k]===undefined)S.br[k]=0});if(S.cats===undefined)S.cats=0;if(NOTRADE)S.trade=S.trader?4:S.asell?1:0;if(NOCARV&&S.car>=0)S.car++;for(const k in S.pen)if(S.pen[k]===true)S.pen[k]=2;if(S.fence){const r=[0,5000,25000,85000][S.fence];S.money+=r;S.fence=0;setTimeout(()=>toast(`Общий забор заменили улучшением загонов: вернули ${fmt(r)} сом`),4000)}S.carV=1;if(!S.pups)S.pups=[];if(NOUY){const UN={hen:1,goat:2,sheep:2,cow:3,horse:4,yak:5,camel:5};S.uy=Math.max(2,S.yurts>=2?3:2,...ORDER.map(k=>count(k)?UN[k]:1));S.uyV=1;S.water=S.well?3:1;S.cbarn=count('cow')?1:0}if(S.trade>0){const r=[0,3000,15000,55000,135000][S.trade]||0;S.money+=r;S.trade=0;S.asell=false;setTimeout(()=>toast(`Апа больше не торгует сама — продаёте вы. Вернули ${fmt(r)} сом за торговлю`),5000)}if(S.auto===undefined)S.auto=true;S.a.forEach(a=>{if(a.b===undefined)a.b=S.t-LIFE[a.k]*YEAR*(a.baby?0:.08+Math.random()*.35)});S.tools=Object.assign({chalgy:0,airy:0,balta:0,kaichy:0,saba:0,kazan:0,sep:0,karmak:0},S.tools||{});if(S.work.kaymak===undefined)S.work.kaymak=-1;if(S.fence===undefined)S.fence=0;for(const k in P)if(S.store[k]===undefined)S.store[k]=0;window.__survReady=1})();
 $('tutagain').onclick=()=>{S.tutOff=0;S.tut=0;tutShown=-1;closeSheet();toast('Чоң ата снова всё расскажет')};
-$('lfam').onclick=()=>openSheet('fam');$('lshop').onclick=()=>openSheet('shop');$('lcloth').onclick=()=>openSheet('cloth');$('questb').onclick=()=>{const q=S.q;if(q&&qprog(q)>=q.n)claimQuest();else grandTap()};$('huntb').onclick=()=>openSheet('hunt');
+$('lfam').onclick=()=>openSheet('fam');$('lshop').onclick=()=>openSheet('shop');$('lcloth').onclick=()=>openSheet('cloth');$('questb').onclick=()=>{const q=S.q;if(q&&qprog(q)>=q.n)claimQuest();else grandTap()};$('huntb').onclick=()=>openSheet('hunt');$('goalb').onclick=goalTap;
 $('asell').onclick=()=>{S.asell=!S.asell;toast(S.asell?'Апа будет каждый вечер продавать излишки соседу':'Апа больше не продаёт сама');renderUI();save()};
-{const g=$('qki').getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(spr('aks',d=>aksakal(d,-1),1),(AX-9)*K,(AY-47)*K,20*K,26*K,0,0,28,36);const h=$('hki').getContext('2d');h.imageSmoothingEnabled=false;h.drawImage(spr('herP',d=>herder(d,-1,false,true),1),(AX-9)*K,(AY-47)*K,20*K,26*K,0,0,28,36)}
+{const gi=$('gki').getContext('2d');gi.fillStyle='#5a3a00';gi.fillRect(13,3,2,22);gi.fillStyle='#c8102e';gi.beginPath();gi.moveTo(15,4);gi.lineTo(26,8);gi.lineTo(15,13);gi.fill();gi.fillStyle='#f2c440';gi.fillRect(17,7,3,3);gi.fillStyle='#6a8a3a';gi.fillRect(6,24,16,3)}{const g=$('qki').getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(spr('aks',d=>aksakal(d,-1),1),(AX-9)*K,(AY-47)*K,20*K,26*K,0,0,28,36);const h=$('hki').getContext('2d');h.imageSmoothingEnabled=false;h.drawImage(spr('herP',d=>herder(d,-1,false,true),1),(AX-9)*K,(AY-47)*K,20*K,26*K,0,0,28,36)}
 
 
 // ---------- new animals: goat, yak, camel, cat ----------
@@ -2474,7 +2557,7 @@ const STITLE={usta:'Уста',store:'Склад',mal:'Мал базар',shop:'�
 let CUR=null;
 function setNavH(){const n=$('nav');if(n)document.documentElement.style.setProperty('--navh',n.offsetHeight+'px')}
 setNavH();new ResizeObserver(setNavH).observe($('nav'));
-function openSheet(s){CUR=s;$('sheet').hidden=false;document.body.classList.add('shopen');document.querySelectorAll('.sec').forEach(e=>e.hidden=e.id!=='sec-'+s);$('shtitle').textContent=STITLE[s];document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.sheet===s));if(s==='fam'){famSig='';renderFam()}if(s==='hunt'){hSig='';renderHunt()}if(s==='shop'||s==='cloth'){shSig='';renderShop()}if(s==='more'&&!$('tab-rate').hidden)renderBoard();renderUI()}
+function openSheet(s){CUR=s;$('sheet').hidden=false;document.body.classList.add('shopen');document.querySelectorAll('.sec').forEach(e=>e.hidden=e.id!=='sec-'+s);$('shtitle').textContent=STITLE[s];document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.sheet===s));if(s==='usta'&&window.__malReady)toolsRender();if(s==='fam'){famSig='';renderFam()}if(s==='hunt'){hSig='';renderHunt()}if(s==='shop'||s==='cloth'){shSig='';renderShop()}if(s==='more'&&!$('tab-rate').hidden)renderBoard();renderUI()}
 function closeSheet(){CUR=null;$('sheet').hidden=true;document.body.classList.remove('shopen');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('on'))}
 function openTab(t){if(t==='bank')setTimeout(bankUI,0);if(t==='buy')setTimeout(oldRows,0);const s=SECT[t]||t,sec=$('sec-'+s);if(sec){const tb=sec.querySelector('.tabs');if(tb){tb.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b.dataset.tab===t);const e=$('tab-'+b.dataset.tab);if(e)e.hidden=b.dataset.tab!==t})}}openSheet(s);if(t==='rate')renderBoard()}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>openTab(b.dataset.tab));
@@ -2494,7 +2577,8 @@ function navIcons(){const cs=[...document.querySelectorAll('.nav canvas')],set=(
  set(1,g=>crop(g,spr('icsheep0',d=>DRAW.sheep(d,{k:'sheep',vr:0,s:5},0,'idle'),1),(AX-17)*K,(AY-24)*K,38*K,26*K));
  set(2,g=>{g.imageSmoothingEnabled=false;const R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};R(43,26,10,40,'#5a3618');R(45,26,6,40,'#a86a34');R(46,26,2,40,'#c8884a');R(43,56,10,3,'#3a2010');R(43,60,10,3,'#3a2010');R(26,10,44,18,'#3a3e44');R(28,12,40,14,'#8a9098');R(28,12,40,4,'#c8ccd0');R(28,22,40,4,'#5a5f66');R(22,13,6,12,'#6a6f76');R(41,8,14,4,'#3a3e44')});
  set(3,g=>crop(g,spr('hunIrifle',d=>hunter(d,-1,'rifle'),1),(AX-8)*K,(AY-46)*K,32*K,48*K));
- set(4,g=>crop(g,spr('aks',d=>aksakal(d,-1),1),(AX-10)*K,(AY-46)*K,18*K,48*K))}
+ set(5,g=>crop(g,spr('aks',d=>aksakal(d,-1),1),(AX-10)*K,(AY-46)*K,18*K,48*K));
+ set(4,g=>{g.save();g.translate(14,0);g.scale(.52,.52);toolIcon(g,'balta',2);g.restore()})}
 
 // ---------- Telegram: reminders + invite friends ----------
 function tgNotes(){const now=Date.now(),N=[];try{const rate={};S.a.forEach(a=>{if(a.baby||a.sick)return;const pr=T[a.k].prod;rate[pr]=(rate[pr]||0)+1/ptA(a)});let tm=Infinity;for(const p in rate){const left=cap()-S.store[p];if(left>0)tm=Math.min(tm,left/rate[p])}
@@ -2541,7 +2625,7 @@ function bagUI(){document.querySelectorAll('.bagb').forEach(b=>b.remove());if(!a
 {const _so=showOffline;showOffline=function(r,next){_so(r,next);if(!adsOK()||!r||!Object.keys(r.got||{}).length)return;$('popb').append(adBtn('📺 Получить ещё столько же товара (реклама)',()=>{for(const k in r.got)S.store[k]=Math.min(cap(),S.store[k]+r.got[k]);toast('Товар удвоен!');renderUI();save()}))}}
 {const st=document.createElement('style');st.textContent='.adb{width:100%;min-height:50px;margin:6px 0 10px;background:#7a3aa0;color:#fff;border-color:#4a1a6a;display:grid;gap:2px}.adb b{font-size:15px}.adb small{font-size:12px;opacity:.9}.adb:disabled{opacity:.55}';document.head.append(st)}
 setInterval(()=>{if(!$('sheet').hidden)bagUI()},20000);document.addEventListener('click',e=>{if(e.target.closest('.nav button,[data-tab]'))setTimeout(bagUI,50)});setTimeout(bagUI,3000);adsLoad();
-{const v=document.createElement('p');v.className='note';v.textContent='Версия игры: 46';const h=$('tab-set');if(h)h.append(v)}
+{const v=document.createElement('p');v.className='note';v.textContent='Версия игры: 50';const h=$('tab-set');if(h)h.append(v)}
 
 navIcons();
 renderUI();requestAnimationFrame(loop);
