@@ -97,6 +97,11 @@ button.red:disabled{background:#ddd2bb;color:#8f8170}
 .rf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:8px}
 .rf button{min-height:40px;font-size:14px;background:#fff9ec;box-shadow:none;border-width:2px;padding:4px}
 .rf button.on{background:var(--ink);color:#fff}
+.rvis{cursor:pointer}.rvis:active{background:#f5e6b8}.rgo{display:block;font-style:normal;font-size:12px;color:#2e7a3a;font-weight:700}
+#visbar{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:7;background:#fff9ec;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);padding:8px 10px;display:grid;gap:6px;max-width:560px;margin:0 auto}
+#visbar h3{margin:0;font-size:17px;display:flex;justify-content:space-between;gap:8px;align-items:center}#visbar h3 small{font-size:12px;font-weight:400;color:#6a5a48;display:block}
+#visbar .vb{display:flex;flex-wrap:wrap;gap:5px}#visbar .vb button{min-height:36px;padding:4px 9px;font-size:14px}#visbar .home{background:#f5d76e;min-height:40px;font-weight:700;white-space:nowrap}#visbar .vg{background:#e4f2d8}
+body.visiting #dlg,body.visiting .lcol,body.visiting .right,body.visiting .acts,body.visiting .nav,body.visiting #trip,body.visiting #alert,body.visiting #event{display:none!important}
 .rrow{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;align-items:center;border:2px solid var(--soft);background:#fff9ec;padding:6px 8px;margin-bottom:6px}
 .rrow.me{border-color:var(--red);background:#fdeaea}
 .rk{font:700 18px "Pixelify Sans",Rubik,monospace;text-align:center}
@@ -428,7 +433,7 @@ try{S=JSON.parse(localStorage.getItem('jailoo')||'null')}catch(e){}
 const hd=window.claude?.hot?.data;if(hd&&hd.a)S=hd;
 if(!S||!S.a)S=fresh();const OLDSAVE=!(S.v>=2),SEEN0=S.seen||0,NOTRADE=S.trade===undefined,NOCARV=S.carV===undefined,NOUY=S.uyV===undefined;
 {const F=fresh(),ls=S.lastSeason===undefined;(S.a||[]).forEach(a=>{if(a.m===undefined)a.m=Math.random()<.35});S=Object.assign(F,S,{a:S.a.map(a=>a.u===undefined?Object.assign(mk(a.k),{p:a.p||0}):a)});S.store=Object.assign(fresh().store,S.store);S.stat=Object.assign(fresh().stat,S.stat);S.work=Object.assign(fresh().work,S.work);S.pen=Object.assign(fresh().pen,S.pen);S.fuel=S.fuel||{b:10,d:0};S.mk=S.mk||{};if(ls)S.lastSeason=Math.floor(S.t/360)%4}
-window.claude?.hot?.snapshot?.(()=>S);
+var VIS=null;window.claude?.hot?.snapshot?.(()=>VIS?VIS.own:S);
 
 const cap=()=>WH_L[S.wh][1];
 function ptime(k){return T[k].time/(1+.35*S.br[k])*(season()===2&&!S.fed?2:1)}
@@ -1298,9 +1303,9 @@ function tgBoard(){const TG=window.__TG;if(!RATING_URL){BERR='Общий рей�
  const to=setTimeout(()=>{BERR='Рейтинг пока не загрузился, проверьте связь';renderBoard()},10000);
  db.collection('board').orderBy('score','desc').limit(300).onSnapshot(s=>{if(!s.metadata||!s.metadata.fromCache)clearTimeout(to);BERR='';BOARD=s.docs.map(d=>Object.assign({id:d.id},d.data()));renderBoard()},e=>{clearTimeout(to);BERR='Рейтинг сейчас недоступен';renderBoard()});
  postScore(true)}catch(e){BERR='Рейтинг сейчас недоступен';renderBoard()}})();
-async function postScore(force){if(!DBX||!UID||!S.home||CANW===false||posting)return;const sc=score(),now=Date.now();
+async function postScore(force){if(VIS)return;if(!DBX||!UID||!S.home||CANW===false||posting)return;const sc=score(),now=Date.now();
  if(!force&&(now-lastPost<20000||Math.abs(sc-lastScore)<Math.max(30,lastScore*.01)))return;posting=true;lastPost=now;
- try{await DBX.doc('board/'+UID).set({nick:S.home.nick,ayil:S.home.ayil,reg:S.home.reg,dist:S.home.dist,score:sc,herd:S.a.length,day:dayNo(),ts:now});lastScore=sc}
+ try{await DBX.doc('board/'+UID).set({nick:S.home.nick,ayil:S.home.ayil,reg:S.home.reg,dist:S.home.dist,score:sc,herd:S.a.length,day:dayNo(),ts:now,farm:farmSnap()});lastScore=sc}
  catch(e){if(e&&e.code==='invalid_argument'){CANW=false;renderBoard()}}posting=false}
 function renderBoard(){hudExtra();const box=$('board');if(!box)return;box.textContent='';
  const me=$('rnote');me.textContent=!S.home?'':CANW===false?'Чтобы попасть в рейтинг, владелец игры должен открыть вам доступ «Участник». Пока вы только смотрите.':`Ваш байлык: ${fmt(score())} сом · ${S.home.ayil}, ${S.home.dist}, ${REGS[S.home.reg].n}`;
@@ -1312,7 +1317,7 @@ function renderBoard(){hudExtra();const box=$('board');if(!box)return;box.textCo
   list.forEach((o,i)=>{const r=el('div','rrow'+(S.home&&S.home.reg===o.k?' me':''));r.append(el('b','rk',String(i+1)));const m=el('div','rm');m.append(el('b','',REGS[o.k].n+' облусу'));m.append(el('span','',o.n?`${o.n} чабан(ов)`:'пока никого'));const bar=el('i','rbar');bar.style.width=(o.s/mx*100)+'%';m.append(bar);r.append(m);r.append(el('b','rs',fmt(o.s)));box.append(r)});return}
  const f=RF==='reg'&&S.home?rows.filter(r=>r.reg===S.home.reg):rows;
  if(!f.length){box.append(el('p','note',RF==='reg'?'В вашей области пока никого. Станьте первым!':'Рейтинг пока пуст. Станьте первым!'));return}
- f.slice(0,100).forEach((o,i)=>{const r=el('div','rrow'+(o.id===UID?' me':''));r.append(el('b','rk',String(i+1)));const m=el('div','rm');m.append(el('b','',String(o.nick||'Чабан').slice(0,20)+(o.id===UID&&S.goals&&S.goals.mechit?' ★':'')+(o.id===UID?' (вы)':'')));m.append(el('span','',`${String(o.ayil||'').slice(0,24)} · ${String(o.dist||'').slice(0,20)}, ${REGS[o.reg].n} · голов: ${Number(o.herd)||0}`));r.append(m);r.append(el('b','rs',fmt(Number(o.score)||0)));box.append(r)})}
+ f.slice(0,100).forEach((o,i)=>{const r=el('div','rrow'+(o.id===UID?' me':''));r.append(el('b','rk',String(i+1)));const m=el('div','rm');m.append(el('b','',String(o.nick||'Чабан').slice(0,20)+(o.id===UID&&S.goals&&S.goals.mechit?' ★':'')+(o.id===UID?' (вы)':'')));m.append(el('span','',`${String(o.ayil||'').slice(0,24)} · ${String(o.dist||'').slice(0,20)}, ${REGS[o.reg].n} · голов: ${Number(o.herd)||0}`));r.append(m);r.append(el('b','rs',fmt(Number(o.score)||0)));if(o.id!==UID){r.classList.add('rvis');r.onclick=()=>visitFarm(o);m.append(el('em','rgo','🏕 в гости ›'))}box.append(r)})}
 $('rankb').onclick=()=>openTab('rate');setInterval(hudExtra,1500);
 {const g=$('rki').getContext('2d'),d=D(g,7,7,2);d.r(-4,-5,9,1,'#7a5a10');d.b(.5,-1,4.5,4,'#e8b83a');d.r(-4,-5,9,3,'#f2cc5a');d.r(-6,-4,2,1,'#c89b3c');d.r(-7,-4,1,3,'#c89b3c');d.r(5,-4,2,1,'#c89b3c');d.r(7,-4,1,3,'#c89b3c');d.r(0,3,1,2,'#c89b3c');d.box(-2,5,5,2,'#8a5a30');d.f(-2,-3,'#fff8c0',2,2)}
 // start screen
@@ -1672,7 +1677,7 @@ C.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,d
 C.addEventListener('pointerup',e=>{const d=drag;drag=null;if(d&&!d.m)tap(e)});
 C.addEventListener('pointercancel',()=>{drag=null});
 function scare(o,by){if(o.k==='bear'&&by!=='eagle'&&!(by===true&&o.hp<=0)){o.hp=(o.hp||4)-(typeof by==='string'?2:1);const[x,y]=toPx(o.u,o.v);if(o.hp>0){fly(x,y-44,by?'Кет!':'Кыш! ×'+o.hp);sfx('bark');return}}if(o.st==='flee')return;o.st='flee';o.tgt=null;S.stat.scared++;const[x,y]=toPx(o.u,o.v);const rw=o.k==='fox'?80+Math.floor(Math.random()*3)*10:o.k==='wolf'?120+Math.floor(Math.random()*4)*10:400+Math.floor(Math.random()*3)*50;S.money+=rw;S.stat.earned+=rw;setTimeout(()=>{fly(x,y-48,'🪙 +'+rw+' сом');const fs=document.querySelectorAll('.fly');const f=fs[fs.length-1];if(f)f.style.color='#f2c440';sfx('chase');try{const cr=C.getBoundingClientRect(),sx=cr.left+(x-Math.round(camx))*sc,sy=cr.top+(y-40-Math.round(camy))*sc;coinsFrom({getBoundingClientRect:()=>({left:sx,top:sy,width:0,height:0})},rw)}catch(e){}},300);const kn=typeof by==='string'&&by.startsWith('kid:')?by.slice(4):null;fly(x,y-32,by==='eagle'?'Беркут!':kn?'Кет!':by?'Гав!':'Кыш!');if(by===true)sfx('bark');toast((o.k==='fox'?'Лису':o.k==='bear'?'Медведя':'Волка')+(by==='eagle'?' прогнал беркут':kn?' прогнал(а) '+kn:by?' прогнал алабай':' прогнали')+`: награда от айыла +${rw} сом`)}
-function tap(e){
+function tap(e){if(VIS)return;
  const cr=C.getBoundingClientRect(),mx=(e.clientX-cr.left)/sc+Math.round(camx),my=(e.clientY-cr.top)/sc+Math.round(camy);
  for(const a of S.a){if(!a.sick)continue;const[x,y]=toPx(a.u,a.v);if(Math.hypot(mx-x,my-(y-T[a.k].hh/2))<T[a.k].hw+6){const vc=hasProf('vet')?0:vetCost(a);if(S.money>=vc){S.money-=vc;delete a.sick;a.w=1;fly(x,y-T[a.k].hh-10,'Вылечена');toast('Ветеринар вылечил: -'+vc+' сом');sfx('birth');renderUI()}else toast('Нужно '+VET+' сом на ветеринара');return}}
  if(arrowTap(mx,my))return;
@@ -1759,6 +1764,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let last=performance.now(),acc=0,sv=0;
 function loop(now){
  const dt=Math.max(0,Math.min(.1,(now-last)/1000));last=now;time+=dt;S.t+=dt;acc+=dt;sv+=dt;
+ if(VIS){for(const a of S.a){const[zu,zv]=zoneOf(a.k);walk(a,T[a.k].sp,zu,zv,dt,()=>1+Math.random()*4)}CLOUDS.forEach(c=>{c.x+=dt*(4+2*c.s);if(c.x>WW+10)c.x=-90});if(window.__malReady)ambTick(dt);frame();if(acc>.4){acc=0;renderUI()}requestAnimationFrame(loop);return}
  for(const a of S.a){if(a.baby>0){if(a.br){if(Date.now()-a.br>=GROWR[a.k]*DMS){delete a.baby;delete a.br}}else{a.baby-=dt;if(a.baby<=0)delete a.baby}}else if(a.p<1&&!a.sick)a.p=Math.min(1,a.p+dt/ptA(a));const dr=thirst(a,dt);if(!reduce&&!dr){const[zu,zv]=zoneOf(a.k);walk(a,T[a.k].sp,zu,zv,dt,()=>1+Math.random()*4)}}
  sickness(dt);market();millTick(dt);if(window.__malReady){bubTick(dt);ambTick(dt)}if(Math.floor(S.t)%5===0&&Math.floor(S.t-dt)%5!==0)pupGrow();
  if(!reduce)CATS.forEach(o=>walk(o,6,[.08,.22],[.22,.4],dt,()=>2+Math.random()*5));
@@ -2074,7 +2080,7 @@ setIcon('g-coal',132,116,g=>{const d=D(g,16.5,22,4);d.b(0,-6,12,8,'#7a776e');d.b
 
 
 // ---------- что нового (changelog after update) ----------
-const NEWS={v:50,add:['Цели: справа новая карточка с заданиями — купи курятник, построй сарай… за каждую награда','Ёлки стали объёмными, зимой на ветках снег','Уста — теперь внизу, рядом с «Ещё»','Все деревья на карте большие и объёмные: ели, берёзы, тополя','Үй — 6 уровней: от палатки до Ак өргө с электричеством','Вода для скота (вёдра → трубы) и уй сарай для коров','Сад: Ата с топором сам рубит дрова','Көмүр кени: уголь греет зимой','Награда за прогнанных лис, волков и медведей','Звуки природы, птицы, бабочки, светлячки','Сандык каждые 5 часов, подарки на 30 дней, «Три в ряд», рыбалка'],
+const NEWS={v:51,add:['В гости: в Рейтинге нажми на игрока — увидишь его ферму','Готовые фразы и подарки друзьям (яйца, сено)','Цели: справа новая карточка с заданиями — купи курятник, построй сарай… за каждую награда','Ёлки стали объёмными, зимой на ветках снег','Уста — теперь внизу, рядом с «Ещё»','Все деревья на карте большие и объёмные: ели, берёзы, тополя','Үй — 6 уровней: от палатки до Ак өргө с электричеством','Вода для скота (вёдра → трубы) и уй сарай для коров','Сад: Ата с топором сам рубит дрова','Көмүр кени: уголь греет зимой','Награда за прогнанных лис, волков и медведей','Звуки природы, птицы, бабочки, светлячки','Сандык каждые 5 часов, подарки на 30 дней, «Три в ряд», рыбалка'],
  fix:['Рейтинг = всего заработано: траты больше не опускают место','Люди в начале игры болеют реже','Скот размножается медленнее — по настоящим дням','Кнопка «Соседу» работает всегда','Куры болеют реже, ветеринар дешевле','Доход, пока вас нет, уменьшен','Панели слева и справа ровнее, курятник ближе к юрте']};
 function newsShow(next){showPop(`Жаңылыктар · версия ${NEWS.v}`,['✨ Добавлено:',...NEWS.add.map(x=>'• '+x),'🔧 Исправлено:',...NEWS.fix.map(x=>'• '+x)],next)}
 function newsCheck(next){if(!S.home||(S.newsV||0)>=NEWS.v){S.newsV=NEWS.v;if(next)next();return}S.newsV=NEWS.v;save();newsShow(next)}
@@ -2580,19 +2586,59 @@ function navIcons(){const cs=[...document.querySelectorAll('.nav canvas')],set=(
  set(5,g=>crop(g,spr('aks',d=>aksakal(d,-1),1),(AX-10)*K,(AY-46)*K,18*K,48*K));
  set(4,g=>{g.save();g.translate(14,0);g.scale(.52,.52);toolIcon(g,'balta',2);g.restore()})}
 
+// ---------- в гостях у других игроков: смотреть ферму, готовые фразы и подарки ----------
+const PHR=['Салам! 👋','Жакшы ферма! 👍','Малың көп болсун! 🐑','Рахмат! 🙏','Меникине кел! 🏕','❤️'];
+const GIFT={egg:{name:'10 яиц',has:s=>(s.store.egg||0)>=10,take:s=>{s.store.egg-=10},give:s=>{s.store.egg=Math.min(cap(),(s.store.egg||0)+10)}},hay:{name:'5 сена',has:s=>(s.hay||0)>=5,take:s=>{s.hay-=5},give:s=>{s.hay=(s.hay||0)+5}}};
+window.SOC=window.SOC||{canMsg:false,farm:async row=>{try{return row&&row.farm?JSON.parse(row.farm):null}catch(e){return null}},send:async()=>({error:'off'}),inbox:async()=>[]};
+function ME(){return VIS?VIS.own:S}
+function farmSnap(){const r=x=>Math.round((x||0)*1000)/1000;
+ const o={v:1,st:Math.round(S.t)};['uy','coop','wh','well','water','cbarn','hstore','mill','fence','pen','yurts','goals','dogs','cats','trade','berkut','coalLv','wife','son','trader','hay','wood','kiyiz'].forEach(k=>{if(S[k]!==undefined)o[k]=S[k]});
+ o.home=S.home?{reg:S.home.reg,nick:S.home.nick,ayil:S.home.ayil,dist:S.home.dist}:null;o.trees=(S.trees||[]).map(t=>({i:t.i,t:t.t,cut:t.cut}));o.pups=S.pups||[];if(S.fam)o.fam=S.fam;
+ o.a=S.a.slice(0,90).map(a=>{const x={k:a.k,m:a.m?1:0,u:r(a.u),v:r(a.v),b:Math.round(a.b||0),vr:a.vr,s:a.s};if(a.baby){x.baby=a.baby;x.br=a.br}return x});
+ let j=JSON.stringify(o);if(j.length>14000){o.a=o.a.slice(0,40);delete o.fam;j=JSON.stringify(o)}return j}
+async function visitFarm(row){if(VIS||!row)return;if(row.id===UID){toast('Это твоя ферма');return}
+ toast('Едем в гости к '+String(row.nick||'чабану').slice(0,20)+'…');let f=null;try{f=await SOC.farm(row)}catch(e){}
+ if(!f||!Array.isArray(f.a)){toast('Ферма этого игрока пока не видна: он ещё не заходил после обновления');return}
+ const own=S,V=JSON.parse(JSON.stringify(own)),off=own.t-(Number(f.st)||own.t);
+ for(const k in f)if(!['v','st','a','home','trees','pups','fam'].includes(k))V[k]=f[k];
+ V.home=Object.assign({},own.home,f.home||{});V.trees=(f.trees||[]).map(t=>Object.assign({},t,t.cut!=null?{cut:t.cut+off}:{}));V.trees.forEach(t=>{if(t.cut==null)delete t.cut});V.pups=(f.pups||[]).map(t=>t+off);
+ if(f.fam&&Array.isArray(f.fam.kids)){V.fam=f.fam;['hb','wb'].forEach(k=>{if(typeof V.fam[k]==='number')V.fam[k]+=off});V.fam.kids.forEach(k=>{if(typeof k.b==='number')k.b+=off;k.sick=0})}
+ V.a=f.a.filter(a=>a&&T[a.k]).map(a=>Object.assign(mk(a.k),{m:!!a.m,u:+a.u||.5,v:+a.v||.5,b:(+a.b||0)+off,vr:a.vr|0,s:a.s||1,p:0},a.baby?{baby:a.baby,br:a.br}:{}));
+ V.trip=null;V.chop=null;if(V.hunt)V.hunt.trip=null;V.hp={};
+ VIS={own,row,pr:PR.splice(0),sent:{}};S=V;try{closeSheet()}catch(e){}syncDogs();document.body.classList.add('visiting');visBar();renderUI()}
+function exitVisit(){if(!VIS)return;S=VIS.own;PR.length=0;PR.push(...VIS.pr);VIS=null;syncDogs();document.body.classList.remove('visiting');const b=$('visbar');if(b)b.hidden=true;renderUI();save()}
+function visBar(){let b=$('visbar');if(!b){b=document.createElement('div');b.id='visbar';document.body.append(b)}b.hidden=false;b.textContent='';const r=VIS.row,h=S.home||{};
+ const t=el('h3','');const nm=el('span','','В гостях: '+String(r.nick||h.nick||'Чабан').slice(0,20));nm.append(el('small','',`${String(h.ayil||r.ayil||'').slice(0,24)}${REGS[h.reg]?', '+REGS[h.reg].n:''} · үй ${S.uy||1} ур. · голов ${S.a.length}`));t.append(nm);
+ const home=el('button','home','🏠 Домой');home.onclick=exitVisit;t.append(home);b.append(t);
+ if(!SOC.canMsg){b.append(el('small','','Фразы и подарки друзьям работают в Telegram-версии игры'));return}
+ const row1=el('div','vb');PHR.forEach((p,i)=>{const x=el('button','',p);x.disabled=!!VIS.sent['p'+i];x.onclick=()=>visSend(i,'',x);row1.append(x)});b.append(row1);
+ const row2=el('div','vb');for(const g in GIFT){const x=el('button','vg','🎁 '+GIFT[g].name);x.disabled=!!VIS.sent['g'+g]||!GIFT[g].has(VIS.own);x.onclick=()=>visSend(-1,g,x);row2.append(x)}b.append(row2)}
+async function visSend(ph,gift,btn){if(!VIS)return;const own=VIS.own,r=VIS.row;if(gift&&!GIFT[gift].has(own)){toast('Не хватает: '+GIFT[gift].name);return}btn.disabled=true;
+ let j=null;try{j=await SOC.send(r.id,ph<0?0:ph,gift,own.home&&own.home.nick)}catch(e){}
+ if(!j||!j.ok){btn.disabled=false;toast(j&&j.error==='limit'?'Слишком часто, подожди немного':j&&j.error==='gift_limit'?'Этому игроку подарок уже был сегодня':'Не отправилось, проверь интернет');return}
+ if(VIS)VIS.sent[gift?'g'+gift:'p'+ph]=1;if(gift){GIFT[gift].take(own);toast('Подарок отправлен: '+GIFT[gift].name)}else toast('Отправлено: '+PHR[ph]);sfx('coin')}
+let inboxBusy=false;async function inboxCheck(){if(VIS||!SOC.canMsg||inboxBusy||!S.home)return;inboxBusy=true;let L=[];try{L=await SOC.inbox()}catch(e){}inboxBusy=false;
+ L=(L||[]).filter(m=>m&&!(S.mute||[]).includes(m.from));if(!L.length)return;const lines=[];
+ L.forEach(m=>{const g=GIFT[m.gift];if(g)g.give(S);lines.push(`${String(m.nick||'Чабан').slice(0,20)}: ${g?'🎁 дарит '+g.name:PHR[m.ph]||PHR[0]}`)});
+ sfx('win');showPop(L.length>1?'Тебе пишут! ✉️':'Тебе написали! ✉️',lines.slice(0,8).concat(['Ответить: Рейтинг → нажми на игрока → в гости']),()=>{renderUI();save()})}
+{const s0=save;save=function(){if(VIS)return;return s0.apply(this,arguments)}}
+
 // ---------- Telegram: reminders + invite friends ----------
 function tgNotes(){const now=Date.now(),N=[];try{const rate={};S.a.forEach(a=>{if(a.baby||a.sick)return;const pr=T[a.k].prod;rate[pr]=(rate[pr]||0)+1/ptA(a)});let tm=Infinity;for(const p in rate){const left=cap()-S.store[p];if(left>0)tm=Math.min(tm,left/rate[p])}
  if(tm>900&&tm<8*3600)N.push({t:Math.round(now+tm*1000),x:'🧺 Склад полон! Яйца и молоко уже некуда класть — зайди, продай соседу или вези на базар.'});
  N.push({t:now+20*3600e3,x:'👴 Чоң ата: Балам, мал сени күтүп жатат! Животные соскучились — загляни на жайлоо.'});
  const d=new Date();d.setHours(9,0,0,0);if(+d<=now+3600e3)d.setDate(d.getDate()+1);N.push({t:+d,x:'🎁 Күнүмдүк белек даяр! Заходи за подарком дня — каждый 7-й день ягнёнок.'})}catch(e){}return N}
 let helloT=0,helloBusy=false;
-function tgHello(keep){const TG=window.__TG;if(!RATING_URL||!TG||!TG.initData||!S.home||helloBusy)return;helloBusy=true;helloT=Date.now();
+function tgHello(keep){const TG=window.__TG;if(VIS||!RATING_URL||!TG||!TG.initData||!S.home||helloBusy)return;helloBusy=true;helloT=Date.now();
  fetch(RATING_URL+'/hello',{method:'POST',keepalive:!!keep,headers:{'Content-Type':'text/plain'},body:JSON.stringify({initData:TG.initData,nick:S.home.nick,url:location.href.split('#')[0],notes:tgNotes()})}).then(r=>r.json()).then(j=>{helloBusy=false;if(!j||!j.ok)return;
   if(j.refBy&&!S.refGot){S.refGot=1;S.money+=3000;if(count('sheep')<maxOf('sheep')){const a=mk('sheep');a.u=.3;a.v=.6;S.a.push(a)}showPop('Сени досуң чакырды!',['Ты пришёл по приглашению друга.','Подарок: ягнёнок и 3 000 сом!'],()=>{renderUI();save()})}
   if(j.pending>0)fetch(RATING_URL+'/claim',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({initData:TG.initData})}).then(r=>r.json()).then(c=>{const n=c&&c.n||0;if(!n)return;S.money+=5000*n;for(let i=0;i<n&&count('sheep')<maxOf('sheep');i++){const a=mk('sheep');a.u=.3;a.v=.6;S.a.push(a)}S.friends=(S.friends||0)+n;showPop('Досторуң келди!',[`${n} ${n===1?'друг начал':'друзей начали'} играть по твоему приглашению.`,`Подарок: +${fmt(5000*n)} сом и ${n} ${n===1?'ягнёнок':'ягнят'}!`],()=>{coinsFrom($('popok'),5000*n);renderUI();save()})})}).catch(()=>{helloBusy=false})}
 function tgInvite(){const TG=window.__TG,u=TG&&TG.initDataUnsafe&&TG.initDataUnsafe.user;if(!u)return;const link='https://t.me/jailoo_ferma_bot?startapp=ref'+u.id;
  const t='🐑 Жайлоо фермасы — кыргыз фермасы в Telegram! Юрта, скот, семья и рейтинг по областям. Заходи по моей ссылке — получишь ягнёнка в подарок!';
  const sh='https://t.me/share/url?url='+encodeURIComponent(link)+'&text='+encodeURIComponent(t);try{TG.openTelegramLink(sh)}catch(e){location.href=sh}}
+(function(){const TG=window.__TG;if(!TG||!TG.initData||!RATING_URL)return;const P=(p,o)=>fetch(RATING_URL+p,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(Object.assign({initData:TG.initData},o))}).then(r=>r.json());
+ window.SOC={canMsg:true,farm:row=>fetch(RATING_URL+'/farm?id='+encodeURIComponent(row.id)).then(r=>r.json()).then(j=>j&&j.farm?JSON.parse(j.farm):null),send:(to,ph,gift,nick)=>P('/msg',{to,ph,gift:gift||'',nick:nick||''}),inbox:()=>P('/inbox',{}).then(j=>j&&j.list||[])};
+ setTimeout(inboxCheck,7000);setInterval(()=>{if(!document.hidden)inboxCheck()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(inboxCheck,2500)})})();
 (function(){const TG=window.__TG;if(!TG||!TG.initData)return;
  const mk2=()=>{const b=document.createElement('button');b.className='invb';b.innerHTML='<b>Пригласить друга</b><small>за каждого: ягнёнок и 5 000 сом</small>';b.onclick=tgInvite;return b};
  const tr=$('tab-rate');if(tr)tr.prepend(mk2());const tq=$('tab-quest');if(tq)tq.prepend(mk2());
@@ -2625,7 +2671,7 @@ function bagUI(){document.querySelectorAll('.bagb').forEach(b=>b.remove());if(!a
 {const _so=showOffline;showOffline=function(r,next){_so(r,next);if(!adsOK()||!r||!Object.keys(r.got||{}).length)return;$('popb').append(adBtn('📺 Получить ещё столько же товара (реклама)',()=>{for(const k in r.got)S.store[k]=Math.min(cap(),S.store[k]+r.got[k]);toast('Товар удвоен!');renderUI();save()}))}}
 {const st=document.createElement('style');st.textContent='.adb{width:100%;min-height:50px;margin:6px 0 10px;background:#7a3aa0;color:#fff;border-color:#4a1a6a;display:grid;gap:2px}.adb b{font-size:15px}.adb small{font-size:12px;opacity:.9}.adb:disabled{opacity:.55}';document.head.append(st)}
 setInterval(()=>{if(!$('sheet').hidden)bagUI()},20000);document.addEventListener('click',e=>{if(e.target.closest('.nav button,[data-tab]'))setTimeout(bagUI,50)});setTimeout(bagUI,3000);adsLoad();
-{const v=document.createElement('p');v.className='note';v.textContent='Версия игры: 50';const h=$('tab-set');if(h)h.append(v)}
+{const v=document.createElement('p');v.className='note';v.textContent='Версия игры: 51';const h=$('tab-set');if(h)h.append(v)}
 
 navIcons();
 renderUI();requestAnimationFrame(loop);
