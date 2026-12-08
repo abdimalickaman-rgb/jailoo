@@ -156,7 +156,14 @@ html,body{height:100%;overflow:hidden}
 .sbody h1{font-size:28px;margin:4px 0}
 .toast{bottom:calc(var(--navh,68px) + 14px)}
 @media(min-width:900px){.sheet{left:auto;top:0;width:440px;max-height:none;border-top:0;border-left:3px solid var(--ink);box-shadow:-6px 0 0 rgba(42,29,18,.25)}.sh{padding-top:calc(env(safe-area-inset-top,0px) + 10px)}}
-@media(prefers-reduced-motion:reduce){.sheet{animation:none}}.autob{width:100%;min-height:44px;font-size:14px;margin-bottom:8px;background:#fff9ec;box-shadow:none;border-width:2px}.autob.on{background:#e6f2dc;border-color:#2f8a4a}
+@media(prefers-reduced-motion:reduce){.sheet{animation:none}}.gift7.g30{grid-template-columns:repeat(6,minmax(0,1fr))}.gift7.g30 div{font-size:9px;padding:2px 1px}.gift7.g30 div b{font-size:12px}
+.chestb{background:#fff3d6}.chestb.ready{background:#f6d77a;border-color:#a85a28;animation:pop 1s ease-in-out infinite}.chestb.ready small{color:#8a2a1a;font-weight:700}
+.ovl{position:fixed;inset:0;z-index:80;background:rgba(20,12,4,.72);display:grid;place-items:center;padding:16px}
+.ovp{background:#fff9ec;border:4px solid var(--ink);box-shadow:0 6px 0 var(--ink);width:min(380px,100%);max-height:96vh;overflow:auto;padding:12px;display:grid;gap:8px;text-align:center}
+.ovp h2{margin:0}.ovp canvas{width:100%;height:auto;image-rendering:pixelated;border:3px solid var(--ink);touch-action:none}.ovp .ghost{background:#fff9ec;box-shadow:none}
+.m3h{display:flex;justify-content:space-between;font-size:16px}.tart{background:#c8102e;color:#fff;font-size:22px;min-height:60px}
+.funrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.funrow button{display:grid;gap:2px;min-height:58px;background:#e6f2dc}.funrow small{font-size:12px;color:var(--mut)}
+.autob{width:100%;min-height:44px;font-size:14px;margin-bottom:8px;background:#fff9ec;box-shadow:none;border-width:2px}.autob.on{background:#e6f2dc;border-color:#2f8a4a}
 .goalb{display:grid;gap:4px;border:3px solid #d8a020;background:#fff6d8;padding:10px;margin-bottom:10px}.goalb>b{font-size:13px;color:var(--mut)}.goalb>span{font-size:18px;font-weight:700}.goalb>i{display:block;height:10px;background:#e8dcc4;border:2px solid var(--ink)}.goalb>i em{display:block;height:100%;background:#f2c440}.goalb small{font-size:13px;color:var(--mut)}.goalb button{min-height:42px;margin-top:4px}
 .card.sub.old .oi{width:44px;text-align:center;font-size:24px}.card.sub.old{background:#efe6d6}.bankrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.bankrow button{min-height:58px;font-size:15px;padding:4px}.bankrow small{display:block;font-size:11px;opacity:.8}#tab-bank h3{margin:8px 0 2px}
 .card.sub{margin:-8px 0 12px 24px;border-top:none;border-style:dashed;background:#f7efdc;grid-template-columns:44px minmax(0,1fr) auto;padding:4px 8px}.card.sub canvas{width:44px;height:39px}.card.sub .t{font-size:14px}.card.sub .d{font-size:12px}.card.sub button{min-height:38px;font-size:14px;min-width:90px}
@@ -298,6 +305,7 @@ setTimeout(()=>window.__bootHide(),12000);</script></div>
 <div class="right">
 <button class="rankb" id="rankb"><canvas id="rki" width="28" height="28"></canvas><span><b id="rkn">Рейтинг</b><small id="rks"></small></span></button>
 <button class="questb" id="questb"><canvas id="qki" width="28" height="28"></canvas><span><b id="qkn">Задание</b><small id="qks"></small><i class="qbar"><em id="qkb"></em></i></span></button>
+<button class="questb chestb" id="chestb"><canvas id="cki" width="28" height="28"></canvas><span><b>Сандык</b><small id="chests">…</small></span></button>
 <button class="questb ustab" id="ustab"><canvas id="uki" width="28" height="28"></canvas><span><b>Уста</b><small>инструменты</small></span></button>
 <button class="questb hunt2" id="huntb" hidden><canvas id="hki" width="28" height="28"></canvas><span><b id="hkn"></b><small id="hks"></small><i class="qbar"><em id="hkb"></em></i></span></button>
 <div class="pill trip px" id="trip" hidden></div>
@@ -373,7 +381,7 @@ const T={
  camel:{name:'Верблюд',pl:'Верблюды',price:150000,prod:'shubat',time:30,max:10,sp:7,u:[.77,.95],v:[.79,.95],hw:22,hh:46},
  horse:{name:'Лошадь',pl:'Лошади',price:50000,prod:'kymyz',time:32,max:30,sp:18,u:[.45,.97],v:[.03,.4],hw:22,hh:44}
 };
-const P={egg:{name:'Яйца',price:10,sp:'hen'},tubut:{name:'Түбүт (пух)',price:150,sp:'goat'},wool:{name:'Шерсть',price:60,sp:'sheep'},milk:{name:'Молоко',price:80,sp:'cow'},kymyz:{name:'Кымыз',price:220,sp:'horse'},shubat:{name:'Шубат',price:300,sp:'camel'},shyrdak:{name:'Шырдак',price:1100},kurut:{name:'Курут',price:500},kaymak:{name:'Каймак',price:250},un:{name:'Ун (мука)',price:150}};
+const P={egg:{name:'Яйца',price:10,sp:'hen'},tubut:{name:'Түбүт (пух)',price:150,sp:'goat'},wool:{name:'Шерсть',price:60,sp:'sheep'},milk:{name:'Молоко',price:80,sp:'cow'},kymyz:{name:'Кымыз',price:220,sp:'horse'},shubat:{name:'Шубат',price:300,sp:'camel'},shyrdak:{name:'Шырдак',price:1100},kurut:{name:'Курут',price:500},kaymak:{name:'Каймак',price:250},fish:{name:'Балык (рыба)',price:150},un:{name:'Ун (мука)',price:150}};
 const ORDER=['hen','goat','sheep','cow','horse','yak','camel'];
 const BR={
  hen:[['Местная',0],['Леггорн',2000],['Брама',6000]],
@@ -405,7 +413,7 @@ const fmt=n=>Math.floor(n).toLocaleString('ru-RU');
 
 const LIFE={hen:4,goat:8,sheep:8,cow:10,horse:12,yak:12,camel:15};
 function mk(k){const d=T[k];return{k,b:(S&&S.t||0)-LIFE[k]*DAY*12*(.1+Math.random()*.1),m:Math.random()<.35,p:Math.random()*.5,u:d.u[0]+Math.random()*(d.u[1]-d.u[0]),v:d.v[0]+Math.random()*(d.v[1]-d.v[0]),tu:-1,tv:0,f:1,wait:Math.random()*2,vr:Math.floor(Math.random()*12),s:1+Math.floor(Math.random()*99999)}}
-function fresh(){return{v:2,money:500,t:0,hp:{},cl:{},med:{kit:1,drug:0},wood:10,woodOK:true,debt:0,tut:0,qs:0,tf:{},pan:{un:8,mai:5,et:2,hide:0,horn:0,fur:0,hungry:0,day:1,sew:null},hunt:{lic:0,w:{spear:true,bow:false,gun:false,rifle:false},ammo:{arrow:0,shell:0,bullet:0},taigan:false,tlv:0,xp:0,pts:0,sk:{m:0,i:0,c:0},lim:{k:0},fame:0,log:[],trip:null,ride:false,trips:0,seen:{}},store:{egg:0,wool:0,milk:0,kymyz:0,shyrdak:0,kurut:0},a:[Object.assign(mk('hen'),{m:true}),Object.assign(mk('hen'),{m:false})],br:{hen:0,goat:0,sheep:0,cow:0,horse:0,yak:0,camel:0},cats:0,trade:0,auto:true,goals:{},goalV:0,carV:1,pups:[],fence:0,wh:0,car:-1,trip:null,dogs:0,hay:20,work:{shyrdak:-1,kurut:-1,kaymak:-1},tools:{chalgy:0,airy:0,balta:0,kaichy:0,saba:0,kazan:0,sep:0},hstore:0,mill:0,millKeep:10,millT:0,wife:true,son:false,yurts:1,trader:false,berkut:false,raceDay:0,q:null,stat:{col:{},earned:0,scared:0,made:0,wins:0,quests:0,winters:0,births:0,maxMoney:0},ach:{},snd:true,mus:true,fed:true,lastSeason:0,fuel:{b:10,d:0},pen:{hen:false,sheep:false,cow:false,horse:false},well:false,mk:{},mkDay:0,kokDay:0}}
+function fresh(){return{v:2,money:500,t:0,hp:{},cl:{},med:{kit:1,drug:0},wood:10,woodOK:true,debt:0,tut:0,qs:0,tf:{},pan:{un:8,mai:5,et:2,hide:0,horn:0,fur:0,hungry:0,day:1,sew:null},hunt:{lic:0,w:{spear:true,bow:false,gun:false,rifle:false},ammo:{arrow:0,shell:0,bullet:0},taigan:false,tlv:0,xp:0,pts:0,sk:{m:0,i:0,c:0},lim:{k:0},fame:0,log:[],trip:null,ride:false,trips:0,seen:{}},store:{egg:0,wool:0,milk:0,kymyz:0,shyrdak:0,kurut:0},a:[Object.assign(mk('hen'),{m:true}),Object.assign(mk('hen'),{m:false})],br:{hen:0,goat:0,sheep:0,cow:0,horse:0,yak:0,camel:0},cats:0,trade:0,auto:true,goals:{},goalV:0,carV:1,pups:[],fence:0,wh:0,car:-1,trip:null,dogs:0,hay:20,work:{shyrdak:-1,kurut:-1,kaymak:-1},tools:{chalgy:0,airy:0,balta:0,kaichy:0,saba:0,kazan:0,sep:0,karmak:0},hstore:0,mill:0,millKeep:10,millT:0,wife:true,son:false,yurts:1,trader:false,berkut:false,raceDay:0,q:null,stat:{col:{},earned:0,scared:0,made:0,wins:0,quests:0,winters:0,births:0,maxMoney:0},ach:{},snd:true,mus:true,fed:true,lastSeason:0,fuel:{b:10,d:0},pen:{hen:false,sheep:false,cow:false,horse:false},well:false,mk:{},mkDay:0,kokDay:0}}
 let S;
 try{S=JSON.parse(localStorage.getItem('jailoo')||'null')}catch(e){}
 const hd=window.claude?.hot?.data;if(hd&&hd.a)S=hd;
@@ -650,6 +658,7 @@ function icon(d,k){
  if(k==='milk'){d.r(-6,-4,12,1,'#7d8a93');d.box(-5,-3,10,8,'#b8c4cc');d.r(-4,-3,8,2,'#ffffff');d.r(-4,-7,1,3,'#7d8a93');d.r(3,-7,1,3,'#7d8a93');d.r(-3,-8,6,1,'#7d8a93')}
  if(k==='hay'){d.b(0,1,7,5,'#d9b44a',{t:'leaf'});d.r(-5,0,10,1,'#8a6a3a')}
  if(k==='shyrdak'){d.box(-8,-6,16,12,'#c8102e');d.r(-6,-4,12,8,'#2e4f7a');d.r(-4,-2,2,4,'#e8b83a');d.r(2,-2,2,4,'#e8b83a');d.r(-2,-1,4,2,'#e8b83a')}
+ if(k==='fish'){d.b(0,0,6,2.6,'#8aa6b8');d.b(-1,-.6,4.5,1.2,'#b8cedc');d.r(5,-2,2,4,'#6a8698');d.r(-4,-1,1,1,'#1a1a1a');d.r(-2,1.6,5,.5,'#6a8698')}
  if(k==='kaymak'){d.box(-4,-3,8,8,'#c8b898');d.r(-4,-3,8,1,'#efe6d2');d.b(0,-4,4,1.6,'#fffaf0');d.r(-4,1,8,1,'#2e6fb0')}
  if(k==='un'){d.b(0,1,5,5.5,'#e8dcc4',{t:'felt'});d.r(-2,-5,4,2,'#c8b898');d.r(-3,0,6,1,'#c8102e')}
  if(k==='kurut'){d.b(-4,2,3,3,'#efe7d6',{t:'felt'});d.b(3,2,3,3,'#efe7d6',{t:'felt'});d.b(0,-3,3,3,'#f6f0e2',{t:'felt'})}
@@ -1158,6 +1167,7 @@ function extraUpdate(dt){
  musicTick();
 }
 function extraTap(mx,my){
+ if(window.__malReady){const[u,v]=fromPx(mx,my);if(inLakeUV(u,v,-4)){fishOpen();return true}}
  {const[x,y]=toPx(...POS.aks);if(!isBed('grand')&&Math.hypot(mx-x,my-(y-22))<16){grandTap();return true}}
  for(const o of HAYS){const[x,y]=toPx(o.u,o.v);if(Math.hypot(mx-x,my-(y-8))<16){if(season()===2){fly(x,y-24,'Зимой не косят');return true}if(o.cd>0){fly(x,y-24,'Ещё не выросло');return true}if(S.hay>=hayMax()){fly(x,y-24,'Сеновал полон');return true}{const n=Math.round(8*regMul('hay')*(S.tools.chalgy?1.5:1));S.hay=Math.min(hayMax(),S.hay+n);o.cd=[35,25,15][S.tools.airy];fly(x,y-24,'+'+n+' сено')}sfx('hay');renderUI();return true}}
  return false}
@@ -1441,6 +1451,7 @@ function dailyFood(){const need=foodNeed();let got=0;const ms=new Set();
  cook('бешбармак',6,()=>S.pan.et>=1&&S.pan.un>=1,()=>{S.pan.et--;S.pan.un--});
  cook('куурдак',3,()=>S.pan.et>=1,()=>{S.pan.et--});
  cook('боорсок',5,()=>S.pan.un>=1&&S.pan.mai>=1,()=>{S.pan.un--;S.pan.mai--});
+ cook('балык',2,()=>S.store.fish>=1,()=>{S.store.fish--});
  cook('сүт',3,()=>S.store.milk>=2,()=>{S.store.milk-=2});
  cook('жумуртка',2,()=>S.store.egg>=4,()=>{S.store.egg-=4});
  cook('курут',2,()=>S.store.kurut>=1,()=>{S.store.kurut--});
@@ -1771,6 +1782,104 @@ function bubDraw(){if(!BUB)return;const[x0,y0]=BUB.o?toPx(BUB.o.u,BUB.o.v):toPx(
  X.globalAlpha=Math.max(0,a);X.fillStyle='#2a1d12';X.fillRect(bx-1,by-1,w+2,h+2);X.fillStyle='#fffaf0';X.fillRect(bx,by,w,h);X.fillStyle='#2a1d12';X.fillRect(x-3,by+h+1,6,1);X.fillRect(x-2,by+h+2,4,1);X.fillRect(x-1,by+h+3,2,2);X.fillStyle='#fffaf0';X.fillRect(x-2,by+h,4,1);X.fillRect(x-1,by+h+1,2,1);
  X.fillStyle='#2a1d12';X.textBaseline='top';lines.forEach((l,i)=>X.fillText(l,bx+5,by+4+i*13));X.restore()}
 
+
+// ---------- Сандык: random prize every 5 hours ----------
+const CHEST_MS=5*3600e3;
+function chestLeft(){return Math.max(0,(S.chestT||0)+CHEST_MS-Date.now())}
+function chestPrize(){const r=Math.random();
+ if(r<.5){const v=Math.round((1000+Math.random()*Math.random()*14000)/100)*100;return[`${fmt(v)} сом`,()=>{S.money+=v}]}
+ if(r<.62){const n=3+Math.floor(Math.random()*4);return[`${n} мешков муки`,()=>{S.pan.un+=n}]}
+ if(r<.72)return['40 сена',()=>{S.hay=Math.min(hayMax(),S.hay+40)}];
+ if(r<.8)return['20 дров',()=>{S.wood+=20}];
+ if(r<.88)return['2 аптечки',()=>{S.med.kit+=2}];
+ if(r<.95)return['Ягнёнок',()=>babyGift('sheep')];
+ if(r<.98)return['Козлёнок',()=>babyGift('goat')];
+ return[dogsN()<DOG_MAX?'Күчүк (щенок)':'5 000 сом',()=>{if(dogsN()<DOG_MAX){S.pups.push(S.t);syncDogs()}else S.money+=5000}]}
+function chestPic(open){const c=document.createElement('canvas');c.width=150;c.height=110;c.style.cssText='display:block;margin:0 auto 6px;width:150px;height:110px;image-rendering:pixelated';const g=c.getContext('2d');g.imageSmoothingEnabled=false;const d=D(g,19,16,4);
+ d.box(-12,-2,24,12,'#8a4a1e');d.r(-12,-2,24,1.5,'#a85a28');d.r(-12,3,24,1.2,'#e8b83a');d.r(-1.5,1,3,4,'#e8b83a');d.r(-.5,2,1,2,'#2a1a08');for(const x of[-12,11])d.r(x,-2,1,12,'#e8b83a');
+ if(open){d.box(-12,-10,24,6,'#a85a28');d.r(-12,-10,24,1,'#c87a40');for(let i=0;i<7;i++)d.b(-8+i*2.6,-3-(i%2),1.4,1.4,'#f2c440');d.r(-3,-14,1,3,'#fff6c0');d.r(4,-16,1,3,'#fff6c0');d.r(-9,-13,1,2,'#fff6c0')}
+ else{d.box(-12,-8,24,6,'#a85a28');d.r(-12,-8,24,1,'#c87a40');d.r(-12,-3,24,1,'#e8b83a')}return c}
+function chestOpen(){if(chestLeft()>0){toast('Сандык откроется через '+chestTxt());return}const[n,f]=chestPrize();f();S.chestT=Date.now();sfx('win');
+ window.__dbl=()=>{f();toast('Приз удвоен: '+n);renderUI();save()};window.__dblL='📺 Удвоить приз (реклама)';
+ showPop('Сандык ачылды!',[`Внутри: ${n}!`,'Следующий сандык — через 5 часов.'],()=>{coinsFrom($('popok'),2000);renderUI();save()},chestPic(true));chestUI();save()}
+function chestTxt(){const ms=chestLeft(),h=Math.floor(ms/3600e3),m=Math.floor(ms%3600e3/60e3),sx=Math.floor(ms%60e3/1000);return h?`${h} ч ${m} мин`:`${m}:${String(sx).padStart(2,'0')}`}
+function chestUI(){const b=$('chestb');if(!b)return;const ok=chestLeft()<=0;b.classList.toggle('ready',ok);$('chests').textContent=ok?'открой приз!':'через '+chestTxt()}
+$('chestb').onclick=chestOpen;setInterval(chestUI,1000);
+{const g=$('cki').getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(chestPic(false),8,20,134,90,0,2,28,19)}
+// ---------- overlay helper ----------
+function ovl(id){let o=$(id);if(o)o.remove();o=document.createElement('div');o.id=id;o.className='ovl';const p=document.createElement('div');p.className='ovp';o.append(p);document.body.append(o);return p}
+const adOK=()=>typeof adShow==='function'&&typeof adsOK==='function'&&adsOK();
+function dayCnt(key,max){const d=dstr(Date.now());if(!S[key]||S[key].d!==d)S[key]={d,n:0,x:0};return max+S[key].x-S[key].n}
+// ---------- Той дасторкону: match-3 ----------
+const M3K=['boorsok','kurut','kymyz','kaymak','egg','nan'],M3N=7,M3MOVES=20,M3PLAYS=5;let M3=null;
+function m3Tile(k){M3.cache=M3.cache||{};if(M3.cache[k])return M3.cache[k];const c=document.createElement('canvas');c.width=c.height=20*K;const d=D(c.getContext('2d'),10,10,K);
+ if(k==='boorsok'){d.box(-5,-4,10,8,'#d9a050');d.r(-5,-4,10,1.5,'#f0c070');d.r(-5,3,10,1,'#a86a28');d.box(-1,-6,6,6,'#c88a3a');d.r(-1,-6,6,1,'#e8b060')}
+ else if(k==='nan'){d.b(0,0,7,6,'#c88a3a');d.b(0,-.5,5.5,4.5,'#e0a858');for(let i=0;i<5;i++)d.r(-3+i*1.5,-1+(i%2),1,1,'#8a5a28')}
+ else icon(d,k);M3.cache[k]=c;return c}
+function m3Open(){const left=dayCnt('m3',M3PLAYS),p=ovl('m3o');
+ p.innerHTML='<h2 class="px">Той дасторкону</h2><p class="note">Меняй соседние угощения, собирай 3 и больше в ряд. 20 ходов — очки превращаются в сом.</p>';
+ const go=el('button','',left>0?`Играть · осталось ${left} сегодня`:'На сегодня попытки кончились');go.disabled=left<=0;go.onclick=m3Start;p.append(go);
+ if(left<=0&&adOK()){const a=el('button','adb','📺 +3 попытки (реклама)');a.onclick=()=>adShow(()=>{S.m3.x+=3;save();m3Open()});p.append(a)}
+ const c=el('button','ghost','Закрыть');c.onclick=()=>$('m3o').remove();p.append(c)}
+function m3Rand(){return M3K[Math.floor(Math.random()*M3K.length)]}
+function m3Matches(G){const hit=new Set();for(let y=0;y<M3N;y++)for(let x=0;x<M3N-2;x++){const k=G[y][x];if(k&&k===G[y][x+1]&&k===G[y][x+2]){let e=x;while(e<M3N&&G[y][e]===k){hit.add(y*M3N+e);e++}}}
+ for(let x=0;x<M3N;x++)for(let y=0;y<M3N-2;y++){const k=G[y][x];if(k&&k===G[y+1][x]&&k===G[y+2][x]){let e=y;while(e<M3N&&G[e][x]===k){hit.add(e*M3N+x);e++}}}return hit}
+function m3HasMove(G){for(let y=0;y<M3N;y++)for(let x=0;x<M3N;x++)for(const[dx,dy]of[[1,0],[0,1]]){const X2=x+dx,Y2=y+dy;if(X2>=M3N||Y2>=M3N)continue;const H=G.map(r=>r.slice());[H[y][x],H[Y2][X2]]=[H[Y2][X2],H[y][x]];if(m3Matches(H).size)return true}return false}
+function m3Fill(){let G;do{G=Array.from({length:M3N},()=>Array.from({length:M3N},m3Rand));let h;while((h=m3Matches(G)).size)h.forEach(i=>G[Math.floor(i/M3N)][i%M3N]=m3Rand())}while(!m3HasMove(G));return G}
+function m3Start(){S.m3.n++;save();M3={G:m3Fill(),moves:M3MOVES,score:0,sel:null,busy:false,flash:new Set(),cache:M3&&M3.cache};const p=ovl('m3o');
+ p.innerHTML='<div class="m3h"><span>Ходы: <b id="m3m"></b></span><span>Очки: <b id="m3s"></b></span></div><canvas id="m3c" width="616" height="616"></canvas><p class="note" id="m3t">Нажми угощение, потом соседнее — или проведи пальцем.</p>';
+ const c=$('m3c');let st=null;
+ const cell=e=>{const r=c.getBoundingClientRect();return[Math.floor((e.clientX-r.left)/r.width*M3N),Math.floor((e.clientY-r.top)/r.height*M3N)]};
+ c.onpointerdown=e=>{if(M3.busy)return;st={p:cell(e),x:e.clientX,y:e.clientY}};
+ c.onpointerup=e=>{if(!st||M3.busy)return;const dx=e.clientX-st.x,dy=e.clientY-st.y,[x,y]=st.p;st=null;if(x<0||y<0||x>=M3N||y>=M3N)return;
+  if(Math.hypot(dx,dy)>18){const[tx,ty]=Math.abs(dx)>Math.abs(dy)?[x+Math.sign(dx),y]:[x,y+Math.sign(dy)];M3.sel=null;m3Swap(x,y,tx,ty);return}
+  if(M3.sel&&Math.abs(M3.sel[0]-x)+Math.abs(M3.sel[1]-y)===1){const[a,b]=M3.sel;M3.sel=null;m3Swap(a,b,x,y)}else{M3.sel=[x,y];m3Draw()}};
+ m3Draw()}
+function m3Draw(){const c=$('m3c');if(!c||!M3)return;const g=c.getContext('2d'),S8=616/M3N;g.imageSmoothingEnabled=false;g.fillStyle='#e8d8b0';g.fillRect(0,0,616,616);
+ for(let y=0;y<M3N;y++)for(let x=0;x<M3N;x++){const k=M3.G[y][x],X0=x*S8,Y0=y*S8;g.fillStyle=(x+y)%2?'#f6ead0':'#efe0c0';g.fillRect(X0+2,Y0+2,S8-4,S8-4);
+  if(M3.sel&&M3.sel[0]===x&&M3.sel[1]===y){g.fillStyle='#f2c440';g.fillRect(X0+2,Y0+2,S8-4,S8-4)}
+  if(M3.flash.has(y*M3N+x)){g.fillStyle='#fff6c0';g.fillRect(X0+2,Y0+2,S8-4,S8-4)}
+  if(k)g.drawImage(m3Tile(k),X0+6,Y0+6,S8-12,S8-12)}
+ $('m3m').textContent=M3.moves;$('m3s').textContent=M3.score}
+function m3Swap(a,b,x,y){if(x<0||y<0||x>=M3N||y>=M3N||M3.moves<=0)return;const G=M3.G;[G[b][a],G[y][x]]=[G[y][x],G[b][a]];
+ if(!m3Matches(G).size){m3Draw();setTimeout(()=>{[G[b][a],G[y][x]]=[G[y][x],G[b][a]];m3Draw()},180);return}
+ M3.moves--;M3.busy=true;sfx('coin1');m3Step(1)}
+function m3Step(mul){const G=M3.G,h=m3Matches(G);if(!h.size){M3.busy=false;if(!m3HasMove(G)){M3.G=m3Fill();$('m3t').textContent='Перемешали угощения'}m3Draw();if(M3.moves<=0)setTimeout(m3End,400);return}
+ M3.score+=h.size*10*mul;M3.flash=h;m3Draw();if(mul>1)$('m3t').textContent=`Каскад ×${mul}!`;
+ setTimeout(()=>{h.forEach(i=>G[Math.floor(i/M3N)][i%M3N]=null);for(let x=0;x<M3N;x++){const col=[];for(let y=M3N-1;y>=0;y--)if(G[y][x])col.push(G[y][x]);for(let y=M3N-1,i=0;y>=0;y--,i++)G[y][x]=col[i]||m3Rand()}M3.flash=new Set();m3Draw();setTimeout(()=>m3Step(mul+1),160)},200)}
+function m3End(){const v=M3.score;S.money+=v;S.stat.earned+=v;sfx('win');const p=ovl('m3o');p.innerHTML=`<h2 class="px">Той бүттү!</h2><p>Очки: <b>${v}</b></p><p>Гости довольны: +${fmt(v)} сом</p>`;
+ if(adOK()){const a=el('button','adb','📺 Удвоить награду (реклама)');a.onclick=()=>adShow(()=>{S.money+=v;toast('Награда удвоена: +'+fmt(v));a.remove();renderUI();save()});p.append(a)}
+ const b=el('button','','Ещё раз');b.onclick=m3Open;p.append(b);const c=el('button','ghost','Закрыть');c.onclick=()=>$('m3o').remove();p.append(c);coinsFrom(b,v);renderUI();save()}
+// ---------- Балык уулоо: fishing on the lake ----------
+const FISHN=12,FISHT=[['Сазан',1,.55],['Маринка',1,.3],['Форель',2,.12],['Ысык-Көл чабагы',3,.03]];let FI=null;
+function fishOpen(){if(!S.tools.karmak){toast('Нужна удочка — купите у Уста (справа)');return}const left=dayCnt('fsh',FISHN),p=ovl('fio');
+ p.innerHTML='<h2 class="px">Балык уулоо</h2><canvas id="fic" width="320" height="200"></canvas><p class="note" id="fit"></p>';
+ const b=el('button','','');b.id='fib';p.append(b);const c=el('button','ghost','Закрыть');c.onclick=fishClose;p.append(c);
+ FI={st:'idle',t:0,bite:0,raf:0,last:performance.now(),got:[]};fishSet();FI.raf=requestAnimationFrame(fishLoop)}
+function fishClose(){if(FI)cancelAnimationFrame(FI.raf);FI=null;const o=$('fio');if(o)o.remove();renderUI();save()}
+function fishSet(){const b=$('fib'),t=$('fit'),left=dayCnt('fsh',FISHN);if(!b)return;
+ if(FI.st==='idle'){b.textContent=left>0?`Закинуть удочку · осталось ${left}`:'Рыба на сегодня ушла';b.disabled=left<=0;b.className='';t.textContent=FI.msg||'Жди поклёвку и жми «Тарт!», когда поплавок нырнёт.';
+  if(left<=0&&adOK()&&!$('fiad')){const a=el('button','adb','📺 +6 забросов (реклама)');a.id='fiad';a.onclick=()=>adShow(()=>{S.fsh.x+=6;a.remove();fishSet();save()});b.after(a)}}
+ else{b.textContent='Тарт!';b.disabled=false;b.className='tart';t.textContent=FI.st==='bite'?'Клюёт!!!':'Ждём…'}
+ b.onclick=fishPress}
+function fishPress(){if(!FI)return;if(FI.st==='idle'){if(dayCnt('fsh',FISHN)<=0)return;S.fsh.n++;FI.st='wait';FI.t=0;FI.wait=2+Math.random()*5;FI.msg='';sfx('coin1');fishSet();return}
+ if(FI.st==='wait'){FI.st='idle';FI.msg='Рано! Рыба испугалась и ушла.';fishSet();return}
+ if(FI.st==='bite'){const lv=S.tools.karmak,tab=FISHT.map(f=>[f[0],f[1],f[2]*(lv>=2&&f[1]>1?2:1)]),tot=tab.reduce((s,f)=>s+f[2],0);let r=Math.random()*tot,f=tab[0];for(const q of tab){r-=q[2];if(r<=0){f=q;break}}
+  const kg=f[1]+(Math.random()<.4?1:0);if(S.store.fish<cap())S.store.fish=Math.min(cap(),S.store.fish+kg);if(f[1]>=3){S.money+=1500;toast('Редкий чабак! +1 500 сом')}
+  S.stat.fish=(S.stat.fish||0)+1;sfx('win');FI.st='idle';FI.msg=`Поймал: ${f[0]}, ${kg} кг! Рыба на складе — Апа приготовит или продайте.`;fishSet()}}
+function fishLoop(now){if(!FI)return;const dt=Math.min(.1,(now-FI.last)/1000);FI.last=now;FI.t+=dt;
+ if(FI.st==='wait'&&FI.t>FI.wait){FI.st='bite';FI.t=0;try{window.__TG&&window.__TG.HapticFeedback.impactOccurred('heavy')}catch(e){}fishSet()}
+ else if(FI.st==='bite'&&FI.t>(S.tools.karmak>=2?1.3:.9)){FI.st='idle';FI.msg='Не успел — рыба сорвалась.';fishSet()}
+ const c=$('fic');if(c){const g=c.getContext('2d'),W=320,H2=200,wn=season()===2;g.fillStyle=wn?'#cfe0ea':'#9fd0f0';g.fillRect(0,0,W,70);g.fillStyle='#6a8a5a';g.fillRect(0,56,W,16);
+  g.fillStyle=wn?'#b8d4e4':'#2f7fb8';g.fillRect(0,70,W,H2-70);g.fillStyle=wn?'#dceaf2':'#4a9ad0';for(let i=0;i<14;i++){const y=80+((i*37)%110),x=((i*71+performance.now()/40)%(W+40))-20;g.fillRect(x,y,18,2)}
+  g.fillStyle='#4a3a20';g.fillRect(0,150,70,50);g.fillStyle='#2e4f7a';g.fillRect(28,112,14,26);g.fillStyle='#d9a478';g.fillRect(30,100,10,10);g.fillStyle='#f4efe6';g.fillRect(28,92,14,9);g.fillStyle='#1d1d1d';g.fillRect(28,99,14,2);
+  g.strokeStyle='#5a3a20';g.lineWidth=3;g.beginPath();g.moveTo(40,120);g.lineTo(150,60);g.stroke();
+  if(FI.st!=='idle'){const fx=200,bob=FI.st==='bite'?8+Math.sin(FI.t*30)*3:Math.sin(FI.t*3)*2,fy=118+bob;g.strokeStyle='rgba(255,255,255,.8)';g.lineWidth=1;g.beginPath();g.moveTo(150,60);g.lineTo(fx,fy-6);g.stroke();
+   g.fillStyle='#c8102e';g.fillRect(fx-4,fy-8,8,6);g.fillStyle='#fff';g.fillRect(fx-4,fy-2,8,4);if(FI.st==='bite'){g.fillStyle='#fff6c0';g.font='bold 28px sans-serif';g.fillText('!',fx+10,fy-12);g.strokeStyle='#fff';g.beginPath();g.arc(fx,fy+2,10+FI.t*20,0,6.28);g.stroke()}}}
+ FI.raf=requestAnimationFrame(fishLoop)}
+// entry buttons in «Ещё»
+{const box=$('tab-quest'),w=document.createElement('div');w.className='funrow';const a=el('button','',''),b=el('button','','');a.innerHTML='<b>🍞 Той дасторкону</b><small>три в ряд</small>';b.innerHTML='<b>🎣 Балык уулоо</b><small>рыбалка на озере</small>';a.onclick=m3Open;b.onclick=fishOpen;w.append(a,b);box.prepend(w)}
+
 // ---------- family dreams: long goals ----------
 const GOALS=[{id:'toi',n:'Чоң той для всего айыла',c:150000,r:'Айыл уважает: родня подарит 3 овцы'},
  {id:'herd',n:'100 голов скота',need:()=>S.a.length>=100,pr:()=>S.a.length/100,r:'Айыл башчысы наградит: 50 000 сом'},
@@ -1993,7 +2102,7 @@ function herAway(){return!!(S.hunt&&(S.hunt.trip||S.chop)||isBed('herder'))}
   Object.keys(oldcl).forEach(id=>{clo(id).l=1});delete S.pan.cl;if(H0.lic!==undefined)S.hunt.lic=yearId();S.tut=TUT.length;S.v=2}
  if(!S.med)S.med={kit:1,drug:0};if(S.wood===undefined)S.wood=10;S.debt=0;if(S.qs===undefined)S.qs=0;if(!S.tf)S.tf={};if(S.tut===undefined)S.tut=0;if(S.tut>TUT.length)S.tut=TUT.length;S.cl=S.cl||{};S.hp=S.hp||{};
  Object.keys(S.cl).forEach(id=>clo(id));
- S.fam.kids.forEach(k=>{if(k.sick>0){pp(k.id).ill='fever';k.sick=0}});ORDER.forEach(k=>{if(S.br[k]===undefined)S.br[k]=0});if(S.cats===undefined)S.cats=0;if(NOTRADE)S.trade=S.trader?4:S.asell?1:0;if(NOCARV&&S.car>=0)S.car++;for(const k in S.pen)if(S.pen[k]===true)S.pen[k]=2;if(S.fence){const r=[0,5000,25000,85000][S.fence];S.money+=r;S.fence=0;setTimeout(()=>toast(`Общий забор заменили улучшением загонов: вернули ${fmt(r)} сом`),4000)}S.carV=1;if(!S.pups)S.pups=[];if(S.trade>0){const r=[0,3000,15000,55000,135000][S.trade]||0;S.money+=r;S.trade=0;S.asell=false;setTimeout(()=>toast(`Апа больше не торгует сама — продаёте вы. Вернули ${fmt(r)} сом за торговлю`),5000)}if(S.auto===undefined)S.auto=true;S.a.forEach(a=>{if(a.b===undefined)a.b=S.t-LIFE[a.k]*YEAR*(a.baby?0:.08+Math.random()*.35)});S.tools=Object.assign({chalgy:0,airy:0,balta:0,kaichy:0,saba:0,kazan:0,sep:0},S.tools||{});if(S.work.kaymak===undefined)S.work.kaymak=-1;if(S.fence===undefined)S.fence=0;for(const k in P)if(S.store[k]===undefined)S.store[k]=0;window.__survReady=1})();
+ S.fam.kids.forEach(k=>{if(k.sick>0){pp(k.id).ill='fever';k.sick=0}});ORDER.forEach(k=>{if(S.br[k]===undefined)S.br[k]=0});if(S.cats===undefined)S.cats=0;if(NOTRADE)S.trade=S.trader?4:S.asell?1:0;if(NOCARV&&S.car>=0)S.car++;for(const k in S.pen)if(S.pen[k]===true)S.pen[k]=2;if(S.fence){const r=[0,5000,25000,85000][S.fence];S.money+=r;S.fence=0;setTimeout(()=>toast(`Общий забор заменили улучшением загонов: вернули ${fmt(r)} сом`),4000)}S.carV=1;if(!S.pups)S.pups=[];if(S.trade>0){const r=[0,3000,15000,55000,135000][S.trade]||0;S.money+=r;S.trade=0;S.asell=false;setTimeout(()=>toast(`Апа больше не торгует сама — продаёте вы. Вернули ${fmt(r)} сом за торговлю`),5000)}if(S.auto===undefined)S.auto=true;S.a.forEach(a=>{if(a.b===undefined)a.b=S.t-LIFE[a.k]*YEAR*(a.baby?0:.08+Math.random()*.35)});S.tools=Object.assign({chalgy:0,airy:0,balta:0,kaichy:0,saba:0,kazan:0,sep:0,karmak:0},S.tools||{});if(S.work.kaymak===undefined)S.work.kaymak=-1;if(S.fence===undefined)S.fence=0;for(const k in P)if(S.store[k]===undefined)S.store[k]=0;window.__survReady=1})();
 $('tutagain').onclick=()=>{S.tutOff=0;S.tut=0;tutShown=-1;closeSheet();toast('Чоң ата снова всё расскажет')};
 $('lfam').onclick=()=>openSheet('fam');$('lshop').onclick=()=>openSheet('shop');$('lcloth').onclick=()=>openSheet('cloth');$('questb').onclick=()=>{const q=S.q;if(q&&qprog(q)>=q.n)claimQuest();else grandTap()};$('huntb').onclick=()=>openSheet('hunt');
 $('asell').onclick=()=>{S.asell=!S.asell;toast(S.asell?'Апа будет каждый вечер продавать излишки соседу':'Апа больше не продаёт сама');renderUI();save()};
@@ -2075,6 +2184,7 @@ const TOOLS=[['chalgy','Чалгы (коса)',[1500,6000],['С каждого �
  ['kaichy','Кайчы (ножницы)',[2000,8000],['Шерсть с овец и пух с коз на 30% чаще','На 50% чаще']],
  ['saba','Саба (для кымыза)',[2500,10000],['Кымыз готов на 30% быстрее','На 60% быстрее']],
  ['kazan','Казан',[3000,12000],['Апа готовит экономнее: еды уходит на 15% меньше','На 25% меньше']],
+ ['karmak','Кармак (удочка)',[1500,6000],['Можно рыбачить: нажми на озеро у юрты','Мастерская удочка: форель и чабак чаще, поклёвка дольше']],
  ['sep','Сепаратор',[15000,40000],['Апа делает каймак: 3 молока → 1 каймак (250 сом). Склад → Иш','Сепаратор мастера: каймак вдвое быстрее']]];
 const HSTORE=[['Нет сеновала',0,300],['Чөп кампа (навес)',6000,600],['Чөп сарай',18000,1200],['Чоң сарай',45000,2500]],MILL_P=40000;
 POS.hstore=[.56,.08];POS.mill=[.735,.56];
@@ -2085,6 +2195,7 @@ function toolIcon(g,k,lv){const d=D(g,16.5,15,4),st=lv>=2?'#c8ccd0':'#9aa0a6',wd
  else if(k==='kaichy'){d.line(-8,8,6,-8,st);d.line(-8,-8,6,8,st);d.b(-9,9,3,3,'#8a2a1a');d.b(-9,-9,3,3,'#8a2a1a');if(lv>=2)d.r(-1,-1,2,2,gold)}
  else if(k==='saba'){d.b(0,2,9,10,'#6a3a1a',{t:'hide'});d.r(-2,-10,4,4,'#4a2a10');d.r(-6,-2,12,1,'#c8102e');if(lv>=2)d.r(-6,1,12,1,gold)}
  else if(k==='kazan'){d.b(0,2,11,7,'#2a2a2a');d.r(-11,-3,22,2,'#4a4a4a');d.r(-13,-3,3,2,'#3a3a3a');d.r(10,-3,3,2,'#3a3a3a');d.b(0,-4,8,2,'#d9a050');if(lv>=2)d.r(-3,2,6,1.5,gold)}
+ else if(k==='karmak'){d.line(-10,12,8,-12,wd);d.line(-9,12,9,-12,wd);d.line(8,-12,10,4,'#e8e8e8');d.b(-6,7,2.5,2.5,st);d.r(9,4,2,3,'#c8102e');if(lv>=2)d.r(-9,10,2,2,gold)}
  else if(k==='sep'){d.box(-6,-2,12,12,lv>=2?'#c8ccd0':'#a8b0b8');d.b(0,-6,7,4,'#d8dde2');d.r(-1,-13,2,6,'#888');d.r(6,3,7,1.5,'#888');d.r(-12,6,7,1.5,'#888');d.b(13,4,2,2,'#efe6d2');if(lv>=2)d.r(-6,8,12,1.5,gold)}}
 function toolsRender(){const t=$('tab-usta');if(!t.children.length){t.innerHTML=TOOLS.map(x=>cardHTML('u-'+x[0])).join('');TOOLS.forEach(x=>setIcon('u-'+x[0],132,116,g=>toolIcon(g,x[0],2)))}
  TOOLS.forEach(([k,n,pr,ds])=>{const lv=S.tools[k]||0;setCard('u-'+k,`${n} <span class="d">· ${lv}/2</span>`,lv>=2?'Лучший, мастерский: '+ds[1].toLowerCase():(lv?'Есть. Дальше (уста жасаган): ':'')+ds[lv],lv>=2?'Есть':fmt(pr[lv])+' сом',lv>=2||S.money<pr[lv])})}
@@ -2179,11 +2290,16 @@ let POPCB=null;
 function showPop(title,lines,cb,extra){$('popt').textContent=title;const b=$('popb');b.textContent='';if(extra)b.append(extra);lines.forEach(l=>b.append(el('p','',l)));POPCB=cb||null;$('pop').hidden=false;sfx('win')}
 $('popok').onclick=()=>{$('pop').hidden=true;const f=POPCB;POPCB=null;if(f)f()};
 // daily gift: 7 days in a row
-const DGIFT=[['300 сом',()=>{S.money+=300}],['5 муки',()=>{S.pan.un+=5}],['Аптечка',()=>{S.med.kit++}],['600 сом',()=>{S.money+=600}],['10 дров',()=>{S.wood+=10}],['20 сена',()=>{S.hay=Math.min(hayMax(),S.hay+20)}],['Ягнёнок',()=>{if(count('sheep')<maxOf('sheep')){const a=mk('sheep');a.baby=BABYT.sheep;a.b=S.t;a.p=0;a.u=.3;a.v=.6;S.a.push(a)}else S.money+=3000}]];
+function babyGift(k){if(count(k)<maxOf(k)){const a=mk(k);a.baby=BABYT[k];a.b=S.t;a.p=0;a.u=.3;a.v=.6;S.a.push(a)}else S.money+=Math.round(T[k].price/2)}
+const DGIFT=Array.from({length:30},(_,i)=>{const d=i+1;
+ if(d===30)return['Жеребёнок + 50 000',()=>{babyGift('horse');S.money+=50000}];
+ if(d%7===0)return[['','Ягнёнок','Козлёнок','Телёнок','2 ягнёнка'][d/7],()=>{const k=[0,'sheep','goat','cow','sheep'][d/7];babyGift(k);if(d===28)babyGift('sheep')}];
+ const r=d%5,v=500+d*200;
+ return r===0?[`${d<15?5:10} муки`,()=>{S.pan.un+=d<15?5:10}]:r===1?[`${fmt(v)} сом`,()=>{S.money+=v}]:r===2?['20 дров',()=>{S.wood+=20}]:r===3?['Аптечка',()=>{S.med.kit++}]:[`${fmt(v*2)} сом`,()=>{S.money+=v*2}]});
 const dstr=t=>{const d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 function giftCheck(){if(!S.home)return;const t=dstr(Date.now());if(!S.dg){S.dg={last:t,n:0};return}if(S.dg.last===t)return;
- const n=S.dg.last===dstr(Date.now()-864e5)?S.dg.n%7+1:1;const g=el('div','gift7');DGIFT.forEach((x,i)=>{const c=el('div',i+1<n?'past':i+1===n?'now':'');c.append(el('b','',String(i+1)));c.append(document.createTextNode(x[0]));g.append(c)});
- showPop('Күнүмдүк белек',[`День ${n} из 7: ${DGIFT[n-1][0]}. Заходите каждый день — на 7-й день ягнёнок!`],()=>{DGIFT[n-1][1]();S.dg={last:t,n};coinsFrom($('popok'),600);toast('Подарок: '+DGIFT[n-1][0]);renderUI();save()},g)}
+ const n=(S.dg.n||0)%30+1;const g=el('div','gift7 g30');DGIFT.forEach((x,i)=>{const c=el('div',i+1<n?'past':i+1===n?'now':'');c.append(el('b','',String(i+1)));c.append(document.createTextNode(x[0]));g.append(c)});
+ window.__dbl=()=>{DGIFT[n-1][1]();toast('Подарок удвоен: '+DGIFT[n-1][0]);renderUI();save()};window.__dblL='📺 Удвоить подарок (реклама)';showPop('Күнүмдүк белек',[`День ${n} из 30: ${DGIFT[n-1][0]}. Каждый 7-й день — малыш, на 30-й — жеребёнок! Пропуск не сбрасывает серию.`],()=>{DGIFT[n-1][1]();S.dg={last:t,n};coinsFrom($('popok'),600);toast('Подарок: '+DGIFT[n-1][0]);renderUI();save()},g)}
 // income while the player is away: time stands still, animals keep producing
 function offlineCalc(){const now=Date.now(),seen=offlineCalc.done?S.seen:SEEN0;offlineCalc.done=1;S.seen=now;if(!seen||!S.home)return null;let away=(now-seen)/1000;if(away<120)return null;away=Math.min(away,8*3600);
  const rate={};S.a.forEach(a=>{if(a.baby||a.sick)return;const pr=T[a.k].prod;rate[pr]=(rate[pr]||0)+1/ptA(a)});
@@ -2260,8 +2376,10 @@ function tgInvite(){const TG=window.__TG,u=TG&&TG.initDataUnsafe&&TG.initDataUns
 
 // ---------- AdsGram rewarded ads (optional bonuses) ----------
 const ADS_BLOCK='64347';let ADC=null;
-function adsOK(){try{if(!ADS_BLOCK||!window.Adsgram)return false;if(!ADC)ADC=window.Adsgram.init({blockId:ADS_BLOCK});return true}catch(e){return false}}
-function adShow(fn){if(!adsOK()){toast('Реклама сейчас недоступна');return}ADC.show().then(r=>{if(r&&r.done)fn();else toast('Досмотрите рекламу до конца, чтобы получить бонус')}).catch(()=>toast('Реклама сейчас недоступна, попробуйте позже'))}
+function adsLoad(){if(window.Adsgram||document.getElementById('adsgsdk'))return;const sc=document.createElement('script');sc.id='adsgsdk';sc.src='https://sad.adsgram.ai/js/sad.min.js';document.head.append(sc)}
+function adsOK(){return !!ADS_BLOCK}
+function adsCtl(){try{if(!window.Adsgram){adsLoad();return null}if(!ADC)ADC=window.Adsgram.init({blockId:ADS_BLOCK});return ADC}catch(e){return null}}
+function adShow(fn){const c=adsCtl();if(!c){toast('Реклама загружается, попробуйте через минуту');return}c.show().then(r=>{if(r&&r.done)fn();else toast('Досмотрите рекламу до конца, чтобы получить бонус')}).catch(()=>toast('Реклама сейчас недоступна, попробуйте позже'))}
 function adBtn(label,fn){const b=document.createElement('button');b.className='adb';b.textContent=label;b.onclick=e=>{e.stopPropagation();b.disabled=true;adShow(()=>{fn();b.remove()});setTimeout(()=>b.disabled=false,3000)};return b}
 function bagLeft(){const d=dstr(Date.now());if(!S.adb||S.adb.d!==d)S.adb={d,n:0,t:0};return 5-S.adb.n}
 function bagAmt(){return Math.max(1500,Math.min(20000,Math.round(score()*.004/100)*100))}
@@ -2270,11 +2388,11 @@ function bagUI(){document.querySelectorAll('.bagb').forEach(b=>b.remove());if(!a
   b.innerHTML=left<=0?'<b>📺 Чоң атанын баштыгы</b><small>на сегодня всё, приходите завтра</small>':wait>0?`<b>📺 Чоң атанын баштыгы</b><small>снова через ${Math.ceil(wait/60000)} мин</small>`:`<b>📺 Чоң атанын баштыгы: +${fmt(bagAmt())} сом</b><small>посмотрите короткую рекламу · осталось ${left} сегодня</small>`;
   b.disabled=left<=0||wait>0;b.onclick=()=>{b.disabled=true;adShow(()=>{const v=bagAmt();S.money+=v;S.adb.n++;S.adb.t=Date.now();coinsFrom(b,v);toast(`Чоң ата дал из баштыка: +${fmt(v)} сом`);renderUI();save();bagUI()});setTimeout(bagUI,3000)};
   const inv=host.querySelector('.invb');if(inv)inv.after(b);else host.prepend(b)})}
-{const _sp=showPop;showPop=function(title,lines,cb,extra){_sp(title,lines,cb,extra);if(!adsOK())return;
-  if(title==='Күнүмдүк белек'){const m=/День (\d)/.exec(lines[0]||''),n=m?+m[1]:1;$('popb').append(adBtn('📺 Удвоить подарок (реклама)',()=>{DGIFT[n-1][1]();toast('Подарок удвоен: '+DGIFT[n-1][0]);renderUI();save()}))}}}
+{const _sp=showPop;showPop=function(title,lines,cb,extra){_sp(title,lines,cb,extra);const f=window.__dbl,l=window.__dblL;window.__dbl=null;if(f&&adsOK())$('popb').append(adBtn(l||'📺 Удвоить (реклама)',f))}}
 {const _so=showOffline;showOffline=function(r,next){_so(r,next);if(!adsOK()||!r||!Object.keys(r.got||{}).length)return;$('popb').append(adBtn('📺 Получить ещё столько же товара (реклама)',()=>{for(const k in r.got)S.store[k]=Math.min(cap(),S.store[k]+r.got[k]);toast('Товар удвоен!');renderUI();save()}))}}
 {const st=document.createElement('style');st.textContent='.adb{width:100%;min-height:50px;margin:6px 0 10px;background:#7a3aa0;color:#fff;border-color:#4a1a6a;display:grid;gap:2px}.adb b{font-size:15px}.adb small{font-size:12px;opacity:.9}.adb:disabled{opacity:.55}';document.head.append(st)}
-setInterval(()=>{if(!$('sheet').hidden)bagUI()},20000);document.addEventListener('click',e=>{if(e.target.closest('.nav button,[data-tab]'))setTimeout(bagUI,50)});setTimeout(bagUI,3000);
+setInterval(()=>{if(!$('sheet').hidden)bagUI()},20000);document.addEventListener('click',e=>{if(e.target.closest('.nav button,[data-tab]'))setTimeout(bagUI,50)});setTimeout(bagUI,3000);adsLoad();
+{const v=document.createElement('p');v.className='note';v.textContent='Версия игры: 35';const h=$('tab-set');if(h)h.append(v)}
 
 navIcons();
 renderUI();requestAnimationFrame(loop);
