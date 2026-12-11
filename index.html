@@ -1247,7 +1247,7 @@ function frame(){
    if(a.sick){X.globalAlpha=.25+.1*Math.sin(time*4);X.fillStyle='#7ac040';X.fillRect(x-12,y-T[a.k].hh,24,T[a.k].hh);X.globalAlpha=1}}})});
  CATS.forEach(o=>{const[x,y]=toPx(o.u,o.v);const mv=o.wait<=0&&o.tu>=0,ph=mv?wph(o,5,6):0;list.push({y,d:()=>{ell(X,x,y,6,1,'rgba(10,30,5,.3)');put(spr('cat'+(mv?'w':'i')+ph,d=>cat(d,ph,mv?'walk':'idle'),o.f),x,y,o.f)}})});
  DOGS.forEach(o=>{const[x,y]=toPx(o.u,o.v);const mv=o.wait<=0,ph=mv?wph(o,o.pup?5:8,6):0,md=mv?'walk':'idle';list.push({y,d:()=>{ell(X,x,y,12,2,'rgba(10,30,5,.3)');put(o.pup?spr('pup'+md+ph,d=>pup(d,ph,md),o.f):spr('dog'+md+ph,d=>dog(d,ph,md),o.f),x,y,o.f)}})});
- PR.forEach(o=>{const[x,y]=toPx(o.u,o.v);const ph=o.st==='dead'?0:(o.k==='hare'?Math.floor(time*12)%6:wph(o,o.k==='bear'?10:o.k==='fox'?7:9,6));list.push({y,d:()=>{if(o.st==='dead')X.globalAlpha=Math.max(0,o.dt/.6);const lx=x+btLunge(o),img=o.k==='hare'?spr('hare'+ph,d=>hare(d,ph,'walk'),o.f):spr(o.k+ph,d=>(o.k==='fox'?fox:o.k==='bear'?bear:wolf)(d,ph),o.f);ell(X,x,y,o.k==='hare'?7:13,2,'rgba(10,30,5,.3)');const dr=()=>o.k==='hare'?putS(img,lx,y,o.f,1.5):put(img,lx,y,o.f);if(o.st==='dead'){X.save();X.translate(lx,y);X.rotate(o.f*(1-o.dt/.6)*1.4);X.translate(-lx,-y);dr();X.restore()}else{dr();if(o.hit>0){X.globalCompositeOperation='lighter';X.globalAlpha=Math.min(.7,o.hit/.18*.7);dr();X.globalCompositeOperation='source-over';X.globalAlpha=1}}if(o.hit>0&&o.st!=='dead')btSpark(x,y-(o.k==='bear'?22:o.k==='hare'?9:14));X.globalAlpha=1}})});
+ PR.forEach(o=>{const[x,y]=toPx(o.u,o.v);const ph=o.st==='dead'?0:(o.k==='hare'?Math.floor(time*12)%6:wph(o,o.k==='bear'?10:o.k==='fox'?7:9,6));list.push({y,d:()=>{if(o.st==='dead')X.globalAlpha=Math.max(0,o.dt/.6);const lx=x+btLunge(o),img=o.k==='hare'?spr('hare'+ph,d=>hare(d,ph,'walk'),o.f):(o.k==='bandit'?spr('rdr'+(o.i%3)+(o.i===0?'L':'')+'gallop'+ph,d=>raider(d,ph,'gallop',o.i%3),o.f):spr(o.k+ph,d=>(o.k==='fox'?fox:o.k==='bear'?bear:wolf)(d,ph),o.f));ell(X,x,y,o.k==='hare'?7:13,2,'rgba(10,30,5,.3)');const dr=()=>o.k==='hare'?putS(img,lx,y,o.f,1.5):put(img,lx,y,o.f);if(o.st==='dead'){X.save();X.translate(lx,y);X.rotate(o.f*(1-o.dt/.6)*1.4);X.translate(-lx,-y);dr();X.restore()}else{dr();if(o.hit>0){X.globalCompositeOperation='lighter';X.globalAlpha=Math.min(.7,o.hit/.18*.7);dr();X.globalCompositeOperation='source-over';X.globalAlpha=1}}if(o.hit>0&&o.st!=='dead')btSpark(x,y-(o.k==='bear'?22:o.k==='hare'?9:14));X.globalAlpha=1}})});
  if(!herAway()){const[x,y]=toPx(HER.u,HER.v);const ph=HER.run>0?wph(HER,14,4):HER.wait<=0&&HER.tu>=0?wph(HER,10,4):-1,old=herderOld(),hw=season()===2&&hasWinter({id:'herder'});list.push({y,d:()=>{ell(X,x+1,y,7,2,'rgba(10,30,5,.3)');const ch=S.chop&&S.chop.vis&&!HER.fight?S.chop:null,bw=ch?3:btW(S.bt?S.bt.lv:1);const cpz=ch&&ch.ph==='chop'?chopPh():null,am=ch?1:HER.fight?1:0;putS(spr(cpz!=null?'herC'+cpz+old+hw:'her'+ph+old+hw+'w'+bw+'a'+am,d=>{if(cpz!=null)herder(d,-1,old,true,false,null,cpz);else herder(d,ph,old,true,!!am,bw);if(hw)winterOver(d,'adult')},HER.f),x+btLunge(HER),y-(HER.run>0?Math.abs(Math.sin(time*24))*1.2:0),HER.f,PSC);if(ch&&ch.ph==='back'){const lx=x-HER.f*4;X.fillStyle='#6b4423';X.fillRect(lx-8,y-41,16,4);X.fillRect(lx-7,y-45,14,4);X.fillStyle='#e8c890';X.fillRect(lx-8,y-41,2,4);X.fillRect(lx+6,y-45,2,4)}if(HER.atkT>0&&bw===0){X.fillStyle='#e8ecf0';X.fillRect(x+HER.f*8-(HER.f<0?14:0),y-27,14,1.5)}}})}
  extraList(list);if(!VIS){foalList(list);cutList(list);scList(list)}
  list.sort((p,q)=>p.y-q.y).forEach(e=>e.d());
@@ -2212,7 +2212,7 @@ setIcon('g-coal',132,116,g=>{const d=D(g,16.5,22,4);d.b(0,-6,12,8,'#7a776e');d.b
 
 
 // ---------- что нового (changelog after update) ----------
-const NEWS={v:76,add:["Скота меньше, экономика честнее: кур 12 и один петух, у овец, коров, лошадей и других тоже меньше мест","Рождаются цыплята, ягнята, козлята, телята и жеребята — малыши растут несколько дней","Старых и лишних петушков режут на мясо — еда для семьи","Пух коз дешевле, цели «50 голов» и «10 лошадей»"],fix:[],log:[[76,["Скота меньше, экономика честнее: кур 12 и один петух, у овец, коров, лошадей и других тоже меньше мест","Рождаются цыплята, ягнята, козлята, телята и жеребята — малыши растут несколько дней","Старых и лишних петушков режут на мясо — еда для семьи","Пух коз дешевле, цели «50 голов» и «10 лошадей»"],[]],[75,["Интерфейс разложен по местам: сверху деньги и запасы, слева квадратные кнопки, справа только Кара-хан и задания, а что делают Ата и Апа — плашками над кнопками внизу"],[]],[74,["Вместо машин — эшак с куржунами: Апа ведёт его на базар, продаёт товар и сама идёт, когда куржуны полные","5 уровней эшака: больше куржунов, на последнем он становится вьючным конём","Магазина больше нет: отметь, что купить, и Апа привезёт это с базара на эшаке"],[]],[73,["В новой игре семья больше: дочь 8 лет и сыновья 6, 4 и 2 года — к приходу Кара-хана двое старших станут джигитами"],[]],[72,["Сверху запасы айыла: 🍖 мясо, 💧 вода в бочке, 🪵 дрова, 👥 сколько людей (нажмите — подробности)","Сюжет: к айылу прискакали всадники Кара-хана и требуют отдать дочь за хана, когда ей исполнится 18 лет. Иначе — набег!","Карточка «⚔ Кара-хан»: сколько лет осталось и сила айыла (батыр, сыновья, алабаи, ограда, кони)","Когда дочери исполнится 18 — хан вернётся: сражайтесь или откупитесь калыном"],[]],[71,["Новичкам в подарок кулун: дайте ему имя — он ходит за Ата и растёт вместе с айылом (нажмите на него ❤)","Подарки новичку: 8 подарков в первые минуты, каждые 30–75 секунд","Лиса-воришка: в первые минуты лиса подкрадётся и утащит цыплёнка, а Чоң ата подарит щенка алабая","Мечта на экране: золотой Ахалтеке и путь к нему по шагам","Реклама за бонусы появляется только после 7 минут игры"],[]],[70,["Лошади перерисованы объёмно (2.5D): мышцы, свет и тень, плавная шея, выразительная голова","Местные лошади 8 мастей: гнедая, вороная, серая, рыжая, буланая, пегая, в яблоках, с льняной гривой; у каждой свои отметины (звёздочка, проточина) и белые носочки","У каждой породы своя грива и хвост: Кыргыз жылкысы — густая грива и лента в хвосте, Новокиргизская — длинная грива, Ахалтеке — стройная, с металлическим отливом","У пород по 3 масти, лошади в табуне теперь разные"],[]],[69,["Вернули прежнюю графику (без толстых контуров и пиксельного шрифта), новая живая анимация людей и животных осталась"],[]],[68,["Живая анимация: шаг людей и животных теперь совпадает со скоростью — ноги не скользят по траве","Плавнее походка: у животных 12 кадров шага, у людей 8, колени сгибаются, стопа поднимается","Животные плавно разгоняются и тормозят, держатся стадом, у каждого своя скорость","Куры клюют, а скот жуёт и машет хвостом не в такт, а естественно"],["Люди больше не подпрыгивают в неправильный момент шага"]],[67,["Новая графика в пиксельном стиле: чёткие контуры у людей, животных, юрт, домов и деревьев","Пиксельный шрифт в кнопках и заголовках, таблички окон с жёлто-чёрными полосками","Облака с контуром, тени с пиксельным узором, кнопки с жёсткой тенью"],["Подписи нижнего меню больше не переносятся на две строки"]],[66,["Реклама с бонусами подключена заново (новый рекламный блок)"],[]],[65, ["Расходы дома одной суммой каждое утро: ~50 сом на человека (зимой ×1,5), всегда понятно сколько", "Апа больше сама не покупает одежду, аптечки и починку — только лекарство, если кто-то заболел", "Слева кнопка «📊 Отчёт и расходы»: доходы и расходы за день по категориям"], []],[64,["Апа больше не покупает дрова, если Ата может нарубить сам — экономия","В «Үй-бүлө» список: куда ушли деньги автоматически (покупки Апа, кредит)"],[]],[63, ["Окно «Что нового» показывает только последнее обновление, а не всё подряд"], []], [62, ["Апа и дочки набирают воду из ручья, что течёт через жайлоо"], []], [61, ["Апа носит воду в двух вёдрах в бочку у юрты, дочки с 10 лет помогают — с передышками", "Бочка с водой: если пустая, скот даёт меньше", "Новый калпак у Чоң ата", "Золотые стрелки на поле убраны — улучшения видно на кнопке «Курулуш»", "«Жашоо бар — жашаш керек!»"], []], [60, ["Ата сам рубит дрова когда нужно. При набеге бросает топор, идёт в бой, потом возвращается к дереву"], []], [59, ["Ата рубит двумя руками: замах из-за головы, удар, щепки", "Дети с 10 лет помогают рубить"], []], [58, ["Ата рубит дерево на глазах и несёт дрова домой", "Нажми на выросшее дерево — Ата пойдёт рубить"], []], [57, ["Детская площадка с качелями", "Ата при мало ХП лечится в юрте", "Калпак как настоящий, оружие в руках правильно", "Анимация бега", "Лисы приходят реже"], []]]};
+const NEWS={v:78,add:["Набеги барымтачей: время от времени бандиты на конях скачут к айылу. Ата и сыновья-джигиты дерутся, собаки помогают, можно бить бандитов пальцем","Не отбились — бандиты угоняют баранов и коз и забирают деньги. Отбились — награда от аксакалов"],fix:[],log:[[78,["Набеги барымтачей: время от времени бандиты на конях скачут к айылу. Ата и сыновья-джигиты дерутся, собаки помогают, можно бить бандитов пальцем","Не отбились — бандиты угоняют баранов и коз и забирают деньги. Отбились — награда от аксакалов"],[]],[77,["Устакана — мастерская уста в «Курулуш»: найза, чокмор, кылыч, айбалта, щиты, туулга, чопкут, кольчуга, броня для коня и оружие для сыновей","Оружие усиливает Ату в боях, броня бережёт здоровье, всё вместе даёт силу против Кара-хана","Нижняя панель аккуратнее: одинаковые значки и подписи в одну строку"],[]],[76,["Скота меньше, экономика честнее: кур 12 и один петух, у овец, коров, лошадей и других тоже меньше мест","Рождаются цыплята, ягнята, козлята, телята и жеребята — малыши растут несколько дней","Старых и лишних петушков режут на мясо — еда для семьи","Пух коз дешевле, цели «50 голов» и «10 лошадей»"],[]],[75,["Интерфейс разложен по местам: сверху деньги и запасы, слева квадратные кнопки, справа только Кара-хан и задания, а что делают Ата и Апа — плашками над кнопками внизу"],[]],[74,["Вместо машин — эшак с куржунами: Апа ведёт его на базар, продаёт товар и сама идёт, когда куржуны полные","5 уровней эшака: больше куржунов, на последнем он становится вьючным конём","Магазина больше нет: отметь, что купить, и Апа привезёт это с базара на эшаке"],[]],[73,["В новой игре семья больше: дочь 8 лет и сыновья 6, 4 и 2 года — к приходу Кара-хана двое старших станут джигитами"],[]],[72,["Сверху запасы айыла: 🍖 мясо, 💧 вода в бочке, 🪵 дрова, 👥 сколько людей (нажмите — подробности)","Сюжет: к айылу прискакали всадники Кара-хана и требуют отдать дочь за хана, когда ей исполнится 18 лет. Иначе — набег!","Карточка «⚔ Кара-хан»: сколько лет осталось и сила айыла (батыр, сыновья, алабаи, ограда, кони)","Когда дочери исполнится 18 — хан вернётся: сражайтесь или откупитесь калыном"],[]],[71,["Новичкам в подарок кулун: дайте ему имя — он ходит за Ата и растёт вместе с айылом (нажмите на него ❤)","Подарки новичку: 8 подарков в первые минуты, каждые 30–75 секунд","Лиса-воришка: в первые минуты лиса подкрадётся и утащит цыплёнка, а Чоң ата подарит щенка алабая","Мечта на экране: золотой Ахалтеке и путь к нему по шагам","Реклама за бонусы появляется только после 7 минут игры"],[]],[70,["Лошади перерисованы объёмно (2.5D): мышцы, свет и тень, плавная шея, выразительная голова","Местные лошади 8 мастей: гнедая, вороная, серая, рыжая, буланая, пегая, в яблоках, с льняной гривой; у каждой свои отметины (звёздочка, проточина) и белые носочки","У каждой породы своя грива и хвост: Кыргыз жылкысы — густая грива и лента в хвосте, Новокиргизская — длинная грива, Ахалтеке — стройная, с металлическим отливом","У пород по 3 масти, лошади в табуне теперь разные"],[]],[69,["Вернули прежнюю графику (без толстых контуров и пиксельного шрифта), новая живая анимация людей и животных осталась"],[]],[68,["Живая анимация: шаг людей и животных теперь совпадает со скоростью — ноги не скользят по траве","Плавнее походка: у животных 12 кадров шага, у людей 8, колени сгибаются, стопа поднимается","Животные плавно разгоняются и тормозят, держатся стадом, у каждого своя скорость","Куры клюют, а скот жуёт и машет хвостом не в такт, а естественно"],["Люди больше не подпрыгивают в неправильный момент шага"]],[67,["Новая графика в пиксельном стиле: чёткие контуры у людей, животных, юрт, домов и деревьев","Пиксельный шрифт в кнопках и заголовках, таблички окон с жёлто-чёрными полосками","Облака с контуром, тени с пиксельным узором, кнопки с жёсткой тенью"],["Подписи нижнего меню больше не переносятся на две строки"]],[66,["Реклама с бонусами подключена заново (новый рекламный блок)"],[]],[65, ["Расходы дома одной суммой каждое утро: ~50 сом на человека (зимой ×1,5), всегда понятно сколько", "Апа больше сама не покупает одежду, аптечки и починку — только лекарство, если кто-то заболел", "Слева кнопка «📊 Отчёт и расходы»: доходы и расходы за день по категориям"], []],[64,["Апа больше не покупает дрова, если Ата может нарубить сам — экономия","В «Үй-бүлө» список: куда ушли деньги автоматически (покупки Апа, кредит)"],[]],[63, ["Окно «Что нового» показывает только последнее обновление, а не всё подряд"], []], [62, ["Апа и дочки набирают воду из ручья, что течёт через жайлоо"], []], [61, ["Апа носит воду в двух вёдрах в бочку у юрты, дочки с 10 лет помогают — с передышками", "Бочка с водой: если пустая, скот даёт меньше", "Новый калпак у Чоң ата", "Золотые стрелки на поле убраны — улучшения видно на кнопке «Курулуш»", "«Жашоо бар — жашаш керек!»"], []], [60, ["Ата сам рубит дрова когда нужно. При набеге бросает топор, идёт в бой, потом возвращается к дереву"], []], [59, ["Ата рубит двумя руками: замах из-за головы, удар, щепки", "Дети с 10 лет помогают рубить"], []], [58, ["Ата рубит дерево на глазах и несёт дрова домой", "Нажми на выросшее дерево — Ата пойдёт рубить"], []], [57, ["Детская площадка с качелями", "Ата при мало ХП лечится в юрте", "Калпак как настоящий, оружие в руках правильно", "Анимация бега", "Лисы приходят реже"], []]]};
 function newsLines(from){const L=NEWS.log.filter(e=>e[0]>from).slice(0,3),out=[];L.forEach((e,k)=>{if(L.length>1)out.push(`📌 Версия ${e[0]}:`);e[1].forEach(x=>out.push('• '+x));e[2].forEach(x=>out.push('🔧 '+x))});return out.length?out:NEWS.log[0][1].map(x=>'• '+x)}
 function newsShow(next,from){showPop(`Жаңылыктар · версия ${NEWS.v}`,['✨ Что нового:',...newsLines(from==null?NEWS.v-1:from)],next)}
 function newsCheck(next){if(!S.home||(S.newsV||0)>=NEWS.v){S.newsV=NEWS.v;if(next)next();return}const from=NEWS.v-1;S.newsV=NEWS.v;save();newsShow(next,from)}
@@ -2695,7 +2695,7 @@ $('rankhide').onclick=()=>{S.rkHide=!S.rkHide;renderUI();save()};
 
 // ---------- app shell: nav + sheets ----------
 const SECT={buy:'mal',breed:'mal',food:'shop',care:'shop',build:'build',fam:'fam',cloth:'cloth',hunt:'hunt',quest:'more',rate:'more',bank:'more',set:'more',store:'store'};
-const STITLE={usta:'Уста',store:'Склад',mal:'Мал базар',shop:'Заказ Апе на базар',build:'Курулуш',fam:'Үй-бүлө',cloth:'Кийим',hunt:'Баатыр',more:'Ещё'};
+const STITLE={usta:'Устакана',store:'Склад',mal:'Мал базар',shop:'Заказ Апе на базар',build:'Курулуш',fam:'Үй-бүлө',cloth:'Кийим',hunt:'Баатыр',more:'Ещё'};
 let CUR=null;
 function setNavH(){const n=$('nav');if(n)document.documentElement.style.setProperty('--navh',n.offsetHeight+'px')}
 setNavH();new ResizeObserver(setNavH).observe($('nav'));
@@ -2772,8 +2772,8 @@ const BWPN=[['Найза (копьё)',1,1.0,18],['Жаа (лук)',3,1.3,95],['
 SFX.hit=()=>noise(.07,.07,0,900);SFX.bow=()=>{tone(620,.08,'triangle',.03,260)};SFX.gun=()=>noise(.22,.16,0,1500);SFX.lvl=()=>[659,784,988,1319].forEach((f,i)=>tone(f,.18,'square',.03,0,i*.08));
 function btW(lv){return lv>=30?2:lv>=10?1:0}
 function btNeed(lv){return 5*lv+5}
-function btMax(){return 10+S.bt.lv}
-function btAtk(){return S.bt.lv+BWPN[btW(S.bt.lv)][1]}
+function btMax(){return 10+S.bt.lv+(typeof armDef==='function'?armDef()*3:0)}
+function btAtk(){return S.bt.lv+BWPN[btW(S.bt.lv)][1]+(typeof armAtk==='function'?armAtk():0)}
 function btInit(){if(!S.bt){let l0=1;try{if(S.hunt&&S.hunt.xp)l0=Math.max(1,1+(hlvl()-1)*2)}catch(e){}S.bt={lv:l0,xp:0,hp:10+l0,kills:0,hn:0}}if(S.hunt)S.hunt.trip=null;if(!(S.bt.hp>0))S.bt.hp=1}
 function kidMax(kd){return 6+(kd.bl||1)}
 function fighters(){const F=[];
@@ -2822,12 +2822,13 @@ function btFight(dt){btInit();if(tapCd>0)tapCd-=dt;const F=fighters(),foes=PR.fi
  if(F.some(f=>f.id==='herder'))HER.fight=HER.fight;}
 function btBeasts(dt,F){for(const o of PR){if(o.hit>0)o.hit-=dt;if(o.cd>0)o.cd-=dt;
   if(o.st==='dead'){o.dt-=dt;continue}
-  if(o.st==='flee'){step(o,o.u<.5?-.15:1.15,o.v,40,dt);continue}
+  if(o.st==='flee'){step(o,o.u<.5?-.15:1.15,o.v,o.k==='bandit'?75:40,dt);continue}
   if(o.k==='hare'){o.life=(o.life||0)+dt;if(o.life>55){o.st='flee';continue}if(o.u<0||o.u>1){if(o.tu<0||o.tu<.1||o.tu>.9){o.tu=.2+Math.random()*.6;o.tv=.35+Math.random()*.5}o.wait=0}walk(o,9,[.15,.85],[.32,.9],dt,()=>.8+Math.random()*2);continue}
   if(o.st!=='hunt')continue;
   let foe=o.agg?F.find(f=>f.id===o.agg):null;if(!foe){let fd=1e9;F.forEach(f=>{const d=bdist(f.o,o);if(d<30&&d<fd){fd=d;foe=f}})}
-  if(foe){const d=step(o,foe.o.u,foe.o.v,o.k==='fox'?17:o.k==='bear'?12:16,dt);if(d<15&&o.cd<=0){o.cd=1.6;o.atkT=.25;foe.o.hurtT=.3;{const[hx,hy]=toPx(foe.o.u,foe.o.v);btBurst(hx,hy-30,6,['#e8483a','#ff8a7a'],40)}foe.hp=Math.max(0,foe.hp-o.atk);const[x,y]=toPx(foe.o.u,foe.o.v);dmgFly(x,y-58,'-'+o.atk,'#ff6a5a');sfx('hit');if(foe.hp<=0){fighterDown(foe);o.agg=null}}continue}
+  if(foe){const d=step(o,foe.o.u,foe.o.v,o.k==='fox'?17:o.k==='bear'?12:o.k==='bandit'?20:16,dt);if(d<15&&o.cd<=0){o.cd=1.6;o.atkT=.25;foe.o.hurtT=.3;{const[hx,hy]=toPx(foe.o.u,foe.o.v);btBurst(hx,hy-30,6,['#e8483a','#ff8a7a'],40)}foe.hp=Math.max(0,foe.hp-(foe.id==='herder'&&typeof armDef==='function'?Math.max(1,o.atk-armDef()):o.atk));const[x,y]=toPx(foe.o.u,foe.o.v);dmgFly(x,y-58,'-'+o.atk,'#ff6a5a');sfx('hit');if(foe.hp<=0){fighterDown(foe);o.agg=null}}continue}
   if(!o.tgt||!S.a.includes(o.tgt)){let bd=1e9;o.tgt=null;S.a.forEach(a=>{if(!preyOk(o.k,a))return;const d=Math.hypot(a.u-o.u,a.v-o.v);if(d<bd){bd=d;o.tgt=a}})}
+  if(o.k==='bandit'){bandMove(o,dt);continue}
   if(!o.tgt){o.st='flee';continue}
   const d=step(o,o.tgt.u,o.tgt.v,o.k==='fox'?16:o.k==='bear'?11:14,dt);
   if(d<34&&inPen(o.tgt)){if(penLv(o.tgt.k)>=FNEED[o.k]){o.st='flee';const[x,y]=toPx(o.u,o.v);fly(x,y-36,'Загон!');toast(`Загон спас ${({hen:'кур',goat:'коз',sheep:'овец',cow:'коров',horse:'лошадей',camel:'верблюдов'})[o.tgt.k]}`);o.tgt=null;continue}}
@@ -2837,7 +2838,7 @@ updPred=function(dt){btInit();
  btFight(dt);const F=fighters();btBeasts(dt,F);
  PR=PR.filter(o=>!(o.st==='dead'&&o.dt<=0)&&(o.u>-.12&&o.u<1.12||o.st==='hunt'||o.st==='hare'));
  for(let i=SHOTS.length-1;i>=0;i--){SHOTS[i].t+=dt;if(SHOTS[i].t>SHOTS[i].T+.05)SHOTS.splice(i,1)}
- if(PANIC){const danger=PR.some(o=>(o.k==='wolf'||o.k==='bear')&&o.st==='hunt');if(!danger){panicT+=dt;if(panicT>2.5){PANIC=false;const[u,v]=POS.yurt;FAM.forEach(o=>{if(o.inside){o.inside=false;o.u=u+.025;o.v=v+.04;o.tu=-1;o.wait=.5}});toast('Опасность прошла — все вышли из юрты')}}else panicT=0}
+ if(PANIC){const danger=PR.some(o=>(o.k==='wolf'||o.k==='bear'||o.k==='bandit')&&o.st==='hunt');if(!danger){panicT+=dt;if(panicT>2.5){PANIC=false;const[u,v]=POS.yurt;FAM.forEach(o=>{if(o.inside){o.inside=false;o.u=u+.025;o.v=v+.04;o.tu=-1;o.wait=.5}});toast('Опасность прошла — все вышли из юрты')}}else panicT=0}
  for(const g of DOGS){
   if(g.ch&&(g.ch.st!=='hunt'||!PR.includes(g.ch)))g.ch=null;if(g.cd>0)g.cd-=dt;
   if(!g.ch&&!(g.cd>0)){const free=PR.find(o=>o.st==='hunt'&&(g.pup?o.k==='fox':true));if(free){g.ch=free;g.wait=0}}
@@ -2846,7 +2847,7 @@ updPred=function(dt){btInit();
 function btSpark(x,y){X.fillStyle='#fff6b0';X.fillRect(x-1,y-4,2,8);X.fillRect(x-4,y-1,8,2);X.fillStyle='#ff8a3a';X.fillRect(x-.5,y-.5,1,1)}
 function hpBar(x,y,hp,mx,lv,col){const w=22;X.fillStyle='rgba(30,16,6,.85)';X.fillRect(x-w/2-1,y-1,w+2,5);X.fillStyle='#5a1a10';X.fillRect(x-w/2,y,w,3);const r=Math.max(0,hp/mx);X.fillStyle=r>.5?'#6ad04a':r>.25?'#f2c440':'#e8483a';X.fillRect(x-w/2,y,Math.round(w*r),3);
  if(lv){X.font='bold 7px Rubik,system-ui,sans-serif';X.textAlign='center';X.fillStyle='rgba(30,16,6,.85)';X.fillRect(x-w/2-1,y-9,19,8);X.fillStyle=col||'#fff';X.fillText(lv+'',x-w/2+8.5,y-2.5);X.textAlign='left'}}
-function btBars(){PR.forEach(o=>{if(o.st!=='hunt'&&o.st!=='hare')return;const[x,y]=toPx(o.u,o.v);hpBar(x,y-(o.k==='bear'?50:o.k==='hare'?24:38),o.hp,o.mhp,'ур'+o.lv,o.k==='hare'?'#cfe8ff':'#ffb0a0')});
+function btBars(){PR.forEach(o=>{if(o.st!=='hunt'&&o.st!=='hare')return;const[x,y]=toPx(o.u,o.v);hpBar(x,y-(o.k==='bandit'?66:o.k==='bear'?50:o.k==='hare'?24:38),o.hp,o.mhp,'ур'+o.lv,o.k==='hare'?'#cfe8ff':'#ffb0a0')});
  const fightNow=PR.some(o=>o.st==='hunt'||o.st==='hare');
  if(S.bt&&!herAway()&&(fightNow||S.bt.hp<btMax())){const[x,y]=toPx(HER.u,HER.v);hpBar(x,y-60,S.bt.hp,btMax(),'ур'+S.bt.lv,'#9ff07a')}
  FAM.forEach(o=>{if(!o.fighter||!o.show||o.inside)return;const kd=o.kd;if(!(fightNow||kd.bh<kidMax(kd)))return;const[x,y]=toPx(o.u,o.v);hpBar(x,y-48*(o.sc||1),kd.bh,kidMax(kd),'ур'+(kd.bl||1),'#9ff07a')});
@@ -3130,7 +3131,7 @@ function khanKid(){if(!S.khan)return null;return S.fam.kids.find(k=>k.id===S.kha
 function khanPow(){const P=[];const bl=S.bt?S.bt.lv:1;P.push(['Батыр Ата, ур. '+bl,Math.min(30,bl)]);
  const sons=S.fam.kids.filter(k=>k.g==='m'&&!k.gone&&yrs(k.b)>=14).length;P.push(['Сыновья-джигиты (14+ лет): '+sons,Math.min(3,sons)*8]);
  P.push(['Алабаи: '+(S.dogs||0),Math.min(3,S.dogs||0)*5]);P.push(['Ограда, ур. '+(S.fence||0),(S.fence||0)*5]);
- const h=count('horse');P.push(['Кони: '+h+(S.br.horse?' (порода '+S.br.horse+')':''),Math.min(10,h)+(S.br.horse||0)*2]);return P}
+ const h=count('horse');P.push(['Кони: '+h+(S.br.horse?' (порода '+S.br.horse+')':''),Math.min(10,h)+(S.br.horse||0)*2]);if(typeof armPow==='function'){const ap=armPow();P.push(['Курал-жарак из Устаканы',ap])}return P}
 function khanScore(){return khanPow().reduce((s,p)=>s+p[1],0)}
 function khanLeft(){return Math.max(0,S.khan.due-S.t)}
 function khanSetup(fresh){famInit();if(fresh&&S.fam.kids.length<=1&&S.fam.kids.every(q=>q.g==='m'&&yrs(q.b)<5)){S.fam.kids=[];[['f',8],['m',6],['m',4],['m',2]].forEach(([g,a])=>S.fam.kids.push(newKid(g,S.t-a*YEAR-Math.random()*DAY*3)));S.fam.hb=S.t-34*YEAR;S.fam.wb=S.t-31*YEAR;syncFam()}let k=S.fam.kids.filter(q=>q.g==='f'&&!q.gone&&yrs(q.b)<16).sort((a,b)=>a.b-b.b)[0];
@@ -3274,6 +3275,119 @@ function herdTick(){if(!S.a||SC||CUT)return;let did=0;
  save()})();
 setInterval(herdTick,4000);
 
+// ---------- v77: Устакана — оружие и броня; порядок внизу ----------
+var ARM=[
+ // id, название, слот, цена, сек, атака, защита, сила против хана, описание
+ ['naiza','Болот найза','w',4000,30,2,0,2,'Стальное копьё вместо деревянного'],
+ ['chokmor','Чокмор','w',9000,40,3,0,3,'Боевая дубина с железным набалдашником'],
+ ['kylych','Кылыч','w',20000,50,5,0,5,'Кривая сабля кочевника'],
+ ['aibalta','Айбалта','w',45000,70,7,0,7,'Боевой топор батыра'],
+ ['kalkan','Калкан','s',5000,30,0,1,2,'Кожаный щит на деревянной основе'],
+ ['tkalkan','Темир калкан','s',22000,55,0,2,4,'Железный круглый щит'],
+ ['tuulga','Туулга','h',8000,40,0,1,3,'Железный шлем с бармицей'],
+ ['chopkut','Чопкут','b',10000,40,0,1,3,'Стёганый войлочный халат-доспех'],
+ ['kuyak','Темир кебенек','b',50000,80,0,2,6,'Кольчуга из железных колец'],
+ ['atjab','Ат жабдык','r',60000,80,0,0,5,'Кожаная броня для боевого коня'],
+ ['jig1','Курал 1-му джигиту','j',15000,60,0,0,3,'Кылыч и калкан для сына'],
+ ['jig2','Курал 2-му джигиту','j',15000,60,0,0,3,'Кылыч и калкан для сына'],
+ ['jig3','Курал 3-му джигиту','j',15000,60,0,0,3,'Кылыч и калкан для сына']];
+var SLOTN={w:'Оружие Аты',s:'Щит',h:'Шлем',b:'Доспех',r:'Конь',j:'Сыновья-джигиты'},UST_P=15000;
+function armS(){if(!S.arm)S.arm={b:0,own:{},f:null};return S.arm}
+function armHas(id){return !!armS().own[id]}
+function armBest(sl,i){let v=0;ARM.forEach(a=>{if(a[2]===sl&&armHas(a[0]))v=Math.max(v,a[i])});return v}
+function armAtk(){return armBest('w',5)}
+function armDef(){return armBest('s',6)+armBest('h',6)+armBest('b',6)}
+function armPow(){let p=0;['w','s','h','b','r'].forEach(sl=>p+=armBest(sl,7));ARM.forEach(a=>{if(a[2]==='j'&&armHas(a[0]))p+=a[7]});return p}
+function armPrev(a){const L=ARM.filter(x=>x[2]===a[2]);const i=L.indexOf(a);return i>0?L[i-1]:null}
+function armIcon(g,id,W,H){g.imageSmoothingEnabled=false;const k=Math.min(W,H)/32,ox=(W-32*k)/2,oy=(H-32*k)/2,R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(ox+x*k,oy+y*k,w*k,h*k)};
+ const st='#c8ccd2',sd='#7a808a',wd='#8a5a2a',wl='#c08850',gold='#e8b83a',lt='#8a5a2a',rd='#a8202e';
+ if(id==='naiza'||id==='jig1'&&0){R(15,2,2,26,wd);R(16,2,1,26,wl);R(14,1,4,6,st);R(15,0,2,2,'#fff');R(13,7,6,1,gold)}
+ else if(id==='chokmor'){R(15,12,3,18,wd);R(16,12,1,18,wl);R(11,3,11,10,sd);R(12,4,8,7,st);R(10,6,2,3,sd);R(21,6,2,3,sd);R(15,1,3,2,sd)}
+ else if(id==='kylych'||id==='jig1'||id==='jig2'||id==='jig3'){for(let i=0;i<20;i++){R(9+i*.7+(i>12?(i-12)*.35:0),2+i,2,2,i<2?'#fff':st);R(10+i*.7+(i>12?(i-12)*.35:0),2+i,1,2,sd)}R(18,22,9,2,gold);R(21,24,3,6,lt);R(21,30,3,2,gold);if(id.startsWith('jig')){R(1,14,11,14,rd);R(2,15,9,12,'#c83a3a');R(5,19,3,3,gold)}}
+ else if(id==='aibalta'){R(15,6,3,25,wd);R(16,6,1,25,wl);R(6,3,10,12,sd);R(7,4,8,10,st);R(5,4,2,10,'#e8ecf0');R(18,5,5,5,sd);R(14,2,4,3,sd)}
+ else if(id==='kalkan'||id==='tkalkan'){const c=id==='kalkan'?'#9a6a3a':'#8a9098',c2=id==='kalkan'?'#c08a50':'#c8ccd2';for(let y=0;y<26;y++){const w=Math.round(Math.sqrt(Math.max(0,169-(y-13)*(y-13)))*2);R(16-w/2,3+y,w,1,y<3||y>22?sd:c)}for(let y=3;y<23;y++){const w=Math.round(Math.sqrt(Math.max(0,100-(y-13)*(y-13)))*2);R(16-w/2,3+y,w,1,c2)}R(13,13,6,6,gold);R(14,14,4,4,'#fff3a6')}
+ else if(id==='tuulga'){for(let y=0;y<14;y++){const w=Math.round(Math.sqrt(Math.max(0,196-(13-y)*(13-y)))*1.6);R(16-w/2,4+y,w,1,y<4?st:sd)}R(15,0,2,5,gold);R(7,17,18,3,gold);for(let i=0;i<8;i++)R(7+i*2.3,20,2,8,i%2?sd:st)}
+ else if(id==='chopkut'){R(8,4,16,24,'#3a5a8a');R(9,5,14,22,'#4a6aa0');for(let y=7;y<26;y+=3)R(9,y,14,1,'#2a4070');R(15,4,2,24,gold);R(4,6,5,14,'#3a5a8a');R(23,6,5,14,'#3a5a8a')}
+ else if(id==='kuyak'){R(8,4,16,24,sd);for(let y=4;y<28;y+=2)for(let x=8+(y%4?1:0);x<24;x+=2)R(x,y,1,1,st);R(4,6,5,12,sd);R(23,6,5,12,sd);R(8,26,16,2,lt)}
+ else if(id==='atjab'){R(4,12,24,10,'#7a4a20');R(5,13,22,8,'#a86a34');for(let x=6;x<26;x+=4)R(x,14,2,6,gold);R(24,6,6,8,'#7a4a20');R(4,22,3,8,'#5a3618');R(23,22,3,8,'#5a3618')}
+}
+function armForgeTick(){const A=armS(),f=A.f;if(!f)return;if(Date.now()>=f.end){A.own[f.id]=1;A.f=null;const a=ARM.find(x=>x[0]===f.id);toast(`Уста выковал: ${a?a[1]:''}!`);try{sfx('lvl')}catch(e){}save();renderUI()}}
+function armBuy(id){const A=armS(),a=ARM.find(x=>x[0]===id);if(!a||!A.b||A.own[id]||A.f)return;const pv=armPrev(a);if(pv&&!A.own[pv[0]]&&a[2]!=='j')return;if(a[2]==='j'){const sons=S.fam.kids.filter(k=>k.g==='m'&&!k.gone).length,n=+id.slice(3);if(n>sons){toast('Столько сыновей пока нет');return}}if(S.money<a[3]){toast('Не хватает денег');return}S.money-=a[3];A.f={id,end:Date.now()+a[4]*1000};try{sfx('hit')}catch(e){}toast(`Уста начал ковать: ${a[1]}`);save();renderUI();armSig=''}
+var armSig='';
+function armRender(force){const box=$('tab-arm');if(!box||box.hidden)return;const A=armS();const sig=JSON.stringify([A,Math.floor(S.money/500)]);if(sig===armSig&&!force)return;armSig=sig;box.textContent='';
+ if(!A.b){box.append(el('p','note','Сначала постройте Устакану в «Курулуш». Там уста кует оружие, щиты, шлемы и доспехи.'));const b=el('button','red','Построить Устакану · '+fmt(UST_P)+' сом');b.style.width='100%';b.disabled=S.money<UST_P;b.onclick=armBuild;box.append(b);return}
+ box.append(el('p','note',`Атака Аты +${armAtk()}, защита +${armDef()}. Сила против Кара-хана +${armPow()}.`+(A.f?` Сейчас уста кует: ${ARM.find(x=>x[0]===A.f.id)[1]}.`:'')));
+ let last='';ARM.forEach(a=>{if(a[2]!==last){last=a[2];box.append(el('h3','px',SLOTN[a[2]]))}
+  const own=armHas(a[0]),pv=armPrev(a),lock=a[2]!=='j'&&pv&&!armHas(pv[0]),fg=A.f&&A.f.id===a[0];
+  const st=[a[5]?'атака +'+a[5]:'',a[6]?'защита +'+a[6]:'','против хана +'+a[7]].filter(Boolean).join(', ');
+  const c=cardRow(box,a[1],a[8]+'. '+st+(lock?'. Сначала: '+pv[1]:''),own?'Есть ✓':fg?'Куёт…':fmt(a[3])+' сом',own||fg||lock||!!A.f||S.money<a[3],()=>armBuy(a[0]));
+  const cv=pxCanvas(64,64);armIcon(cv.getContext('2d'),a[0],64,64);c.firstChild.replaceWith(cv);cv.className='slot'})}
+function armBuild(){const A=armS();if(A.b||S.money<UST_P)return;S.money-=UST_P;A.b=1;toast('Построили Устакану! Уста ждёт заказов');try{sfx('win')}catch(e){}save();renderUI();armSig='';armRender(true);armCard()}
+function armCard(){const c=$('x-arm');if(!c)return;const A=armS();setCard('x-arm',`Устакана (мастерская) <span class="d">· ${A.b?'есть':'нет'}</span>`,A.b?'Уста кует оружие, щиты, шлемы и доспехи. Открыть: внизу «Уста» → «Курал-жарак».':'Кузница уста. Оружие и броня для Аты и сыновей: сильнее в боях со зверями и против Кара-хана.',A.b?'Открыть':fmt(UST_P)+' сом',!A.b&&S.money<UST_P)}
+function armChip(){const sb=$('stbar');if(!sb)return;let c=$('armchip');if(!c){c=el('div','pill px');c.id='armchip';c.onclick=()=>armOpen();sb.append(c)}const f=armS().f;c.hidden=!f;if(f){const a=ARM.find(x=>x[0]===f.id);c.textContent=`⚒ Уста куёт: ${a[1]} · ${Math.max(0,Math.ceil((f.end-Date.now())/1000))} с`}}
+function armOpen(){openSheet('usta');armTab('arm')}
+function armTab(t){const tu=$('tab-usta'),ta=$('tab-arm'),note=document.querySelector('#sec-usta>p.note');document.querySelectorAll('#ustabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));if(tu)tu.hidden=t!=='tools';if(note)note.hidden=t!=='tools';if(ta){ta.hidden=t!=='arm';if(t==='arm'){armSig='';armRender(true);const sb=document.querySelector('#sheet .sbody');if(sb)sb.scrollTop=0}}}
+(function armInit(){armS();const sec=$('sec-usta');if(sec&&!$('ustabs')){const tb=document.createElement('div');tb.className='tabs';tb.id='ustabs';tb.innerHTML='<button data-t="tools" class="on">Инструменты</button><button data-t="arm">Курал-жарак</button>';sec.prepend(tb);tb.querySelectorAll('button').forEach(b=>b.onclick=()=>armTab(b.dataset.t));const ta=document.createElement('div');ta.className='shop';ta.id='tab-arm';ta.hidden=true;sec.append(ta)}
+ const tb=$('tab-build');if(tb&&!$('x-arm')){tb.insertAdjacentHTML('beforeend',cardHTML('x-arm'));setIcon('x-arm',132,116,g=>{armIcon(g,'kylych',132,116)});$('x-arm').querySelector('button').onclick=e=>{e.stopPropagation();if(armS().b)armOpen();else armBuild()}}
+ armCard();setInterval(()=>{armForgeTick();armChip();armCard();armRender()},500)})();
+// мастерская на карте
+POS.forge=[.21,.09];
+function forgeBld(){return isoBld('iforge',70,60,34,48,(P,cx,cy)=>{isoHouse(P,cx,cy,{a:13,b:10,h:11,rh:8,wall:'stone',roof:'shingle',doors:[{s:15,w:6,h:7}],wins:[{s:3,t:5,w:5,h:4}],rwin:0,ov:2,sd:9})})}
+(function(){const o=extraList;extraList=function(list){o(list);if(!S.arm||!S.arm.b)return;const[x,y]=toPx(...POS.forge);list.push({y,d:()=>{ell(X,x+4,y,24,7,'rgba(20,40,10,.25)');putI(forgeBld(),x,y);
+  // наковальня и огонь у входа
+  const ax=x+20,ay=y-2;X.fillStyle='#2a2a2e';X.fillRect(ax-5,ay-6,10,3);X.fillRect(ax-2,ay-3,4,4);X.fillStyle='#55555c';X.fillRect(ax-5,ay-7,10,1);
+  if(S.arm.f){const t=performance.now()/1000,fl=Math.sin(t*14)>0;X.fillStyle=fl?'#ffb03a':'#ff7a1a';X.fillRect(x-22,y-8,5,4);X.fillStyle='#ffe07a';X.fillRect(x-21,y-9,3,2);if(Math.sin(t*9)>.6){X.fillStyle='#fff3a6';X.fillRect(ax-1+Math.random()*4-2,ay-10-Math.random()*4,1,1)}}}})}})();
+// ---- низ экрана: одинаковые иконки, подписи в одну строку ----
+function navFix(){const cs=[...document.querySelectorAll('.nav canvas')];if(cs.length<6)return;const set=(i,fn)=>{const g=cs[i].getContext('2d');g.imageSmoothingEnabled=false;g.clearRect(0,0,96,72);fn(g)};
+ set(1,g=>{const im=spr('icsheep0',d=>DRAW.sheep(d,{k:'sheep',vr:0,s:5},0,'idle'),1);const sw=38*K,sh=26*K,sc=Math.min(70/sw,56/sh);g.drawImage(im,(AX-17)*K,(AY-24)*K,sw,sh,(96-sw*sc)/2,(72-sh*sc)/2+4,sw*sc,sh*sc)});
+ set(2,g=>{const R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};g.save();g.translate(48,38);g.rotate(-.6);R(-4,-6,8,36,'#5a3618');R(-2,-6,4,36,'#a86a34');R(-1,-6,1,36,'#c8884a');R(-18,-22,36,16,'#3a3e44');R(-16,-20,32,12,'#8a9098');R(-16,-20,32,3,'#c8ccd0');R(-16,-11,32,3,'#5a5f66');g.restore()});
+ set(4,g=>{const R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};R(22,40,52,8,'#3a3e44');R(24,40,48,3,'#8a9098');R(14,40,10,5,'#3a3e44');R(36,48,24,8,'#2a2d32');R(30,56,36,8,'#3a3e44');R(32,56,32,2,'#6a6f76');
+  g.save();g.translate(58,26);g.rotate(.7);R(-3,-2,6,30,'#5a3618');R(-1,-2,2,30,'#a86a34');R(-10,-10,20,9,'#3a3e44');R(-9,-9,18,4,'#8a9098');g.restore();R(40,30,3,3,'#ffd84a');R(46,26,2,2,'#ffb03a');R(34,28,2,2,'#ffe07a')})}
+setTimeout(navFix,50);
+(function(){const css=document.createElement('style');css.textContent=`
+.nav button span{white-space:nowrap!important;font-size:11px!important;letter-spacing:-.2px;line-height:1.1!important}
+.nav button canvas{width:44px!important;height:33px!important}
+.nav button{min-height:52px!important;padding:3px 0 2px!important}
+.nav .up{top:1px!important;right:4px!important;width:17px!important;height:17px!important;font-size:10px!important;border-width:2px!important}
+.acts .act{min-height:44px!important;padding:3px 6px 4px 5px!important;gap:4px!important}
+.acts .act b{font-size:14px!important;line-height:1.1}
+.acts .act small{font-size:10px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.acts .act canvas{width:24px!important;height:24px!important;flex:none}
+.acts .act>span{min-width:0;flex:1}
+#ustabs{margin:0 0 8px}
+#tab-arm h3{margin:12px 0 6px}
+#tab-arm .card canvas.slot{width:52px;height:52px;image-rendering:pixelated;flex:none}
+`;document.head.append(css)})();
+
+// ---------- v78: набеги барымтачей (бандитов) ----------
+FNEED.bandit=9;
+var RAID=null;
+function bandStats(lv){return{hp:10+lv*3,atk:2+Math.floor(lv/3)}}
+function bandSpawn(){btInit();const L=S.bt.lv,yr=Math.floor(S.t/YEAR),n=Math.min(5,2+Math.floor(yr/2)+(Math.random()<.4?1:0)),side=Math.random()<.5,v0=.35+Math.random()*.4;
+ RAID={n,dead:0,took:0,money:0,end:0};
+ for(let i=0;i<n;i++){const lv=Math.max(3,L-1+Math.floor(Math.random()*3)+(i===0?2:0)),st=bandStats(lv);const o=mkBeast('wolf',lv,side,Math.min(.95,v0+i*.05));o.k='bandit';o.i=i;o.hp=o.mhp=st.hp;o.atk=st.atk;o.st='hunt';PR.push(o)}
+ toast(`Барымтачы! ${n} бандитов скачут к айылу за баранами и деньгами!`);sfx('alarm');setTimeout(()=>sfx('alarm'),900);panicOn();
+ S.raids=(S.raids||0)+1;save()}
+function bandMove(o,dt){
+ if(o.carry){o.st='flee';return}
+ if(!o.tgt||!S.a.includes(o.tgt)){let bd=1e9;o.tgt=null;S.a.forEach(a=>{if(a.k!=='sheep'&&a.k!=='goat')return;if(PR.some(p=>p!==o&&p.tgt===a))return;const d=Math.hypot(a.u-o.u,a.v-o.v);if(d<bd){bd=d;o.tgt=a}})}
+ const[yu,yv]=POS.yurt,tu=o.tgt?o.tgt.u:yu+.03,tv=o.tgt?o.tgt.v:yv+.05;const d=step(o,tu,tv,27,dt);
+ if(d<7){const loot=Math.min(Math.round(S.money*.06),6000+o.lv*600);S.money=Math.max(0,S.money-loot);RAID&&(RAID.money+=loot);let what='';
+  if(o.tgt){const a=o.tgt;S.a.splice(S.a.indexOf(a),1);RAID&&RAID.took++;what=a.k==='goat'?'козу':'барана';o.carry=a.k}
+  const[x,y]=toPx(o.u,o.v);fly(x,y-60,(what?'−1 '+what+' ':'')+'−'+fmt(loot)+' сом');toast(`Бандит угнал ${what||'добро'}${loot?' и забрал '+fmt(loot)+' сом':''}!`);sfx('alarm');o.st='flee';o.tgt=null;renderUI();save()}}
+(function(){const kb=killBeast;killBeast=function(o){if(o.k!=='bandit')return kb(o);o.st='dead';o.dt=.6;o.tgt=null;btInit();S.bt.kills=(S.bt.kills||0)+1;S.stat.scared++;
+ const xp=o.lv*3+6,rw=150+o.lv*40;S.money+=rw;S.stat.earned+=rw;const[x,y]=toPx(o.u,o.v);setTimeout(()=>dmgFly(x,y-70,'🪙 +'+rw+' сом','#f2c440'),250);
+ if(RAID)RAID.dead++;toast(`Бандит повержен! +${rw} сом, +${xp} опыта`);addXp('herder',xp);Object.keys(o.by||{}).forEach(id=>{if(id!=='herder'&&id!=='tap'&&id!=='dog')addXp(id,Math.ceil(xp*.8))});
+ if(RAID&&RAID.dead*2>=RAID.n){PR.forEach(p=>{if(p.k==='bandit'&&p.st==='hunt'){p.st='flee';p.tgt=null}})}renderUI()}})();
+function raidTick(){if(!S.home||SC||CUT||VIS)return;
+ if(RAID){if(!PR.some(o=>o.k==='bandit'&&o.st!=='dead'&&o.u>-.1&&o.u<1.1)){const R0=RAID;RAID=null;
+   if(R0.took||R0.money)setTimeout(()=>showPop('Набег барымтачей',[`Бандиты угнали: ${R0.took?R0.took+' гол. скота':'ничего из скота'}, забрали ${fmt(R0.money)} сом.`,`Повержено бандитов: ${R0.dead} из ${R0.n}.`,'Чтобы отбиться: качай Ату в «Баатыр», куй оружие и броню в Устакане, заведи алабаев. Сыновья с 8 лет тоже дерутся.']),800);
+   else{const bonus=1000+R0.n*800;S.money+=bonus;S.stat.earned+=bonus;setTimeout(()=>showPop('Айыл отбился!',[`Все ${R0.n} бандитов бежали или повержены. Аксакалы дали награду: +${fmt(bonus)} сом.`,'Слух о сильном айыле пошёл по степи.']),800)}save()}return}
+ if(S.play<600||!S.khan||!S.khan.st||S.t<6*DAY)return;if(S.raidT===undefined){S.raidT=S.t+(2+Math.random()*3)*DAY;return}
+ if(S.t<S.raidT)return;if(PR.some(o=>o.st==='hunt'&&o.k!=='hare'))return;if(!$('pop').hidden||!$('sheet').hidden)return;
+ S.raidT=S.t+(7+Math.random()*5)*DAY;bandSpawn()}
+setInterval(raidTick,1000);
+
 // ---------- Telegram: reminders + invite friends ----------
 function tgNotes(){const now=Date.now(),N=[];try{const rate={};S.a.forEach(a=>{if(a.baby||a.sick)return;const pr=T[a.k].prod;rate[pr]=(rate[pr]||0)+1/ptA(a)});let tm=Infinity;for(const p in rate){const left=cap()-S.store[p];if(left>0)tm=Math.min(tm,left/rate[p])}
  if(tm>900&&tm<8*3600)N.push({t:Math.round(now+tm*1000),x:'🧺 Склад полон! Яйца и молоко уже некуда класть — зайди, продай соседу или вези на базар.'});
@@ -3322,7 +3436,7 @@ function bagUI(){document.querySelectorAll('.bagb').forEach(b=>b.remove());if(!a
 {const _so=showOffline;showOffline=function(r,next){_so(r,next);if(!adsOK()||!r||!Object.keys(r.got||{}).length)return;$('popb').append(adBtn('📺 Получить ещё столько же товара (реклама)',()=>{for(const k in r.got)S.store[k]=Math.min(cap(),S.store[k]+r.got[k]);toast('Товар удвоен!');renderUI();save()}))}}
 {const st=document.createElement('style');st.textContent='.adb{width:100%;min-height:50px;margin:6px 0 10px;background:#7a3aa0;color:#fff;border-color:#4a1a6a;display:grid;gap:2px}.adb b{font-size:15px}.adb small{font-size:12px;opacity:.9}.adb:disabled{opacity:.55}';document.head.append(st)}
 setInterval(()=>{if(!$('sheet').hidden)bagUI()},20000);document.addEventListener('click',e=>{if(e.target.closest('.nav button,[data-tab]'))setTimeout(bagUI,50)});setTimeout(bagUI,3000);adsLoad();
-{const v=document.createElement('p');v.className='note';v.textContent='Версия игры: 76';const h=$('tab-set');if(h)h.append(v)}
+{const v=document.createElement('p');v.className='note';v.textContent='Версия игры: 78';const h=$('tab-set');if(h)h.append(v)}
 
 navIcons();
 renderUI();requestAnimationFrame(loop);
