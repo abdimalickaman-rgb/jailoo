@@ -7165,6 +7165,32 @@ function spdOff(e){const m=LUX.cast?150:60;return e.x<SPD.vx-m||e.x>SPD.vx+W+m||
   if(!war)k=Math.min(1,k+.02);else if(av>25)k=Math.max(0,k-.05);LUX.cast*=k;SPD.k=k}}
 // в тревоге бегущим хватает половины промежуточных поз: ноги мелькают так же, а картинок нужно вдвое меньше
 {const _w=wph;wph=function(o,L,n){return PANIC||SC?Math.floor(_w(o,L,n)*2)/2:_w(o,L,n)}}
+/* ================= v164: счётчики для статистики =================
+   Только общие числа: зашёл, шаг начала игры, минуты, реклама. Имён, номеров и переписки здесь нет.
+   Своя отметка лежит в S.stt и в localStorage 'jstt', чтобы не считать одного человека дважды. */
+{let B=null,busy=false,inp=Date.now(),sec=0,sent=0,t0=Date.now();
+ const day=()=>new Date(Date.now()+216e5).toISOString().slice(0,10),me=()=>VIS?VIS.own:S;
+ const boot=()=>{try{B=JSON.parse(localStorage.getItem('jstt')||'null')||me().stt}catch(e){}
+  if(!B||typeof B!=='object')B={n:me().home||(me().play||0)>60?0:1,f:-1,d:'',a:'',q:{}};
+  if(!B.q)B.q={};if(B.n&&B.f<1&&me().home)B.n=0;me().stt=B;keep()};// n: новичок, f: последний шаг
+ const keep=()=>{try{localStorage.setItem('jstt',JSON.stringify(B))}catch(e){}};
+ const add=(k,n=1)=>{if(!B)return;B.q[k]=(B.q[k]||0)+n;keep()};
+ const STEP=[()=>true,s=>!!s.home,s=>s.tut>0||(s.stat&&s.stat.col&&s.stat.col.egg>0),s=>s.stat&&s.stat.earned>0,s=>s.uy>=2||!!s.uyB,s=>s.play>=300,s=>s.play>=900,s=>s.play>=3600];
+ const tick=()=>{const s=me();if(!B)return;if(s.stt!==B)s.stt=B;
+  if(s.home&&B.d!==day()){B.d=day();add('day')}
+  if(B.n){let m=B.f;for(let i=B.f+1;i<STEP.length;i++)try{if(STEP[i](s))m=i}catch(e){}if(m>0&&!s.home)m=0;for(let i=B.f+1;i<=m;i++)add('s'+i);B.f=m;if(m===STEP.length-1)B.n=0}
+  if(!document.hidden&&s.home&&Date.now()-inp<12e4&&(sec+=5)>=60){sec=0;add('min')}};
+ const send=k=>{if(!B||busy||typeof RATING_URL==='undefined'||!RATING_URL)return;const TG=window.__TG;if(!TG||!TG.initData||!Object.keys(B.q).length)return;
+  const q=B.q;B.q={};busy=true;sent=Date.now();keep();const back=()=>{for(const i in q)B.q[i]=(B.q[i]||0)+q[i];keep()};
+  fetch(RATING_URL+'/st',{method:'POST',keepalive:!!k,headers:{'Content-Type':'text/plain'},body:JSON.stringify({initData:TG.initData,e:q})}).then(r=>{if(!r.ok)back()},back).finally(()=>{busy=false})};
+ addEventListener('pointerdown',()=>{inp=Date.now()},{capture:true,passive:true});
+ setTimeout(()=>{boot();tick();send()},3000);setInterval(()=>{tick();if(Date.now()-sent>12e4)send()},5000);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){tick();send(true)}else inp=Date.now()});
+ // реклама: нажал, досмотрел, закрыл раньше, не загрузилась
+ try{let on=0;const _a=adShow,_t=toast;adShow=function(fn){on=Date.now();add('ada');return _a(()=>{on=0;add('add');if(B&&B.a!==day()){B.a=day();add('adu')}fn()})};
+  toast=function(m){if(on&&typeof m==='string'){if(m.startsWith('Досмотрите рекламу')){on=0;add('adx')}else if(/^Реклама (загружается|сейчас недоступна)/.test(m)){on=0;add('ade')}}return _t.apply(this,arguments)}}catch(e){}
+ window.__st={get:()=>B,tick,send};
+}
 // ---------- Telegram: reminders + invite friends ----------
 function tgNotes(){const now=Date.now(),N=[];try{const rate={};S.a.forEach(a=>{if(a.baby||a.sick)return;const pr=T[a.k].prod;rate[pr]=(rate[pr]||0)+1/ptA(a)});let tm=Infinity;for(const p in rate){const left=cap()-S.store[p];if(left>0)tm=Math.min(tm,left/rate[p])}
  if(tm>900&&tm<8*3600)N.push({t:Math.round(now+tm*1000),x:'🧺 Склад полон! Яйца и молоко уже некуда класть — зайди, продай соседу или вези на базар.'});
@@ -7213,7 +7239,7 @@ function bagUI(){document.querySelectorAll('.bagb').forEach(b=>b.remove());if(!a
 {const _so=showOffline;showOffline=function(r,next){_so(r,next);if(!adsOK()||!r||!Object.keys(r.got||{}).length)return;$('popb').append(adBtn('📺 Получить ещё столько же товара (реклама)',()=>{for(const k in r.got)S.store[k]=Math.min(cap(),S.store[k]+r.got[k]);toast('Товар удвоен!');renderUI();save()}))}}
 {const st=document.createElement('style');st.textContent='.adb{width:100%;min-height:50px;margin:6px 0 10px;background:#7a3aa0;color:#fff;border-color:#4a1a6a;display:grid;gap:2px}.adb b{font-size:15px}.adb small{font-size:12px;opacity:.9}.adb:disabled{opacity:.55}';document.head.append(st)}
 setInterval(()=>{if(!$('sheet').hidden)bagUI()},20000);document.addEventListener('click',e=>{if(e.target.closest('.nav button,[data-tab]'))setTimeout(bagUI,50)});setTimeout(bagUI,3000);adsLoad();
-{const v=document.createElement('p');v.className='note';v.textContent='Версия игры: 163';const h=$('tab-set');if(h)h.append(v)}
+{const v=document.createElement('p');v.className='note';v.textContent='Версия игры: 164';const h=$('tab-set');if(h)h.append(v)}
 
 navIcons();
 renderUI();requestAnimationFrame(loop);
