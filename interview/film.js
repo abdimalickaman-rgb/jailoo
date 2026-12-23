@@ -1,3 +1,4 @@
+import {Matrix4} from 'three';
 import {clamp,lerp,ease,V} from './lib.js';
 export const FPS=30;const END=55.2;
 const kf=(t,k)=>{if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<k[i][0]){const u=ease((t-k[i-1][0])/(k[i][0]-k[i-1][0])),a=k[i-1][1],b=k[i][1];return Array.isArray(a)?a.map((v,j)=>lerp(v,b[j],u)):lerp(a,b,u)}return k.at(-1)[1]};
@@ -18,7 +19,7 @@ export function build(X){const {env,A,B,P,K1,K2,K3,sq,home,cam,mic}=X;const shot
  const two=(a,b)=>u=>{u=ease(u);const l=i=>lerp(a[i],b[i],u);return[[l(0),l(1),l(2)],[l(3),l(4),l(5)],l(6)]};
  // rest poses
  const pk={armL:[.27,.07,.16],armR:[-.27,.07,.16],curlL:.8,curlR:.8,poleL:[1,-.1,-.5],poleR:[-1,-.1,-.5]};
- const MO=[.2,.47,.37],EX=[.5,.41,.3];
+ const MO=[.14,.36,.38],EX=[.5,.38,.36];
  const An={...pk,lid:-.3,lidLo:-.6,brow:.02,smile:.15,wide:.85,armL:EX,curlL:.75,rotL:[0,1.4,0],poleL:[.5,-1,-.1]};
  const Bn={...pk,lid:-.12,lidLo:-.5,brow:-.04,smile:0,wide:.85};
  const ask=(T,k)=>({armL:kf(T,k.map(([t,m])=>[t,m?MO:EX])),mo:kf(T,k)});
@@ -70,7 +71,8 @@ export function build(X){const {env,A,B,P,K1,K2,K3,sq,home,cam,mic}=X;const shot
   sq.visible=s.set==='sq';home.visible=!sq.visible;for(const k in all)all[k].root.visible=false;
   const put=(C,p,pos,ry,sd,sc=1)=>{if(!p)return;C.root.visible=true;p=life(blink(p,T,sd),T,sd);C.root.position.set(pos[0]+(p._x||0),pos[1]+(p._y||0),pos[2]);C.root.rotation.y=ry;C.root.scale.setScalar(sc);C.set(p);C.p=p};
   if(s.A)put(A,s.A(T,t),Lp,.24,1);if(s.B)put(B,s.B(T,t),Rp,-.16,2);if(s.P)put(P,s.P(T,t),[0,0,.12],0,3);if(s.K){const k=s.K(T,t);put(K1,k[0],[-.42,0,-.1],.12,4);put(K2,k[1],[.42,0,-.1],-.12,4);put(K3,k[2],[0,0,.42],0,6,.62)}
-  if(A.root.visible){const h=A.arms[1].h,m=A.p.mo;mic.position.copy(h.position).add(V(lerp(.055,-.0,m),lerp(.02,.055,m),lerp(.03,.045,m)));mic.rotation.set(lerp(-.35,-.55,m),lerp(.25,.3,m),lerp(-.75,.15,m))}
+  if(A.root.visible){const h=A.arms[1].h,m=A.p.mo??0,ax=V(lerp(.3,-.5,m),1,lerp(.12,-.05,m)).normalize(),d=V(0,-1,0).applyQuaternion(h.quaternion);d.addScaledVector(ax,-d.dot(ax)).normalize();
+   const X=ax.clone().negate(),Y=d.clone().negate(),Z=X.clone().cross(Y);h.quaternion.setFromRotationMatrix(new Matrix4().makeBasis(X,Y,Z));h.curl(.62,0);h.th.rotation.x=-.95;mic.position.copy(h.position).add(V(0,-.084,.048).applyQuaternion(h.quaternion));mic.quaternion.setFromUnitVectors(V(0,1,0),ax)}
   const b=B.p||{};B.sq.visible=!!b.sq;B.hair.visible=!b.sq;B.skin.color.copy(skin0);if(b.blue)B.skin.color.lerp(blue,.75);
   for(const C of[A,B])C.snow?.forEach(g=>{g.visible=!!s.snow;const k=lerp(.65,1.1,u);g.scale.setScalar(k)});A.capSnow&&(A.capSnow.visible=!!s.snow);
   home.tv.visible=home.tvl.visible=!!s.tv;home.table.visible=!!s.P;if(s.tv)home.tvl.intensity=2.2+Math.sin(T*23)*.35+Math.sin(T*9)*.4;
@@ -95,7 +97,7 @@ export function build(X){const {env,A,B,P,K1,K2,K3,sq,home,cam,mic}=X;const shot
   if(s.count){const L=[[.12,'2018'],[.3,'2019'],[.52,'2020'],[.95,'2021'],[1.9,'2022']];let i=-1;L.forEach((q,j)=>{if(t>=q[0])i=j});if(i>=0){const a=t-L[i][0];sticker(x,L[i][1],i===4?'#ffd23f':i===3?'#2bb6a8':'#5b6fae',i===4?'#222':'#fff',.7+.3*back(a/.2),540,350,i>2?150:110,(i%2?.05:-.05))}}
   if(s.sticker&&t>s.sticker[3])sticker(x,s.sticker[0],s.sticker[1],s.sticker[2],back((t-s.sticker[3])/.25)*clamp((s.dur-.35-t)/.15+1),540,235);
   const c=CAP.find(c=>T>=c[0]-.06&&T<c[1]);if(c&&!s.end){const parts=c[3].split('|');let i=0;for(let j=1;j<parts.length;j++)if(T>=(c[3+j]??0)-.05)i=j;cap(x,parts[i],Math.min(1,(T-(i?c[3+i]-.05:c[0]-.06))/.1+.3))}
-  if(s.end!=null&&t>s.end){const a=t-s.end;x.fillStyle=`rgba(16,14,44,${.28*ease(a/.35)})`;x.fillRect(0,0,1080,1920);sticker(x,'ЖАҢЫ ЖЫЛЫҢЫЗ','#d8322a','#fff',back(a/.28),540,300,80,-.04);if(a>.18)sticker(x,'МЕНЕН!','#ffd23f','#222',back((a-.18)/.28),540,470,112,.035);x.globalAlpha=ease((a-.6)/.4);x.font='700 40px Rubik';x.fillStyle='#fff';x.fillText('Үн: @bolotovvsyimyk',540,1500);x.globalAlpha=1}}
+  if(s.end!=null&&t>s.end){const a=t-s.end;x.fillStyle=`rgba(16,14,44,${.28*ease(a/.35)})`;x.fillRect(0,0,1080,1920);sticker(x,'ЖАҢЫ ЖЫЛЫҢЫЗ','#d8322a','#fff',back(a/.28),540,300,80,-.04);if(a>.18)sticker(x,'МЕНЕН!','#ffd23f','#222',back((a-.18)/.28),540,470,112,.035);}}
  function cap(x,str,k){const words=[];str.split('*').forEach((p,i)=>p.split(' ').forEach(w=>w&&words.push([w,i%2])));x.font='800 66px Rubik';const sp=18,max=900;const lines=[[]];let W=0;for(const w of words){const m=x.measureText(w[0]).width;if(W+m>max){lines.push([]);W=0}lines.at(-1).push([...w,m]);W+=m+sp}
-  x.save();x.translate(540,1450);const z=lerp(.9,1,ease(k));x.scale(z,z);x.globalAlpha=clamp(k);x.textAlign='left';lines.forEach((l,i)=>{let X=-(l.reduce((a,w)=>a+w[2]+sp,-sp))/2;for(const[w,h,m]of l){x.shadowColor='rgba(0,0,0,.75)';x.shadowBlur=14;x.shadowOffsetY=5;x.lineJoin='round';x.strokeStyle='#15101a';x.lineWidth=13;x.strokeText(w,X,i*82);x.shadowColor='transparent';x.fillStyle=h?'#ffe14d':'#fff';x.fillText(w,X,i*82);X+=m+sp}});x.restore()}
+  x.save();x.translate(540,1530);const z=lerp(.9,1,ease(k));x.scale(z,z);x.globalAlpha=clamp(k);x.textAlign='left';lines.forEach((l,i)=>{let X=-(l.reduce((a,w)=>a+w[2]+sp,-sp))/2;for(const[w,h,m]of l){x.shadowColor='rgba(0,0,0,.75)';x.shadowBlur=14;x.shadowOffsetY=5;x.lineJoin='round';x.strokeStyle='#15101a';x.lineWidth=13;x.strokeText(w,X,i*82);x.shadowColor='transparent';x.fillStyle=h?'#ffe14d':'#fff';x.fillText(w,X,i*82);X+=m+sp}});x.restore()}
  return{shots,cues:[],dur:END,frame,overlay}}
