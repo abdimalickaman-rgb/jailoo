@@ -7942,14 +7942,14 @@ html body .top .side>.si>.z3{order:0}html body .top .side>.si>.nm{order:1}html b
 /* три кнопки действий */
 html body .acts .act,html body .acts .act.big{min-height:42px!important;height:42px!important;padding:2px 8px 2px 6px!important;border-radius:16px!important;gap:5px!important}
 html body .acts .act>canvas,html body .nav button>canvas{display:none!important}
-.acts .act>.z3{width:23px;height:23px}
+.acts .act>.z3{width:32px;height:32px}
 html body .acts .act b:not(.badge){font-size:13px!important}html body .acts .act small,html body .acts .act.big small{font-size:10.5px!important;line-height:1.15!important}
 .acts .act:disabled>.z3{opacity:.6}
 /* нижнее меню */
-.nav button>.z3{width:26px;height:26px;margin:4px auto 4px}.nav .navmain>.z3{width:33px;height:33px;margin:-5px auto 4px}
+.nav button>.z3{width:36px;height:36px;margin:0 auto 1px}.nav .navmain>.z3{width:46px;height:46px;margin:-12px auto 0}
 /* полоса задания: маленькая плашка слева, поле остаётся открытым */
 html body .tkb{height:36px;bottom:73px;right:auto;max-width:min(300px,calc(100vw - 64px));margin:0}
-html body .tkc{width:44px;height:44px;padding:3px;margin-right:-22px;border-width:2.5px!important}.tkc>.z3{width:27px;height:27px;margin:auto}
+html body .tkc{width:44px;height:44px;padding:3px;margin-right:-22px;border-width:2.5px!important}.tkc>.z3{width:35px;height:35px;margin:auto}
 html body .tkc b{min-width:18px;height:18px;font:700 11px/14px Rubik,sans-serif;padding:0 4px}
 html body .tkb #goalb:not([hidden]){flex:0 1 auto;height:36px!important;padding:2px 11px 2px 29px!important;border-radius:14px!important;gap:7px}
 html body .tkb #goalb>.z3{display:none!important}
@@ -7961,7 +7961,7 @@ html body .tkb #goalb.done b{white-space:nowrap;display:block}html body .tkg{pad
 html body .toast{font:600 12.5px/1.25 Rubik,sans-serif!important;padding:6px 13px!important;border-radius:15px!important;max-width:min(74vw,330px)!important;bottom:calc(var(--navh,68px) + 104px)!important}
 #stbar{bottom:113px!important}.offc{bottom:calc(env(safe-area-inset-bottom,0px) + 186px)!important}
 html body .dlg{grid-template-columns:54px minmax(0,1fr);gap:9px;padding:9px 11px!important;max-width:380px!important;border-radius:20px!important}html body .dlg canvas{width:54px!important;height:54px!important;border-radius:13px}html body .dlg p{font-size:14px!important;line-height:1.32!important}html body .dlgk button{min-height:36px!important;font-size:13.5px!important}
-@media(max-width:350px){html body .acts .act>.z3{width:20px;height:20px}html body .acts .act b:not(.badge){font-size:12px!important}html body .top #sideR.side>.si.wide:not([hidden]){width:56px!important}}
+@media(max-width:350px){html body .acts .act>.z3{width:26px;height:26px}html body .acts .act b:not(.badge){font-size:12px!important}html body .top #sideR.side>.si.wide:not([hidden]){width:56px!important}}
 @media(max-height:560px){.side{gap:10px!important;top:calc(env(safe-area-inset-top,0px) + 78px)!important}html body .top .side>.si:not([hidden]),html body .top #sideR.side>.si.wide:not([hidden]){height:50px!important}html body .top .side>.si>.z3.z3.z3.z3.z3.z3.z3{width:26px;height:26px}html body .top #sideR.side>.si>.z3.z3.z3.z3.z3.z3.z3{width:23px;height:23px}}
 @media(max-height:480px){html body .tkb{left:78px}}
 `;document.head.append(st)}
@@ -8014,7 +8014,7 @@ function bagUI(){document.querySelectorAll('.bagb').forEach(b=>b.remove());if(!a
 {const _so=showOffline;showOffline=function(r,next){_so(r,next);if(!adsOK()||!r||!Object.keys(r.got||{}).length)return;$('popb').append(adBtn('📺 Получить ещё столько же товара (реклама)',()=>{for(const k in r.got)S.store[k]=Math.min(cap(),S.store[k]+r.got[k]);toast('Товар удвоен!');renderUI();save()}))}}
 {const st=document.createElement('style');st.textContent='.adb{width:100%;min-height:50px;margin:6px 0 10px;background:#7a3aa0;color:#fff;border-color:#4a1a6a;display:grid;gap:2px}.adb b{font-size:15px}.adb small{font-size:12px;opacity:.9}.adb:disabled{opacity:.55}';document.head.append(st)}
 setInterval(()=>{if(!$('sheet').hidden)bagUI()},20000);document.addEventListener('click',e=>{if(e.target.closest('.nav button,[data-tab]'))setTimeout(bagUI,50)});setTimeout(bagUI,3000);adsLoad();
-{const v=document.createElement('p');v.className='note';v.textContent='Версия игры: 176';const h=$('tab-set');if(h)h.append(v)}
+{const v=document.createElement('p');v.className='note';v.textContent='Версия игры: 177';const h=$('tab-set');if(h)h.append(v)}
 
 navIcons();
 renderUI();requestAnimationFrame(loop);
